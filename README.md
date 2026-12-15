@@ -9,6 +9,7 @@
 | 你的目标 | 入口 | 会发生什么 |
 | --- | --- | --- |
 | 使用研发方法、SKILL、模板或演练 | [研发全流程](docs/software-development-lifecycle.md) | 读取并应用第一层知识资产；不会执行 GitHub 写操作 |
+| 用图查看整体流程与资产全景 | [Harness 资产全景图](docs/assets/harness-assets-overview.drawio)（[PNG 预览](docs/assets/harness-assets-overview.png)） | 五页 draw.io：八阶段与三层边界、阶段门禁 / SKILL 路由、跨项目采用、GitHub 自动化、资产地图；图用于导航，规则以源文件为准 |
 | 在其他仓库采用 GitHub 生命周期能力 | [10 分钟快速开始](docs/getting-started.md) | 按 profile 安装第二层，并用第三层 dry-run、诊断和显式引导 |
 | 从旧自动化版本安全升级 | [升级指南](UPGRADING.md) | 比较固定的新旧包，只自动更新未经本地修改的托管文件 |
 | 判断版本、profile 或 adapter 是否适用 | [版本兼容矩阵](docs/version-compatibility.md) | 查看已发布版本的 manifest、安装和升级能力 |

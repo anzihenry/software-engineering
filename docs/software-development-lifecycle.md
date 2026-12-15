@@ -29,6 +29,8 @@
                  └───────────────←
 ```
 
+可编辑的逐页总览见 [Harness 资产全景图](assets/harness-assets-overview.drawio)（[PNG 预览](assets/harness-assets-overview.png)）：八阶段闭环、阶段门禁与 SKILL 路由、跨项目采用、GitHub 自动化回路和资产入口地图。图只做导航，规则、状态与门禁以本页及对应 workflow 为准。
+
 | 阶段 | 目标 | 核心交付物 | 离开条件（质量门禁） |
 | --- | --- | --- | --- |
 | 1. 需求与机会 | 判断是否值得投入澄清 | 机会主记录、问题证据、可观察结果、初步范围/风险与决定 | 满足[阶段 01 六项标准](workflows/01-demand-and-opportunity.md#决策门禁)，有权负责人仅批准澄清投入，不承诺开发 |
