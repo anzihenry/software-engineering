@@ -125,7 +125,8 @@ def validate_packet(value: object) -> list[str]:
     tool = value.get("tool")
     if not isinstance(tool, str) or TOOL_ID.fullmatch(tool) is None:
         errors.append("tool must be lower-case hyphenated")
-    if value.get("stage") not in STAGES:
+    stage = value.get("stage")
+    if not isinstance(stage, str) or stage not in STAGES:
         errors.append("stage must be one of 03, 04, 05, 06")
     if not _nonempty_string(value.get("scope")):
         errors.append("scope must be non-empty")
@@ -156,7 +157,7 @@ def validate_packet(value: object) -> list[str]:
                 errors.append(f"check {name} must be an object")
                 continue
             state = item.get("state")
-            if state not in SIX_STATES:
+            if not isinstance(state, str) or state not in SIX_STATES:
                 errors.append(f"check {name} has an invalid state")
                 continue
             if state == "not-applicable" and (

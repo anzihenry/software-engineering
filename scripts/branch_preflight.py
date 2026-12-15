@@ -29,10 +29,10 @@ def _lines(process: Any) -> list[str]:
     return [line for line in _text(process).splitlines() if line.strip()]
 
 
-def _worktrees(root: Path) -> list[dict[str, object]]:
+def _worktrees(root: Path) -> tuple[list[dict[str, object]], bool]:
     process = run_git(root, "worktree", "list", "--porcelain")
     if process.returncode != 0:
-        return []
+        return [], False
     result: list[dict[str, object]] = []
     current: dict[str, object] = {}
     for line in _text(process).splitlines() + [""]:
@@ -52,7 +52,7 @@ def _worktrees(root: Path) -> list[dict[str, object]]:
             current["detached"] = True
         elif key == "bare":
             current["bare"] = True
-    return result
+    return result, True
 
 
 def _default_branch(root: Path, explicit: str | None) -> str | None:
@@ -65,16 +65,16 @@ def _default_branch(root: Path, explicit: str | None) -> str | None:
     return None
 
 
-def _operations_in_progress(root: Path) -> list[str]:
+def _operations_in_progress(root: Path) -> tuple[list[str], bool]:
     git_dir = run_git(root, "rev-parse", "--absolute-git-dir")
     if git_dir.returncode != 0:
-        return []
+        return [], False
     directory = Path(_text(git_dir))
     names = ["MERGE_HEAD", "CHERRY_PICK_HEAD", "REVERT_HEAD", "BISECT_LOG"]
     operations = [name for name in names if (directory / name).exists()]
     if (directory / "rebase-merge").exists() or (directory / "rebase-apply").exists():
         operations.append("REBASE_IN_PROGRESS")
-    return sorted(operations)
+    return sorted(operations), True
 
 
 def collect(
@@ -97,8 +97,8 @@ def collect(
     branch_process = run_git(repo, "symbolic-ref", "--quiet", "--short", "HEAD")
     branch = _text(branch_process) if branch_process.returncode == 0 else None
     default = _default_branch(repo, default_branch)
-    worktrees = _worktrees(repo)
-    operations = _operations_in_progress(repo)
+    worktrees, worktrees_readable = _worktrees(repo)
+    operations, operations_readable = _operations_in_progress(repo)
 
     upstream_process = run_git(repo, "rev-parse", "--abbrev-ref", "--symbolic-full-name", "@{u}")
     upstream = _text(upstream_process) if upstream_process.returncode == 0 else None
@@ -112,7 +112,8 @@ def collect(
                 ahead, behind = int(parts[0]), int(parts[1])
 
     status_process = run_git(repo, "status", "--porcelain=v1", "--untracked-files=all")
-    dirty_paths = _lines(status_process)
+    status_readable = status_process.returncode == 0
+    dirty_paths = _lines(status_process) if status_readable else []
     dirty = bool(dirty_paths)
 
     blockers: list[dict[str, str]] = []
@@ -120,7 +121,25 @@ def collect(
     checks: dict[str, dict[str, object]] = {}
 
     checks["git.repository"] = {"state": "passed"}
-    if operations:
+    if not status_readable:
+        checks["git.status"] = {"state": "blocked", "reason": "git status failed"}
+        blockers.append(
+            blocker(
+                "GIT_STATUS_UNAVAILABLE",
+                "The worktree status could not be read.",
+                check="git.status",
+            )
+        )
+    if not operations_readable:
+        checks["git.operation"] = {"state": "blocked", "reason": "cannot read Git operation state"}
+        blockers.append(
+            blocker(
+                "GIT_OPERATION_STATE_UNKNOWN",
+                "The Git operation state could not be read.",
+                check="git.operation",
+            )
+        )
+    elif operations:
         checks["git.operation"] = {
             "state": "failed",
             "reason": "operation in progress: " + ", ".join(operations),
@@ -180,37 +199,55 @@ def collect(
     else:
         checks["branch.not-default"] = {"state": "passed"}
 
-    same_branch_worktrees = [item for item in worktrees if item.get("branch") == branch]
-    checks["branch.worktree-isolation"] = (
-        {"state": "passed"}
-        if len(same_branch_worktrees) <= 1
-        else {"state": "failed", "reason": "branch is checked out in multiple worktrees"}
-    )
-    if len(same_branch_worktrees) > 1:
+    if not worktrees_readable:
+        checks["branch.worktree-isolation"] = {
+            "state": "blocked",
+            "reason": "git worktree list failed",
+        }
         blockers.append(
             blocker(
-                "BRANCH_IN_MULTIPLE_WORKTREES",
-                f"Branch {branch!r} is checked out in multiple worktrees.",
+                "GIT_WORKTREE_LIST_FAILED",
+                "The worktree list could not be read.",
                 check="branch.worktree-isolation",
             )
         )
+    elif branch is None:
+        checks["branch.worktree-isolation"] = {"state": "passed"}
+    else:
+        same_branch_worktrees = [item for item in worktrees if item.get("branch") == branch]
+        checks["branch.worktree-isolation"] = (
+            {"state": "passed"}
+            if len(same_branch_worktrees) <= 1
+            else {"state": "failed", "reason": "branch is checked out in multiple worktrees"}
+        )
+        if len(same_branch_worktrees) > 1:
+            blockers.append(
+                blocker(
+                    "BRANCH_IN_MULTIPLE_WORKTREES",
+                    f"Branch {branch!r} is checked out in multiple worktrees.",
+                    check="branch.worktree-isolation",
+                )
+            )
 
-    checks["worktree.clean"] = (
-        {"state": "passed"}
-        if not dirty
-        else {
-            "state": "failed" if require_clean else "not-applicable",
-            "reason": "worktree has uncommitted changes"
-            if require_clean
-            else "worktree has uncommitted changes; confirm they belong to this task",
-            **(
-                {"basis": "preflight without --require-clean does not require a clean tree"}
-                if not require_clean
-                else {}
-            ),
-        }
-    )
-    if dirty:
+    if not status_readable:
+        checks["worktree.clean"] = {"state": "blocked", "reason": "git status failed"}
+    else:
+        checks["worktree.clean"] = (
+            {"state": "passed"}
+            if not dirty
+            else {
+                "state": "failed" if require_clean else "not-applicable",
+                "reason": "worktree has uncommitted changes"
+                if require_clean
+                else "worktree has uncommitted changes; confirm they belong to this task",
+                **(
+                    {"basis": "preflight without --require-clean does not require a clean tree"}
+                    if not require_clean
+                    else {}
+                ),
+            }
+        )
+    if status_readable and dirty:
         if require_clean:
             blockers.append(
                 blocker(

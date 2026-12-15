@@ -39,8 +39,8 @@ def _file_balance(root: Path, paths: list[bytes]) -> list[list[object]]:
                 executable = bool(target.stat().st_mode & 0o111)
             else:
                 continue
-        except OSError:
-            continue
+        except OSError as error:
+            raise ContractError(f"unable to read untracked source file: {relative}") from error
         entries.append([relative, hashlib.sha256(content).hexdigest(), executable])
     return entries
 
@@ -69,6 +69,8 @@ def source_state(root: Path) -> dict[str, object]:
         diff = diff_process.stdout
 
     untracked_process = run_git(repo, "ls-files", "--others", "--exclude-standard", "-z")
+    if untracked_process.returncode != 0:
+        raise ContractError("unable to list untracked files for source identity")
     untracked = [entry for entry in untracked_process.stdout.split(b"\0") if entry]
     payload = {
         "commit": head or None,

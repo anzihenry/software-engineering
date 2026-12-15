@@ -2,7 +2,7 @@
 title: "阶段 05：集成验证优化计划"
 status: current
 owner: process-owner
-updated: "2026-10-16"
+updated: "2026-12-16"
 ---
 
 # 阶段 05：集成验证优化计划
@@ -64,7 +64,7 @@ CI核对完整期望集合和真实来源/对象，不只看出现的绿项。�
 
 ## S05-01 实施记录
 
-workflow05统一七门槛、前后端到端、独立评审、候选/失败/连续合入及七项06交接；lifecycle、04/06接口、quality-gates人工集成节点及skills导航同步。quality_gate CLI未支持新人工节点，已明确能力边界，不伪称自动强制。engineering/guides为上述规则，planning本记录，导航/catalog随源更新；research/initiatives/releases无实际研究/目标专题/发布，product/design无目标产品架构变更无需更新。中文harness不要求译文，目标模板留S05-03。四检查和非作者独立复核绑定 `/private/tmp/phase05-implementation-evidence/S05-01`，实际通过后提交。
+workflow05统一七门槛、前后端到端、独立评审、候选/失败/连续合入及七项06交接；lifecycle、04/06接口、quality-gates人工集成节点及skills导航同步。该轮 quality_gate CLI 未支持新人工节点，已明确能力边界，不伪称自动强制（2026-12-16 更新：`quality_gate.py` 已支持 `integration` 节点且不允许 conditional 推进，见[质量门禁](quality-gates.md#节点决策表)；本页其余内容保留为当时记录）。engineering/guides为上述规则，planning本记录，导航/catalog随源更新；research/initiatives/releases无实际研究/目标专题/发布，product/design无目标产品架构变更无需更新。中文harness不要求译文，目标模板留S05-03。四检查和非作者独立复核绑定 `/private/tmp/phase05-implementation-evidence/S05-01`，实际通过后提交。
 
 ## S05-02 实施记录
 

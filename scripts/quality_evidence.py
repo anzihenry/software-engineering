@@ -11,6 +11,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import math
 import platform
 import re
 import subprocess
@@ -25,7 +26,7 @@ from scripts.evidence_contract import (
     timestamp,
     write_packet,
 )
-from scripts.source_state import source_state
+from scripts.source_state import run_git, source_state
 
 TOOL = "quality-evidence"
 PLAN_SCHEMA_VERSION = 1
@@ -46,8 +47,13 @@ class CheckSpec:
 
 
 def _positive_number(value: object, label: str) -> float:
-    if isinstance(value, bool) or not isinstance(value, (int, float)) or value <= 0:
-        raise PlanError(f"{label} must be a positive number")
+    if (
+        isinstance(value, bool)
+        or not isinstance(value, (int, float))
+        or not math.isfinite(value)
+        or value <= 0
+    ):
+        raise PlanError(f"{label} must be a positive finite number")
     return float(value)
 
 
@@ -57,8 +63,12 @@ def load_plan(path: Path) -> tuple[str | None, tuple[CheckSpec, ...]]:
         data = json.loads(path.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError) as error:
         raise PlanError(f"cannot read evidence plan: {error}") from error
-    if not isinstance(data, dict) or data.get("schema_version") != PLAN_SCHEMA_VERSION:
-        raise PlanError("evidence plan schema_version must be 1")
+    if (
+        not isinstance(data, dict)
+        or type(data.get("schema_version")) is not int
+        or data["schema_version"] != PLAN_SCHEMA_VERSION
+    ):
+        raise PlanError("evidence plan schema_version must be integer 1")
     raw_checks = data.get("checks")
     if not isinstance(raw_checks, list) or not raw_checks:
         raise PlanError("evidence plan needs a non-empty checks list")
@@ -112,6 +122,30 @@ def _worked_out_cwd(root: Path, relative: str) -> Path:
     return cwd
 
 
+def _ensure_safe_output(root: Path, output: Path, checks: tuple[CheckSpec, ...]) -> None:
+    """Refuse output inside the repo unless Git ignores every generated path."""
+    paths = [output]
+    for spec in checks:
+        paths.extend(
+            [
+                output.parent / f"{output.name}.{spec.id}.stdout.log",
+                output.parent / f"{output.name}.{spec.id}.stderr.log",
+            ]
+        )
+    for path in paths:
+        if not path.resolve().is_relative_to(root):
+            continue
+        relative = path.resolve().relative_to(root).as_posix()
+        ignored = run_git(root, "check-ignore", "--quiet", "--", relative)
+        if ignored.returncode == 1:
+            raise PlanError(
+                "evidence output must be outside the repository or Git-ignored "
+                "(add .local-evidence/ to .gitignore)"
+            )
+        if ignored.returncode != 0:
+            raise PlanError("cannot determine whether the evidence output path is ignored")
+
+
 def _evidence_item(path: Path, root: Path, role: str) -> dict[str, object]:
     data = path.read_bytes()
     try:
@@ -137,8 +171,10 @@ def run_plan(
     """
     root = root.resolve()
     output = output.resolve()
-    output.parent.mkdir(parents=True, exist_ok=True)
     plan_scope, checks = load_plan(plan_path)
+    cwds = [_worked_out_cwd(root, spec.cwd) for spec in checks]
+    _ensure_safe_output(root, output, checks)
+    output.parent.mkdir(parents=True, exist_ok=True)
     effective_scope = scope or plan_scope or f"quality evidence for {root.name}"
     before = source_state(root)
     started_at = datetime.now(UTC)
@@ -146,10 +182,8 @@ def run_plan(
     packet_checks: dict[str, dict[str, object]] = {}
     blockers: list[dict[str, object]] = []
     evidence: list[dict[str, object]] = []
-    commands: list[dict[str, object]] = []
 
-    for spec in checks:
-        cwd = _worked_out_cwd(root, spec.cwd)
+    for spec, cwd in zip(checks, cwds, strict=True):
         stdout_path = output.parent / f"{output.name}.{spec.id}.stdout.log"
         stderr_path = output.parent / f"{output.name}.{spec.id}.stderr.log"
         check_started = datetime.now(UTC)
@@ -222,7 +256,6 @@ def run_plan(
             "stderr_sha256": _sha(stderr),
             "timed_out": timed_out,
         }
-        commands.append(packet_checks[spec.id])
 
     after = source_state(root)
     warnings: list[dict[str, object]] = []

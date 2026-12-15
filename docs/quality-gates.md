@@ -78,7 +78,7 @@ updated: "2026-10-16"
 当前机械入口：
 
 - `python -m scripts.branch_preflight --root <repo> --default-branch <name>`：只读收集分支、HEAD、默认分支、upstream、worktree、未提交状态和进行中的 Git 操作；`ON_DEFAULT_BRANCH`、`HEAD_DETACHED`、`DEFAULT_BRANCH_UNKNOWN`、`GIT_OPERATION_IN_PROGRESS`、`BRANCH_IN_MULTIPLE_WORKTREES` 为阻断码，`--require-clean` 启用 `WORKTREE_DIRTY` 阻断。它不 fetch、不改变分支。
-- `python -m scripts.quality_evidence --root <repo> --plan <plan.json> --output <path>`：以参数数组运行显式命令，保存 stdout/stderr、退出码、时间和哈希；失败为 `COMMAND_FAILED`、超时为 `COMMAND_TIMEOUT`、无法启动为 `COMMAND_START_FAILED`，执行期间源码摘要变化为 `SOURCE_CHANGED_DURING_RUN` 并把对应 passed 标为 stale。
+- `python -m scripts.quality_evidence --root <repo> --plan <plan.json> --output <path>`：以参数数组运行显式命令，保存 stdout/stderr、退出码、时间和哈希；失败为 `COMMAND_FAILED`、超时为 `COMMAND_TIMEOUT`、无法启动为 `COMMAND_START_FAILED`，执行期间源码摘要变化为 `SOURCE_CHANGED_DURING_RUN` 并把对应 passed 标为 stale。输出路径及日志必须位于仓库外或已被 Git 忽略，否则在运行命令前失败。
 
 ## 本步影响与验收
 

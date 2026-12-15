@@ -25,7 +25,7 @@ description: "执行完整适用的本地质量检查，处置失败、绑定当
 .venv/bin/python -m scripts.quality_evidence --root <目标项目> --plan <检查计划.json> --output .local-evidence/<run>.json
 ```
 
-输出遵循[共享证据契约](../../../scripts/evidence_contract.py)，日志路径与 sha256 写入 `evidence`，`source_version` 绑定执行前源码树摘要。退出码 0 对应 `passed`；非零为 `COMMAND_FAILED`；超时 `COMMAND_TIMEOUT`；无法启动 `COMMAND_START_FAILED`；执行期间源码变化为 `SOURCE_CHANGED_DURING_RUN`，原先的 passed 改为 `stale`。`status=passed` 只表示 runner 未发现 blockers，不是阶段完成或可交接；项目必过集合、失败判断、限制与重验仍由责任人和本技能其余条款判断。输出放在 `.local-evidence/` 或仓库外，不得改动计划来隐藏必需检查或重写失败结果。
+生成的证据包遵循[共享证据契约](../../../scripts/evidence_contract.py)（参数或计划无效时只输出错误 JSON，退出 2），日志路径与 sha256 写入 `evidence`，`source_version` 绑定执行前源码树摘要。退出码 0 对应 `passed`；非零为 `COMMAND_FAILED`；超时 `COMMAND_TIMEOUT`；无法启动 `COMMAND_START_FAILED`；执行期间源码变化为 `SOURCE_CHANGED_DURING_RUN`，原先的 passed 改为 `stale`。`status=passed` 只表示 runner 未发现 blockers，不是阶段完成或可交接；项目必过集合、失败判断、限制与重验仍由责任人和本技能其余条款判断。输出路径及其日志必须位于仓库之外或已被 Git 忽略（本仓库已忽略 `.local-evidence/`；目标项目需先添加该忽略规则）；工具会在执行命令前校验并在未忽略时报错，不运行任何检查。不得改动计划来隐藏必需检查或重写失败结果。
 
 ## 工作方式
 

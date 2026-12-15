@@ -178,6 +178,61 @@ class QualityEvidenceTests(unittest.TestCase):
         self.assertEqual(result, 2)
         self.assertEqual(json.loads(stdout.getvalue())["status"], "blocked")
 
+    def test_unignored_output_is_rejected_before_any_command_runs(self) -> None:
+        (self.root / ".gitignore").unlink()
+        self.git("add", "-A")
+        self.git("commit", "-qm", "remove ignore")
+        self.write_plan(
+            [
+                {
+                    "id": "must-not-run",
+                    "argv": [
+                        sys.executable,
+                        "-c",
+                        "from pathlib import Path; Path('executed.txt').write_text('x')",
+                    ],
+                }
+            ]
+        )
+        with self.assertRaises(PlanError):
+            run_plan(self.root, self.work / "plan.json", self.work / "evidence.json")
+        self.assertFalse((self.root / "executed.txt").exists())
+
+    def test_bad_cwd_is_rejected_before_any_command_runs(self) -> None:
+        self.write_plan(
+            [
+                {
+                    "id": "first",
+                    "argv": [
+                        sys.executable,
+                        "-c",
+                        "from pathlib import Path; Path('ran.txt').write_text('x')",
+                    ],
+                },
+                {"id": "second", "argv": [sys.executable, "-c", "pass"], "cwd": ".."},
+            ]
+        )
+        with self.assertRaises(PlanError):
+            run_plan(self.root, self.work / "plan.json", self.work / "evidence.json")
+        self.assertFalse((self.root / "ran.txt").exists())
+
+    def test_schema_version_bool_and_nonfinite_timeout_are_rejected(self) -> None:
+        path = self.work / "bad-version.json"
+        path.write_text(json.dumps({"schema_version": True, "checks": []}), encoding="utf-8")
+        with self.assertRaises(PlanError):
+            load_plan(path)
+        path = self.write_plan(
+            [
+                {
+                    "id": "bad-timeout",
+                    "argv": [sys.executable, "-c", "pass"],
+                    "timeout_seconds": float("nan"),
+                }
+            ]
+        )
+        with self.assertRaises(PlanError):
+            load_plan(path)
+
     def test_evidence_hashes_match_written_logs(self) -> None:
         packet = self.run_checks([{"id": "hash", "argv": [sys.executable, "-c", "print('x')"]}])
         first = packet["evidence"][0]

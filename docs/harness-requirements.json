@@ -285,7 +285,7 @@
   },
   {
     "path": "docs/quality-gates.md",
-    "sha256": "2eaccb4373e94250a9f1230c4ca5dc2c12e00160100a1697fe9bc213deeca393",
+    "sha256": "5134aabfc0e6fb75edfbddb4a34cebd7efd099127eaac1dd9dbdf08b0eab7625",
     "translation": null
   },
   {
@@ -440,7 +440,7 @@
   },
   {
     "path": "skills/04-implementation-and-self-test/git-branch-management/SKILL.md",
-    "sha256": "c9110661d56859173b8b5258248b900efc7546bd37d1bad749626335f7f4867d",
+    "sha256": "bd861eb650171d09e13b701db9626a70c86dd659341685b2d89894f93f7f5794",
     "translation": null
   },
   {
@@ -515,7 +515,7 @@
   },
   {
     "path": "skills/04-implementation-and-self-test/local-quality-validation/SKILL.md",
-    "sha256": "18d96bdd671bdf881d14c5a9c5d49a96865b901bbac89bbe911da4420bc8af1e",
+    "sha256": "479b82dbd6be7e91b9b2d5decfb115f9000e62a7a5bde9de1fcf3865a9b77234",
     "translation": null
   },
   {
@@ -1714,7 +1714,7 @@
     {"id": "REQ-7a6559472c4d286d", "source": "docs/quality-gates.md", "execution_asset": "docs/quality-gates.md", "applicability": "按原来源完整适用范围、章节前置条件及推荐/可选上下文判断；不从分类推导无条件要求", "line": 76, "section": "阶段 03–06 的共享证据契约", "summary": "[evidence_contract.py](../scripts/evidence_contract.py) 定义阶段 03–06 的 JSON 证据包（schema_version 1）：`tool`、`stage`、`scope`、`source_version`、`observed_at`、`status`、`", "text_sha256": "f07640aad595759402825db50c58e93621345907a4f7de130d29b4b9dc6c7f17", "kind": "instruction", "controls": ["lifecycle"], "capability": "manual-executable", "adoption": "unverified", "gaps": ["GAP-02"]},
     {"id": "REQ-3275c8ec26d1705f", "source": "docs/quality-gates.md", "execution_asset": "docs/quality-gates.md", "applicability": "按原来源完整适用范围、章节前置条件及推荐/可选上下文判断；不从分类推导无条件要求", "line": 78, "section": "阶段 03–06 的共享证据契约", "summary": "当前机械入口：", "text_sha256": "fbe612d1841f7d5dc55c46c3cc3aa7db450b29891d71c940e4573010e1684e43", "kind": "instruction", "controls": ["lifecycle"], "capability": "manual-executable", "adoption": "unverified", "gaps": ["GAP-02"]},
     {"id": "REQ-45878d2befeb4678", "source": "docs/quality-gates.md", "execution_asset": "docs/quality-gates.md", "applicability": "按原来源完整适用范围、章节前置条件及推荐/可选上下文判断；不从分类推导无条件要求", "line": 80, "section": "阶段 03–06 的共享证据契约", "summary": "- `python -m scripts.branch_preflight --root <repo> --default-branch <name>`：只读收集分支、HEAD、默认分支、upstream、worktree、未提交状态和进行中的 Git 操作；`ON_DEFAULT_BRANCH`、`HEAD_DETA", "text_sha256": "84a6593864cb578c0c545523030b70a840e9bbb20bc4da30dcabf6ff6d96fb05", "kind": "instruction", "controls": ["lifecycle"], "capability": "manual-executable", "adoption": "unverified", "gaps": ["GAP-02"]},
-    {"id": "REQ-9fde75132f1efa9e", "source": "docs/quality-gates.md", "execution_asset": "docs/quality-gates.md", "applicability": "按原来源完整适用范围、章节前置条件及推荐/可选上下文判断；不从分类推导无条件要求", "line": 81, "section": "阶段 03–06 的共享证据契约", "summary": "- `python -m scripts.quality_evidence --root <repo> --plan <plan.json> --output <path>`：以参数数组运行显式命令，保存 stdout/stderr、退出码、时间和哈希；失败为 `COMMAND_FAILED`、超时为 `COMMAND", "text_sha256": "6588bcdac3761835c4df59579d158b2ff60e8cd77b6c1f5d550702f807be0a6c", "kind": "instruction", "controls": ["lifecycle"], "capability": "manual-executable", "adoption": "unverified", "gaps": ["GAP-02"]},
+    {"id": "REQ-41685e892ae9139d", "source": "docs/quality-gates.md", "execution_asset": "docs/quality-gates.md", "applicability": "按原来源完整适用范围、章节前置条件及推荐/可选上下文判断；不从分类推导无条件要求", "line": 81, "section": "阶段 03–06 的共享证据契约", "summary": "- `python -m scripts.quality_evidence --root <repo> --plan <plan.json> --output <path>`：以参数数组运行显式命令，保存 stdout/stderr、退出码、时间和哈希；失败为 `COMMAND_FAILED`、超时为 `COMMAND", "text_sha256": "1271dd45851418c2484b729fc8de582b49abdff39f0ab033a353f3481e6fb584", "kind": "instruction", "controls": ["lifecycle"], "capability": "manual-executable", "adoption": "unverified", "gaps": ["GAP-02"]},
     {"id": "REQ-68311874cb3fdb44", "source": "docs/software-development-lifecycle.md", "execution_asset": "docs/software-development-lifecycle.md", "applicability": "按原来源的适用范围、章节前置条件及推荐/可选上下文判断；不从分类推导无条件要求", "line": 5, "section": "目的与适用范围", "summary": "本流程定义产品想法如何变成可安全运行、可观测、可持续演进的软件。适用于新功能、缺陷修复、技术债治理、依赖升级和重构。阶段可根据变更风险精简，但不跳过合适的证据与质量门禁。", "text_sha256": "91e80d4e2ac3757cff7db1ffe39e9d9e9b967fbd75e36cc28b05d2210e269b01", "kind": "instruction", "controls": ["lifecycle"], "capability": "manual-executable", "adoption": "unverified", "gaps": ["GAP-02"]},
     {"id": "REQ-a226917a25587582", "source": "docs/software-development-lifecycle.md", "execution_asset": "docs/software-development-lifecycle.md", "applicability": "按原来源的适用范围、章节前置条件及推荐/可选上下文判断；不从分类推导无条件要求", "line": 32, "section": "端到端流程", "summary": "可编辑的逐页总览见 [Harness 资产全景图](assets/harness-assets-overview.drawio)（[PNG 预览](assets/harness-assets-overview.png)）：八阶段闭环、阶段门禁与 SKILL 路由、跨项目采用、GitHub 自动化回路和资产入口地图。图只", "text_sha256": "bcfec024f3a7365ded74d2f4e5ad994e7fb8c591e94610f075d6a5f7eda0af55", "kind": "instruction", "controls": ["lifecycle"], "capability": "manual-executable", "adoption": "unverified", "gaps": ["GAP-02"]},
     {"id": "REQ-aed961436f61801a", "source": "docs/software-development-lifecycle.md", "execution_asset": "docs/software-development-lifecycle.md", "applicability": "按原来源的适用范围、章节前置条件及推荐/可选上下文判断；不从分类推导无条件要求", "line": 7, "section": "目的与适用范围", "summary": "本文与阶段 workflow、SKILL、交付模板和演练共同属于项目三层边界的第一层。GitHub 自动化只选择性落实其中可机械验证的规则；平台实现不得反向缩窄本流程，也不替代人工判断与责任。", "text_sha256": "d627dffcad67cb5dbf59817296cbe973329b49ce8c9349e29fb91c62c0182f0c", "kind": "mandatory", "controls": ["lifecycle"], "capability": "manual-executable", "adoption": "unverified", "gaps": ["GAP-02"]},
@@ -2586,7 +2586,7 @@
     {"id": "REQ-0d3322ee2d708b21", "source": "skills/04-implementation-and-self-test/git-branch-management/SKILL.md", "execution_asset": "skills/04-implementation-and-self-test/git-branch-management/SKILL.md", "applicability": "按原来源的适用范围、章节前置条件及推荐/可选上下文判断；不从分类推导无条件要求", "line": 45, "section": "输出与边界", "summary": "记录任务分支、实际基线/同步结果、工作归属、操作及检查结果；恢复记录原提交与新位置，清理记录 PR/head、远端删除及本地保留/删除理由。不能验证的条件明确记为未完成。", "text_sha256": "3e10996ceb6636dd990a400b7fc994587f027bee7782ce55af79c61b5f3f2e5b", "kind": "mandatory", "controls": ["branch"], "capability": "manual-executable", "adoption": "unverified", "gaps": ["GAP-04"]},
     {"id": "REQ-2c3fdd79b61f6e32", "source": "skills/04-implementation-and-self-test/git-branch-management/SKILL.md", "execution_asset": "skills/04-implementation-and-self-test/git-branch-management/SKILL.md", "applicability": "按原来源的适用范围、章节前置条件及推荐/可选上下文判断；不从分类推导无条件要求", "line": 47, "section": "输出与边界", "summary": "远端保护/自动删分支设置交给 `github-repository-bootstrap`，PR 评审和合入判断交给 `github-pr-integration` / `merge-readiness`。本技能不合并 PR、不绕过保护，也不把本地同步成功当成远端治理或交付通过。", "text_sha256": "9838d9dfa583d06d0534df3c52d845ec4dd744199d544070d4437c7581c56c2a", "kind": "instruction", "controls": ["branch", "governance"], "capability": "manual-executable", "adoption": "unverified", "gaps": ["GAP-04"]},
     {"id": "REQ-33e7b52587df7cfa", "source": "skills/04-implementation-and-self-test/git-branch-management/SKILL.md", "execution_asset": "skills/04-implementation-and-self-test/git-branch-management/SKILL.md", "applicability": "按原来源的适用范围、章节前置条件及推荐/可选上下文判断；不从分类推导无条件要求", "line": 21, "section": "机械预检", "summary": "准备、同步或恢复前可运行只读预检（在完整 harness checkout 中）：", "text_sha256": "263eebf0cb86d96130ac82da49e2ec1427a7db32c8425c6abbb9e37552d0c911", "kind": "instruction", "controls": ["branch"], "capability": "manual-executable", "adoption": "unverified", "gaps": ["GAP-04"]},
-    {"id": "REQ-0b0464e53016d6a5", "source": "skills/04-implementation-and-self-test/git-branch-management/SKILL.md", "execution_asset": "skills/04-implementation-and-self-test/git-branch-management/SKILL.md", "applicability": "按原来源的适用范围、章节前置条件及推荐/可选上下文判断；不从分类推导无条件要求", "line": 27, "section": "机械预检", "summary": "输出遵循[共享证据契约](../../../scripts/evidence_contract.py)。`status` 只说明预检是否发现 blockers，不授予写权限。阻断码：`ON_DEFAULT_BRANCH`、`HEAD_DETACHED`、`DEFAULT_BRANCH_UNKNOWN`、`GIT_OPE", "text_sha256": "97b5fe8dcb51a0b939bfba74d61f8fcb551d8bb1b27a5e02f7dd5d7ca95fb52a", "kind": "instruction", "controls": ["branch"], "capability": "manual-executable", "adoption": "unverified", "gaps": ["GAP-04"]},
+    {"id": "REQ-229f1dd6b5969e88", "source": "skills/04-implementation-and-self-test/git-branch-management/SKILL.md", "execution_asset": "skills/04-implementation-and-self-test/git-branch-management/SKILL.md", "applicability": "按原来源的适用范围、章节前置条件及推荐/可选上下文判断；不从分类推导无条件要求", "line": 27, "section": "机械预检", "summary": "成功运行时输出遵循[共享证据契约](../../../scripts/evidence_contract.py)（非 Git 目录等使用错误只输出错误 JSON，退出 2）。`status` 只说明预检是否发现 blockers，不授予写权限。阻断码：`ON_DEFAULT_BRANCH`、`HEAD_DETACHED", "text_sha256": "810c4fff6d4f8e3ac5d054a0f1c82f7248e7621dab1f117c34cf331b43aa8fff", "kind": "instruction", "controls": ["branch"], "capability": "manual-executable", "adoption": "unverified", "gaps": ["GAP-04"]},
     {"id": "REQ-4cc67078a46db42c", "source": "skills/04-implementation-and-self-test/harmonyos-implementation-and-self-test/SKILL.md", "execution_asset": "skills/04-implementation-and-self-test/harmonyos-implementation-and-self-test/SKILL.md", "applicability": "按原来源的适用范围、章节前置条件及推荐/可选上下文判断；不从分类推导无条件要求", "line": 13, "section": "HarmonyOS 实现与自测", "summary": "在既有 HarmonyOS 架构、SDK/API 和设备支持范围内实现可审查的平台变更，并形成 HarmonyOS 专属自测证据。跨移动平台共享逻辑和一致性由 `mobile-implementation-and-self-test` 协调；本 SKILL 不负责签名审批、AppGallery Connect 或应用市", "text_sha256": "f26a4eb658ec6fabc9a0eb81dd3f10d243ae62a81b4c427224ff4e6c2ed28ad6", "kind": "instruction", "controls": ["lifecycle"], "capability": "manual-executable", "adoption": "unverified", "gaps": ["GAP-02"]},
     {"id": "REQ-8e09ce05a6c593de", "source": "skills/04-implementation-and-self-test/harmonyos-implementation-and-self-test/SKILL.md", "execution_asset": "skills/04-implementation-and-self-test/harmonyos-implementation-and-self-test/SKILL.md", "applicability": "按原来源的适用范围、章节前置条件及推荐/可选上下文判断；不从分类推导无条件要求", "line": 17, "section": "输入", "summary": "验收标准、交互设计、compatible/target API、目标设备形态、技术设计和风险等级。", "text_sha256": "4fc3c73d98380e9efb807185744ae02c383685446917f3ed20a59b5c20a21b90", "kind": "instruction", "controls": ["lifecycle"], "capability": "manual-executable", "adoption": "unverified", "gaps": ["GAP-02"]},
     {"id": "REQ-489f39aa79e0a2eb", "source": "skills/04-implementation-and-self-test/harmonyos-implementation-and-self-test/SKILL.md", "execution_asset": "skills/04-implementation-and-self-test/harmonyos-implementation-and-self-test/SKILL.md", "applicability": "按原来源的适用范围、章节前置条件及推荐/可选上下文判断；不从分类推导无条件要求", "line": 18, "section": "输入", "summary": "ArkTS/ArkUI、Stage 模型、module/product/buildMode、依赖管理、数据存储、权限、系统能力和遥测约定。", "text_sha256": "34b5913dcac779c21a16661c4ad667a2a69e95c3c5030a2cc234f6f9403adbf5", "kind": "instruction", "controls": ["lifecycle"], "capability": "manual-executable", "adoption": "unverified", "gaps": ["GAP-02"]},
@@ -2874,7 +2874,7 @@
     {"id": "REQ-f5ec2b6915ec9326", "source": "skills/04-implementation-and-self-test/local-quality-validation/SKILL.md", "execution_asset": "skills/04-implementation-and-self-test/local-quality-validation/SKILL.md", "applicability": "按原来源的适用范围、章节前置条件及推荐/可选上下文判断；不从分类推导无条件要求", "line": 55, "section": "停止条件", "summary": "当本地失败指向代码或设计问题时，回到实现与自测；不得隐藏、删除或禁用测试来制造成功结果。", "text_sha256": "4c9c2fe3e1a282caf942d00f6b84679d990693cb5b014d193c274c271d51fc14", "kind": "mandatory", "controls": ["lifecycle"], "capability": "manual-executable", "adoption": "unverified", "gaps": ["GAP-02"]},
     {"execution_asset": "skills/04-implementation-and-self-test/local-quality-validation/SKILL.md", "applicability": "按原来源的适用范围、章节前置条件及推荐/可选上下文判断；不从分类推导无条件要求", "id": "REQ-400b4497d18cd63f", "source": "skills/04-implementation-and-self-test/local-quality-validation/SKILL.md", "line": 56, "section": "停止条件", "summary": "- 任何本阶段必需验证缺失均阻止正式交接；只停受影响推进，未受影响授权工作可继续。高风险缺口另按既有专业/人类决定处理，不由本技能接受风险。", "text_sha256": "eaa5340a00d4e9c7bb0a2ab5f920ae5a6baf6281390d21033c95a602e890178f", "kind": "instruction", "controls": ["lifecycle"], "capability": "manual-executable", "adoption": "unverified", "gaps": ["GAP-02"]},
     {"id": "REQ-0aeeec9fa3e0803f", "source": "skills/04-implementation-and-self-test/local-quality-validation/SKILL.md", "execution_asset": "skills/04-implementation-and-self-test/local-quality-validation/SKILL.md", "applicability": "按原来源的适用范围、章节前置条件及推荐/可选上下文判断；不从分类推导无条件要求", "line": 22, "section": "机械记录入口", "summary": "将选定检查写为计划 JSON（`schema_version: 1`，`checks` 每项含 `id`、`argv` 参数数组和可选 `cwd`、`timeout_seconds`），再运行：", "text_sha256": "a1ff6c371835dd7e23159cc9b4511445cf0407b0796f3335938da88dea6f7860", "kind": "instruction", "controls": ["lifecycle"], "capability": "manual-executable", "adoption": "unverified", "gaps": ["GAP-02"]},
-    {"id": "REQ-5e01c2ae22772d80", "source": "skills/04-implementation-and-self-test/local-quality-validation/SKILL.md", "execution_asset": "skills/04-implementation-and-self-test/local-quality-validation/SKILL.md", "applicability": "按原来源的适用范围、章节前置条件及推荐/可选上下文判断；不从分类推导无条件要求", "line": 28, "section": "机械记录入口", "summary": "输出遵循[共享证据契约](../../../scripts/evidence_contract.py)，日志路径与 sha256 写入 `evidence`，`source_version` 绑定执行前源码树摘要。退出码 0 对应 `passed`；非零为 `COMMAND_FAILED`；超时 `COMMAND_TI", "text_sha256": "855edd155cc947fc0b120a6457148467eea836234d73f63bf2610d38368d28d9", "kind": "instruction", "controls": ["lifecycle"], "capability": "manual-executable", "adoption": "unverified", "gaps": ["GAP-02"]},
+    {"id": "REQ-b16b0da1b26fec7d", "source": "skills/04-implementation-and-self-test/local-quality-validation/SKILL.md", "execution_asset": "skills/04-implementation-and-self-test/local-quality-validation/SKILL.md", "applicability": "按原来源的适用范围、章节前置条件及推荐/可选上下文判断；不从分类推导无条件要求", "line": 28, "section": "机械记录入口", "summary": "生成的证据包遵循[共享证据契约](../../../scripts/evidence_contract.py)（参数或计划无效时只输出错误 JSON，退出 2），日志路径与 sha256 写入 `evidence`，`source_version` 绑定执行前源码树摘要。退出码 0 对应 `passed`；非零为 `C", "text_sha256": "f08f1fb339d48df21bd4f7627550e43ea4d997b4c563d42f5fec019bb48a22a0", "kind": "instruction", "controls": ["lifecycle"], "capability": "manual-executable", "adoption": "unverified", "gaps": ["GAP-02"]},
     {"id": "REQ-611fb2c688df5e43", "source": "skills/04-implementation-and-self-test/mobile-cli-execution/SKILL.md", "execution_asset": "skills/04-implementation-and-self-test/mobile-cli-execution/SKILL.md", "applicability": "按原来源的适用范围、章节前置条件及推荐/可选上下文判断；不从分类推导无条件要求", "line": 13, "section": "移动端 CLI 执行", "summary": "将 iOS、Android 和 HarmonyOS 开发与验证任务转化为可重复、目标明确且可审计的命令行执行。平台实现范围和验证结论仍由对应开发/验证 SKILL 负责；本 SKILL 只负责工具调用、目标生命周期和原始证据。", "text_sha256": "444fad393cdb160f56a0ca3ab486bcde781088c5ae5a834b49f16b929280915f", "kind": "instruction", "controls": ["lifecycle"], "capability": "manual-executable", "adoption": "unverified", "gaps": ["GAP-02"]},
     {"id": "REQ-608ddf1da68e834c", "source": "skills/04-implementation-and-self-test/mobile-cli-execution/SKILL.md", "execution_asset": "skills/04-implementation-and-self-test/mobile-cli-execution/SKILL.md", "applicability": "按原来源的适用范围、章节前置条件及推荐/可选上下文判断；不从分类推导无条件要求", "line": 17, "section": "使用方式", "summary": "1. 始终先读 通用执行与证据规则。", "text_sha256": "617861b737391abef4a173d9e007b60c66972d5f9e4f715ffd2e63aec04f597b", "kind": "instruction", "controls": ["lifecycle"], "capability": "manual-executable", "adoption": "unverified", "gaps": ["GAP-02"]},
     {"id": "REQ-c1b05d5d61efc847", "source": "skills/04-implementation-and-self-test/mobile-cli-execution/SKILL.md", "execution_asset": "skills/04-implementation-and-self-test/mobile-cli-execution/SKILL.md", "applicability": "按原来源的适用范围、章节前置条件及推荐/可选上下文判断；不从分类推导无条件要求", "line": 18, "section": "使用方式", "summary": "2. 只读取任务涉及的平台参考；跨平台任务读取所有涉及项：", "text_sha256": "cc8e58d37c8bf0c7cfcda5b91f6e116e8d81851c70ce6affab355235645fdf27", "kind": "instruction", "controls": ["lifecycle"], "capability": "manual-executable", "adoption": "unverified", "gaps": ["GAP-02"]},
@@ -17410,6 +17410,36 @@
     "disposition": "replaced",
     "replacements": [
       "REQ-701edc6827838fc7"
+    ]
+  },
+  {
+    "id": "REQ-9fde75132f1efa9e",
+    "owner": "quality-lead",
+    "reason": "补充未忽略输出路径的 fail-closed 校验及文档表述；原新增条款被更完整的同职责文字替代。",
+    "decision": "当前阶段03–06证据工具切片；独立复核后交付。",
+    "disposition": "replaced",
+    "replacements": [
+      "REQ-41685e892ae9139d"
+    ]
+  },
+  {
+    "id": "REQ-5e01c2ae22772d80",
+    "owner": "quality-lead",
+    "reason": "补充未忽略输出路径的 fail-closed 校验及文档表述；原新增条款被更完整的同职责文字替代。",
+    "decision": "当前阶段03–06证据工具切片；独立复核后交付。",
+    "disposition": "replaced",
+    "replacements": [
+      "REQ-b16b0da1b26fec7d"
+    ]
+  },
+  {
+    "id": "REQ-0b0464e53016d6a5",
+    "owner": "quality-lead",
+    "reason": "修正机械预检 SKILL 对成功输出契约的表述，并明确使用错误 JSON 不冒充证据包。",
+    "decision": "当前阶段03–06证据工具切片；独立复核后交付。",
+    "disposition": "replaced",
+    "replacements": [
+      "REQ-229f1dd6b5969e88"
     ]
   }
 ]

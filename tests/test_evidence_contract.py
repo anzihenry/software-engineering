@@ -78,6 +78,16 @@ class EvidenceContractTests(unittest.TestCase):
         packet["status"] = "blocked"
         self.assertTrue(validate_packet(packet))
 
+    def test_unhashable_stage_or_state_is_a_structural_error(self) -> None:
+        for bad_stage in ([], {}):
+            packet = self.packet()
+            packet["stage"] = bad_stage
+            self.assertTrue(validate_packet(packet))
+        for bad_state in ([], {}):
+            packet = self.packet()
+            packet["checks"]["git.repository"]["state"] = bad_state
+            self.assertTrue(validate_packet(packet))
+
     def test_evidence_paths_and_hashes_are_validated(self) -> None:
         packet = self.packet()
         packet["evidence"] = [{"path": "evidence.txt", "sha256": "not-a-hash"}]
