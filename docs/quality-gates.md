@@ -81,6 +81,7 @@ updated: "2026-12-16"
 - `python -m scripts.quality_evidence --root <repo> --plan <plan.json> --output <path>`：以参数数组运行显式命令，保存 stdout/stderr、退出码、时间和哈希；失败为 `COMMAND_FAILED`、超时为 `COMMAND_TIMEOUT`、无法启动为 `COMMAND_START_FAILED`，执行期间源码摘要变化为 `SOURCE_CHANGED_DURING_RUN` 并把对应 passed 标为 stale。输出路径及日志必须位于仓库外或已被 Git 忽略，否则在运行命令前失败。
 - `python -m scripts.verification_plan --root <repo> --plan <verification-plan.json>`：按同一契约检查阶段03验证计划的结构、覆盖和引用；未覆盖或引用未知为 `VERIFICATION_COVERAGE_MISSING` / `VERIFICATION_UNKNOWN_REQUIREMENT`，不执行检查，也不代表验证通过。
 - `python -m scripts.pr_readiness --root <checkout> --repository OWNER/REPO --pr <N> --required-check <name>`：只读读取 GitHub PR 与 check-runs，核对当前 checkout/head 和必需检查，并可比较给定本地证据的 `source_version`；输出 stage 05 证据包，不认证 App 身份或评审、不产生合入授权。
+- `python -m scripts.release_health --root <repo> --health <health.json>`：按阈值、窗口、最低样本对调用方提供的发布观测给出 `passed` / `observe` / `abnormal` / `indeterminate` verdict，并写入 stage 06 证据包；不采集指标、不执行批次动作。
 
 ## 本步影响与验收
 

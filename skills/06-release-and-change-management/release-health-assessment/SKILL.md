@@ -12,6 +12,16 @@ description: "依据预设业务与技术健康信号判断发布批次应继续
 
 按[健康与恢复契约](../../../docs/workflows/06-release-and-change-management.md#健康判定与恢复决策)判断当前批次，提供建议，不在未授权时执行处置。
 
+## 机械判定入口
+
+将本批次预设阈值、窗口、最低样本和实际观测写为 JSON（`schema_version: 1`，`scope` 与 `metrics`；每项含 `id`、`source`、`operator`（`max` 或 `min`）、`threshold`、`value`、`samples`、`required_samples`、`window_seconds`、`required_window_seconds`；`max` 要求 `value <= threshold`，`min` 要求 `value >= threshold`），运行：
+
+```sh
+.venv/bin/python -m scripts.release_health --root <repo> --health <health.json>
+```
+
+输出[共享证据契约](../../../scripts/evidence_contract.py)的 stage 06 证据包，`details.verdict` 为 `passed`、`observe`、`abnormal` 或 `indeterminate`；`status=passed` 仅表示提交的观测满足预设条件。阻断码：`HEALTH_THRESHOLD_VIOLATION`、`HEALTH_SAMPLE_INSUFFICIENT`、`HEALTH_WINDOW_INSUFFICIENT`、`HEALTH_DATA_UNAVAILABLE`；`value: null` 表示缺观测。脚本只计算调用方提供的观测，不采集指标、不判断来源真实性、不改变批次、不执行恢复，也不替代责任人的继续/暂停决定。
+
 ## 证据与判定
 
 - 先核对候选/制品、deployment、配置、批次/范围和预设标准；技术可用性/错误/延迟/资源/依赖、业务路径、SLO/告警/用户反馈、数据完整性与影响范围逐项有来源、基线/对照、阈值、统计窗口、最低有效样本和责任人。
