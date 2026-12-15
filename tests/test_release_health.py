@@ -99,6 +99,11 @@ class ReleaseHealthTests(unittest.TestCase):
             health([metric(operator="between")]),
             health([metric(value=float("nan"))]),
             health([metric(samples=-1)]),
+            health([metric(required_samples=0)]),
+            health([metric(window_seconds=0)]),
+            health([metric(required_window_seconds=-1)]),
+            health([metric(operator=[])]),
+            health([metric(operator={})]),
             {"schema_version": 1, "scope": "x", "metrics": [metric()], "unexpected": 1},
         ):
             with self.subTest(bad=bad), self.assertRaises(HealthPlanError):

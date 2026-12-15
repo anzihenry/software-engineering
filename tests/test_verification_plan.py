@@ -117,6 +117,16 @@ class VerificationPlanTests(unittest.TestCase):
 
                 parse_plan(plan)
 
+    def test_non_string_kind_or_node_raises_plan_error(self) -> None:
+        for field, value in (("kind", []), ("kind", {}), ("node", []), ("node", {})):
+            plan = valid_plan()
+            if field == "kind":
+                plan["requirements"][0]["kind"] = value
+            else:
+                plan["checks"][0]["node"] = value
+            with self.subTest(field=field, value=value), self.assertRaises(PlanError):
+                evaluate_plan(self.root, plan)
+
     def test_main_returns_one_for_coverage_block_and_two_for_bad_plan(self) -> None:
         plan = valid_plan()
         plan["checks"][1]["covers"] = ["AC-1"]

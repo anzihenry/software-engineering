@@ -66,7 +66,8 @@ def parse_plan(value: object) -> dict[str, object]:
         if identifier in requirement_ids:
             raise PlanError(f"duplicate requirement id {identifier!r}")
         requirement_ids.add(identifier)
-        if item.get("kind") not in KINDS:
+        kind = item.get("kind")
+        if not isinstance(kind, str) or kind not in KINDS:
             raise PlanError(f"{label}.kind must be acceptance or risk")
         if not _nonempty(item.get("source")):
             raise PlanError(f"{label}.source must be non-empty")
@@ -92,7 +93,8 @@ def parse_plan(value: object) -> dict[str, object]:
             or not all(isinstance(entry, str) and entry for entry in covers)
         ):
             raise PlanError(f"{label}.covers must be a non-empty requirement ID list")
-        if item.get("node") not in NODES:
+        node = item.get("node")
+        if not isinstance(node, str) or node not in NODES:
             raise PlanError(f"{label}.node must be one of 03, 04, 05, 06")
         for field in CHECK_FIELDS:
             if not _nonempty(item.get(field)):

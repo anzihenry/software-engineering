@@ -14,7 +14,7 @@ description: "依据预设业务与技术健康信号判断发布批次应继续
 
 ## 机械判定入口
 
-将本批次预设阈值、窗口、最低样本和实际观测写为 JSON（`schema_version: 1`，`scope` 与 `metrics`；每项含 `id`、`source`、`operator`（`max` 或 `min`）、`threshold`、`value`、`samples`、`required_samples`、`window_seconds`、`required_window_seconds`；`max` 要求 `value <= threshold`，`min` 要求 `value >= threshold`），运行：
+将本批次预设阈值、窗口、最低样本和实际观测写为 JSON（`schema_version: 1`，`scope` 与 `metrics`；每项含 `id`、`source`、`operator`（`max` 或 `min`）、`threshold`、`value`、`samples`、`required_samples`、`window_seconds`、`required_window_seconds`；窗口为正数、`required_samples` 为正整数；`max` 要求 `value <= threshold`，`min` 要求 `value >= threshold`），运行：
 
 ```sh
 .venv/bin/python -m scripts.release_health --root <repo> --health <health.json>

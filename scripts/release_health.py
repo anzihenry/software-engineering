@@ -82,14 +82,21 @@ def parse_health(value: object) -> dict[str, object]:
         ids.add(identifier)
         if not isinstance(metric.get("source"), str) or not metric["source"].strip():
             raise HealthPlanError(f"{label}.source must be non-empty")
-        if metric.get("operator") not in {"max", "min"}:
+        operator = metric.get("operator")
+        if not isinstance(operator, str) or operator not in {"max", "min"}:
             raise HealthPlanError(f"{label}.operator must be max or min")
         _number(metric.get("threshold"), f"{label}.threshold")
         _number(metric.get("value"), f"{label}.value", allow_none=True)
         _count(metric.get("samples"), f"{label}.samples")
-        _count(metric.get("required_samples"), f"{label}.required_samples")
-        _number(metric.get("window_seconds"), f"{label}.window_seconds")
-        _number(metric.get("required_window_seconds"), f"{label}.required_window_seconds")
+        required_samples = _count(metric.get("required_samples"), f"{label}.required_samples")
+        if required_samples <= 0:
+            raise HealthPlanError(f"{label}.required_samples must be positive")
+        window = _number(metric.get("window_seconds"), f"{label}.window_seconds")
+        required_window = _number(
+            metric.get("required_window_seconds"), f"{label}.required_window_seconds"
+        )
+        if window is None or window <= 0 or required_window is None or required_window <= 0:
+            raise HealthPlanError(f"{label} windows must be positive")
     return value
 
 

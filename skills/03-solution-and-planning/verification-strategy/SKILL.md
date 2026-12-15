@@ -23,7 +23,7 @@ description: "将验收与风险映射到可执行验证，区分进入开发前
 
 ## 机械计划检查
 
-将验收/风险与验证项写成 JSON 计划（`schema_version: 1`；`requirements` 每项含 `id`、`kind`、`source`；`checks` 每项含 `id`、`covers`、`node`、`scenario`、`method`、`environment`、`criterion`、`owner`、`evidence`、`failure_stop`），并运行：
+将验收/风险与验证项写成 JSON 计划（`schema_version: 1`；`requirements` 每项含 `id`、`kind`、`source`；`checks` 每项含 `id`、`covers`、`node`（`03`、`04`、`05` 或 `06`）、`scenario`、`method`、`environment`、`criterion`、`owner`、`evidence`、`failure_stop`），并运行：
 
 ```sh
 .venv/bin/python -m scripts.verification_plan --root <repo> --plan <verification-plan.json>

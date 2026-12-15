@@ -27,7 +27,7 @@ description: "解读受控 CI 中构建、测试、分析与安全门禁的结�
 .venv/bin/python -m scripts.pr_readiness --root <checkout> --repository OWNER/REPO --pr <N> --required-check validate --required-check lifecycle-policy [--evidence <evidence.json> ...]
 ```
 
-输出[共享证据契约](../../../scripts/evidence_contract.py)的 stage 05 证据包（`tool=pr-readiness`）：核对 checkout=PR head、PR open/非 draft、必需 check 对当前 head 的结果，并把给定本地证据的 `source_version` 与当前源码摘要比较。阻断码：`CHECKOUT_NOT_AT_PR_HEAD`、`CHECKOUT_DIRTY`、`PR_NOT_OPEN`、`PR_IS_DRAFT`、`REQUIRED_CHECK_MISSING`、`REQUIRED_CHECK_STALE`、`REQUIRED_CHECK_NOT_SUCCESS`、`EVIDENCE_INVALID`、`EVIDENCE_SOURCE_MISMATCH`。它的 `status=passed` 不是合入就绪；不替代 App 身份核验、独立评审、领域验证、文档 gate、系统级验证或 merge-readiness 汇总。
+输出[共享证据契约](../../../scripts/evidence_contract.py)的 stage 05 证据包（`tool=pr-readiness`）：核对 checkout=PR head、PR open/非 draft、必需 check 对当前 head 的结果，并把给定本地证据的 `source_version` 与当前源码摘要比较。同一 name 的当前 head 全部 check-run 必须成功（重试不能抹掉此前失败）；给定证据自身 `status` 或检查未通过时以 `EVIDENCE_NOT_PASSED` 阻断。阻断码：`CHECKOUT_NOT_AT_PR_HEAD`、`CHECKOUT_DIRTY`、`PR_NOT_OPEN`、`PR_IS_DRAFT`、`REQUIRED_CHECK_MISSING`、`REQUIRED_CHECK_STALE`、`REQUIRED_CHECK_NOT_SUCCESS`、`EVIDENCE_INVALID`、`EVIDENCE_SOURCE_MISMATCH`、`EVIDENCE_NOT_PASSED`。它的 `status=passed` 不是合入就绪；不替代 App 身份核验、独立评审、领域验证、文档 gate、系统级验证或 merge-readiness 汇总。
 
 ## 工作方式
 

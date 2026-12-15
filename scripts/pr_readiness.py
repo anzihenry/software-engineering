@@ -15,7 +15,7 @@ from collections.abc import Callable
 from datetime import UTC, datetime
 from pathlib import Path
 
-from scripts.evidence_contract import ContractError, blocker, build_packet, read_packet
+from scripts.evidence_contract import blocker, build_packet, read_packet
 from scripts.source_state import source_state
 
 TOOL = "pr-readiness"
@@ -104,6 +104,9 @@ def evaluate_pr(
             )
         )
 
+    if not isinstance(pr.get("draft"), bool):
+        raise ReadinessError("PR draft must be a boolean")
+    draft = pr["draft"]
     open_state = pr.get("state") == "open" and not pr.get("merged", False)
     checks["github.pr.open"] = {
         "state": "passed" if open_state else "failed",
@@ -113,7 +116,6 @@ def evaluate_pr(
         blockers.append(
             blocker("PR_NOT_OPEN", "the pull request is not open", check="github.pr.open")
         )
-    draft = bool(pr.get("draft"))
     checks["github.pr.ready"] = {
         "state": "failed" if draft else "passed",
         "reason": "PR is still a draft" if draft else "PR is not a draft",
@@ -137,10 +139,16 @@ def evaluate_pr(
                 )
             )
             continue
-        latest = max(matching, key=lambda item: item.get("id", 0))
-        run_state, reason = _check_state(latest)
-        if latest.get("head_sha") != head:
-            run_state, reason = "stale", f"check-run is for head {latest.get('head_sha')}"
+        on_head = [run for run in matching if run.get("head_sha") == head]
+        if not on_head:
+            old_heads = sorted({str(run.get("head_sha")) for run in matching})
+            checks[check_key] = {
+                "state": "stale",
+                "reason": f"check-runs are for other head(s): {', '.join(old_heads)}",
+                "runs": [
+                    {"id": run.get("id"), "head_sha": run.get("head_sha")} for run in matching
+                ],
+            }
             blockers.append(
                 blocker(
                     "REQUIRED_CHECK_STALE",
@@ -148,52 +156,105 @@ def evaluate_pr(
                     check=check_key,
                 )
             )
-        elif run_state != "passed":
+            continue
+        run_details = []
+        has_failed = False
+        for run in sorted(on_head, key=lambda item: item.get("id", 0)):
+            run_state, reason = _check_state(run)
+            has_failed = has_failed or run_state == "failed"
+            run_details.append(
+                {
+                    "id": run.get("id"),
+                    "state": run_state,
+                    "reason": reason,
+                    "conclusion": run.get("conclusion"),
+                    "url": run.get("html_url"),
+                }
+            )
+        nonpassing = [detail for detail in run_details if detail["state"] != "passed"]
+        if nonpassing:
+            checks[check_key] = {
+                "state": "failed" if has_failed else "not-run",
+                "reason": "; ".join(
+                    f"run {detail['id']}: {detail['state']} ({detail['reason']})"
+                    for detail in nonpassing
+                ),
+                "runs": run_details,
+            }
             blockers.append(
                 blocker(
                     "REQUIRED_CHECK_NOT_SUCCESS",
-                    f"required check {name}: {reason}",
+                    f"required check {name} is not successful in all on-head runs",
                     check=check_key,
                 )
             )
-        checks[check_key] = {
-            "state": run_state,
-            "reason": reason,
-            "id": latest.get("id"),
-            "head_sha": latest.get("head_sha"),
-            "conclusion": latest.get("conclusion"),
-            "url": latest.get("html_url"),
-        }
+        else:
+            checks[check_key] = {
+                "state": "passed",
+                "reason": "all on-head check-runs completed successfully",
+                "runs": run_details,
+            }
 
     evidence_details: list[dict[str, object]] = []
     for index, path in enumerate(evidence_paths or [], start=1):
         key = f"evidence.{index}"
         try:
             packet = read_packet(path)
-            same = packet.get("source_version") == state["digest"]
-            checks[key] = {
-                "state": "passed" if same else "stale",
-                "reason": (
-                    f"evidence source {packet.get('source_version')} vs current {state['digest']}"
-                ),
-            }
-            evidence_details.append(
-                {"path": str(path), "tool": packet.get("tool"), "state": checks[key]["state"]}
-            )
-            if not same:
-                blockers.append(
-                    blocker(
-                        "EVIDENCE_SOURCE_MISMATCH",
-                        f"evidence packet {path} does not match the current source digest",
-                        check=key,
-                    )
-                )
         except (OSError, ValueError, json.JSONDecodeError) as error:
             checks[key] = {"state": "blocked", "reason": str(error)}
             evidence_details.append({"path": str(path), "state": "blocked", "error": str(error)})
             blockers.append(
                 blocker("EVIDENCE_INVALID", f"evidence packet {path} is invalid", check=key)
             )
+            continue
+        same = packet.get("source_version") == state["digest"]
+        inner_checks = packet.get("checks")
+        nonpassing_checks: list[str] = []
+        if isinstance(inner_checks, dict):
+            for name, item in inner_checks.items():
+                if not isinstance(item, dict) or item.get("state") not in {
+                    "passed",
+                    "not-applicable",
+                }:
+                    state_name = item.get("state") if isinstance(item, dict) else item
+                    nonpassing_checks.append(f"{name}:{state_name}")
+        inner_blocked = (
+            packet.get("status") != "passed"
+            or bool(packet.get("blockers"))
+            or bool(nonpassing_checks)
+        )
+        if not same:
+            evidence_state = "stale"
+            evidence_reason = (
+                f"evidence source {packet.get('source_version')} vs current {state['digest']}"
+            )
+            blockers.append(
+                blocker(
+                    "EVIDENCE_SOURCE_MISMATCH",
+                    f"evidence packet {path} does not match the current source digest",
+                    check=key,
+                )
+            )
+        elif inner_blocked:
+            evidence_state = "blocked"
+            evidence_reason = f"inner status is {packet.get('status')!r}; non-passing checks: " + (
+                ", ".join(nonpassing_checks) or "see inner blockers"
+            )
+            blockers.append(
+                blocker("EVIDENCE_NOT_PASSED", f"evidence packet {path} is not passed", check=key)
+            )
+        else:
+            evidence_state = "passed"
+            evidence_reason = "source matches and inner evidence passed"
+        checks[key] = {
+            "state": evidence_state,
+            "reason": evidence_reason,
+            "packet_status": packet.get("status"),
+            "inner_blockers": packet.get("blockers", []),
+        }
+        evidence_details.append(
+            {"path": str(path), "tool": packet.get("tool"), "state": evidence_state}
+        )
 
     return build_packet(
         tool=TOOL,
@@ -226,7 +287,10 @@ def _gh_api(endpoint: str) -> object:
     result = subprocess.run(arguments, capture_output=True, text=True, check=False, timeout=120)
     if result.returncode != 0:
         raise ReadinessError(result.stderr.strip() or "gh api failed")
-    value = json.loads(result.stdout)
+    try:
+        value = json.loads(result.stdout)
+    except json.JSONDecodeError as error:
+        raise ReadinessError("gh api returned invalid JSON") from error
     if "check-runs" in endpoint:
         pages = value if isinstance(value, list) else [value]
         return [
@@ -259,7 +323,7 @@ def main(arguments: list[str] | None = None) -> int:
             evidence_paths=args.evidence,
             observed_at=datetime.now(UTC),
         )
-    except (ReadinessError, ContractError, subprocess.SubprocessError) as error:
+    except (ValueError, OSError, subprocess.SubprocessError) as error:
         print(
             json.dumps(
                 {"tool": TOOL, "status": "blocked", "error": str(error)},
