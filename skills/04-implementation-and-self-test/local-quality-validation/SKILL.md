@@ -17,6 +17,16 @@ description: "执行完整适用的本地质量检查，处置失败、绑定当
 - 代码变更、自测记录、风险等级、验证策略和项目定义的本地/CI 检查。
 - 必要的工具版本、环境约束及测试数据说明。
 
+## 机械记录入口
+
+将选定检查写为计划 JSON（`schema_version: 1`，`checks` 每项含 `id`、`argv` 参数数组和可选 `cwd`、`timeout_seconds`），再运行：
+
+```sh
+.venv/bin/python -m scripts.quality_evidence --root <目标项目> --plan <检查计划.json> --output .local-evidence/<run>.json
+```
+
+输出遵循[共享证据契约](../../../scripts/evidence_contract.py)，日志路径与 sha256 写入 `evidence`，`source_version` 绑定执行前源码树摘要。退出码 0 对应 `passed`；非零为 `COMMAND_FAILED`；超时 `COMMAND_TIMEOUT`；无法启动 `COMMAND_START_FAILED`；执行期间源码变化为 `SOURCE_CHANGED_DURING_RUN`，原先的 passed 改为 `stale`。`status=passed` 只表示 runner 未发现 blockers，不是阶段完成或可交接；项目必过集合、失败判断、限制与重验仍由责任人和本技能其余条款判断。输出放在 `.local-evidence/` 或仓库外，不得改动计划来隐藏必需检查或重写失败结果。
+
 ## 工作方式
 
 1. 读取项目实际 formatter/linter/类型/构建/测试配置及批准验证安排，按验收、实际变化与风险形成完整集合。保留项目必过项，按风险补组件、契约、集成、权限/迁移/恢复；不要求所有变更都新增单测。

@@ -27,7 +27,7 @@ updated: "2026-10-16"
 | batch 批次推进 | 同一制品、当前健康窗口、硬阈值和范围授权 | release-manager / operations-lead | 授权范围内下一批次 | 暂停扩大，按授权恢复 |
 | closure 发布收口 | 实际部署/制品/版本/范围、运行交接、双语说明、观察结果 | release-manager | 记录实际最终状态 | 保留暂停/恢复状态，不虚报成功 |
 
-`integration`是本表新增的人工集成收口节点；当前`quality_gate.py`未实现该node值，使用workflow和原始证据独立判断，不能声称现有CLI已执行此门禁。
+`integration` 是人工集成收口节点；`quality_gate.py` 支持该 node 值，但不允许 conditional 推进，也不认证实际 main 对象、端到端证据或执行授权。
 
 各节点的表格是最低输入类别，项目维护者必须从实际风险、领域规则及必过命令生成完整检查集合。不能省略必需检查，再凭剩余集合全绿声称通过。准备评审可以交接待独立评审材料；它不能替代 merge 节点的独立评审通过。
 
@@ -70,6 +70,15 @@ updated: "2026-10-16"
 ```
 
 策略包含 node、checks（name 到 category）、exception_rules（允许例外 name 到 authority 列表）；category 为 required、ci、documentation、translation、evidence、independence、authorization 或 optional。策略还可用 not_applicable 列出经维护者核实可不适用的检查名；既有必过 CI 不得列入。记录包含相同 node、非空 scope、source_version（40 位源码 SHA 或 64 位摘要）、checks（name 到 state/reason/basis，不适用时 basis 与事实 reason 均为非空文本）、exceptions（检查名到上节字段）。脚本输出原 checks、就绪、允许的推进范围和 blockers；返回非零表示不可推进。高风险例外、人类身份核验及生产授权由责任人判断，不由本脚本批准。
+
+## 阶段 03–06 的共享证据契约
+
+[evidence_contract.py](../scripts/evidence_contract.py) 定义阶段 03–06 的 JSON 证据包（schema_version 1）：`tool`、`stage`、`scope`、`source_version`、`observed_at`、`status`、`checks`、`blockers`、`warnings`、`evidence` 与 `details`。单项状态沿用本页六态；`status=passed` 只表示该工具未发现 blockers，既不是 quality_gate readiness，也不产生批准。消费方仍按受控策略使用 quality_gate.py 判定；证据包的来源摘要不能替代 commit、CI 或独立评审的身份核验。
+
+当前机械入口：
+
+- `python -m scripts.branch_preflight --root <repo> --default-branch <name>`：只读收集分支、HEAD、默认分支、upstream、worktree、未提交状态和进行中的 Git 操作；`ON_DEFAULT_BRANCH`、`HEAD_DETACHED`、`DEFAULT_BRANCH_UNKNOWN`、`GIT_OPERATION_IN_PROGRESS`、`BRANCH_IN_MULTIPLE_WORKTREES` 为阻断码，`--require-clean` 启用 `WORKTREE_DIRTY` 阻断。它不 fetch、不改变分支。
+- `python -m scripts.quality_evidence --root <repo> --plan <plan.json> --output <path>`：以参数数组运行显式命令，保存 stdout/stderr、退出码、时间和哈希；失败为 `COMMAND_FAILED`、超时为 `COMMAND_TIMEOUT`、无法启动为 `COMMAND_START_FAILED`，执行期间源码摘要变化为 `SOURCE_CHANGED_DURING_RUN` 并把对应 passed 标为 stale。
 
 ## 本步影响与验收
 

@@ -8,7 +8,17 @@ import re
 from datetime import UTC, datetime
 from pathlib import Path
 
-NODES = {"local", "review", "merge", "initiative", "candidate", "production", "batch", "closure"}
+NODES = {
+    "local",
+    "review",
+    "merge",
+    "integration",
+    "initiative",
+    "candidate",
+    "production",
+    "batch",
+    "closure",
+}
 CATEGORIES = {
     "required",
     "ci",

@@ -16,6 +16,16 @@ description: "为 Git 项目的代码、文档或配置修改准备和复用任�
 
 先读取项目入口和[分支规范](../../../docs/git-branch-workflow.md)，以用户要求、项目具体规则及现有授权为准。确认目标仓库、任务归属、当前 coding agent、实际默认分支、工作区/worktree 状态、remote/upstream；清理时还需 PR 状态及精确 head。独立分发时须同时提供固定规范或项目等价副本；依据缺失时报告缺口。
 
+## 机械预检
+
+准备、同步或恢复前可运行只读预检（在完整 harness checkout 中）：
+
+```sh
+.venv/bin/python -m scripts.branch_preflight --root <目标仓库> --default-branch <实际默认分支>
+```
+
+输出遵循[共享证据契约](../../../scripts/evidence_contract.py)。`status` 只说明预检是否发现 blockers，不授予写权限。阻断码：`ON_DEFAULT_BRANCH`、`HEAD_DETACHED`、`DEFAULT_BRANCH_UNKNOWN`、`GIT_OPERATION_IN_PROGRESS`、`BRANCH_IN_MULTIPLE_WORKTREES`；加 `--require-clean` 时 `WORKTREE_DIRTY` 亦为阻断码。未要求 clean 时 `WORKTREE_DIRTY`、`NO_UPSTREAM`、`UPSTREAM_BEHIND` 是 warnings，须先确认未提交工作归属并处理同步。脚本不执行 fetch、创建/删除/恢复分支或 push；有 blocker 时不得继续当前操作。
+
 ## 按操作选择流程
 
 - **准备任务分支**：读取状态并 fetch，检查已有对应任务分支及其他 worktree。已有任务分支复用；否则从最新远端默认分支创建 `<当前 agent>/<英文小写连字符任务名>`，如 `codex/...` 或 `deepseek-harness/...`。一个分支对应一个可独立评审任务，更换 Agent 不重命名；用户/项目指定名称优先。默认及其他受保护分支不承载任务修改或新提交。无关未提交工作先确认归属，不自动丢弃、stash、暂存或搬移；无法确认基线时报告缺口。
