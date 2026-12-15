@@ -47,14 +47,15 @@ class CheckSpec:
 
 
 def _positive_number(value: object, label: str) -> float:
-    if (
-        isinstance(value, bool)
-        or not isinstance(value, (int, float))
-        or not math.isfinite(value)
-        or value <= 0
-    ):
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
         raise PlanError(f"{label} must be a positive finite number")
-    return float(value)
+    try:
+        number = float(value)
+    except OverflowError as error:
+        raise PlanError(f"{label} must be a positive finite number") from error
+    if not math.isfinite(number) or number <= 0:
+        raise PlanError(f"{label} must be a positive finite number")
+    return number
 
 
 def load_plan(path: Path) -> tuple[str | None, tuple[CheckSpec, ...]]:

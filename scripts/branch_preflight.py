@@ -14,7 +14,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
-from scripts.evidence_contract import blocker, build_packet
+from scripts.evidence_contract import ContractError, blocker, build_packet
 from scripts.source_state import run_git, source_state
 
 TOOL = "branch-preflight"
@@ -333,6 +333,15 @@ def main(arguments: list[str] | None = None) -> int:
             scope=args.scope,
             observed_at=datetime.now(UTC),
         )
+    except ContractError as error:
+        print(
+            json.dumps(
+                {"tool": TOOL, "status": "blocked", "error": str(error)},
+                ensure_ascii=False,
+                indent=2,
+            )
+        )
+        return 2
     except ValueError as error:
         if str(error) == "NOT_A_GIT_REPOSITORY":
             print(

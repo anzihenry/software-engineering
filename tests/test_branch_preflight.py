@@ -5,10 +5,14 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from contextlib import redirect_stdout
 from datetime import UTC, datetime
+from io import StringIO
 from pathlib import Path
+from unittest.mock import patch
 
-from scripts.branch_preflight import collect
+from scripts.branch_preflight import collect, main
+from scripts.evidence_contract import ContractError
 from scripts.source_state import source_state
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -94,6 +98,51 @@ class BranchPreflightTests(unittest.TestCase):
         self.assertTrue(second["dirty"])
         self.assertNotEqual(first["digest"], second["digest"])
         self.assertEqual(len(str(second["digest"])), 64)
+
+    def test_git_read_failure_returns_documented_blocker_codes(self) -> None:
+        import scripts.branch_preflight as preflight
+
+        self.git("switch", "-q", "-c", "feature/demo")
+        cases = [
+            (("status",), "GIT_STATUS_UNAVAILABLE", "git.status"),
+            (
+                ("rev-parse", "--absolute-git-dir"),
+                "GIT_OPERATION_STATE_UNKNOWN",
+                "git.operation",
+            ),
+            (("worktree", "list"), "GIT_WORKTREE_LIST_FAILED", "branch.worktree-isolation"),
+        ]
+        for prefix, code, check in cases:
+            with self.subTest(code=code):
+                real = preflight.run_git
+
+                def fake(root: Path, *arguments: str, _real=real, _prefix=prefix):
+                    if arguments[: len(_prefix)] == _prefix:
+                        return subprocess.CompletedProcess(arguments, 1, b"", b"fatal")
+                    return _real(root, *arguments)
+
+                with patch.object(preflight, "run_git", side_effect=fake):
+                    packet = collect(self.root, default_branch="main")
+                self.assertEqual(packet["status"], "blocked")
+                self.assertIn(code, {item["code"] for item in packet["blockers"]})
+                self.assertEqual(packet["checks"][check]["state"], "blocked")
+
+    def test_contract_error_from_source_state_returns_usage_json(self) -> None:
+        stdout = StringIO()
+        with (
+            patch(
+                "scripts.branch_preflight.source_state",
+                side_effect=ContractError("unable to read untracked source file"),
+            ),
+            redirect_stdout(stdout),
+        ):
+            result = main(["--root", str(self.root), "--default-branch", "main"])
+
+        self.assertEqual(result, 2)
+        payload = json.loads(stdout.getvalue())
+        self.assertEqual(payload["tool"], "branch-preflight")
+        self.assertEqual(payload["status"], "blocked")
+        self.assertIn("unable to read", payload["error"])
 
     def test_cli_returns_nonzero_and_json_for_a_blocker(self) -> None:
         result = subprocess.run(

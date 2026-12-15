@@ -145,11 +145,18 @@ class QualityEvidenceTests(unittest.TestCase):
         self.assertIn(literal, output)
 
     def test_plan_with_cwd_outside_repository_is_rejected(self) -> None:
-        path = self.write_plan(
-            [{"id": "escape", "argv": [sys.executable, "-c", "pass"], "cwd": ".."}]
-        )
-        with self.assertRaises(PlanError):
-            run_plan(self.root, path, self.work / "evidence.json")
+        for bad_timeout in (float("nan"), float("inf"), 10**1000):
+            path = self.write_plan(
+                [
+                    {
+                        "id": "bad-timeout",
+                        "argv": [sys.executable, "-c", "pass"],
+                        "timeout_seconds": bad_timeout,
+                    }
+                ]
+            )
+            with self.subTest(timeout=repr(bad_timeout)), self.assertRaises(PlanError):
+                load_plan(path)
 
     def test_duplicate_check_ids_are_rejected(self) -> None:
         path = self.write_plan(

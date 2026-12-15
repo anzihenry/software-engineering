@@ -24,7 +24,7 @@ description: "为 Git 项目的代码、文档或配置修改准备和复用任�
 .venv/bin/python -m scripts.branch_preflight --root <目标仓库> --default-branch <实际默认分支>
 ```
 
-成功运行时输出遵循[共享证据契约](../../../scripts/evidence_contract.py)（非 Git 目录等使用错误只输出错误 JSON，退出 2）。`status` 只说明预检是否发现 blockers，不授予写权限。阻断码：`ON_DEFAULT_BRANCH`、`HEAD_DETACHED`、`DEFAULT_BRANCH_UNKNOWN`、`GIT_OPERATION_IN_PROGRESS`、`BRANCH_IN_MULTIPLE_WORKTREES`；加 `--require-clean` 时 `WORKTREE_DIRTY` 亦为阻断码。未要求 clean 时 `WORKTREE_DIRTY`、`NO_UPSTREAM`、`UPSTREAM_BEHIND` 是 warnings，须先确认未提交工作归属并处理同步。脚本不执行 fetch、创建/删除/恢复分支或 push；有 blocker 时不得继续当前操作。
+成功运行时输出遵循[共享证据契约](../../../scripts/evidence_contract.py)（非 Git 目录等使用错误只输出错误 JSON，退出 2）。`status` 只说明预检是否发现 blockers，不授予写权限。阻断码：`ON_DEFAULT_BRANCH`、`HEAD_DETACHED`、`DEFAULT_BRANCH_UNKNOWN`、`GIT_OPERATION_IN_PROGRESS`、`BRANCH_IN_MULTIPLE_WORKTREES`、`GIT_STATUS_UNAVAILABLE`、`GIT_OPERATION_STATE_UNKNOWN`、`GIT_WORKTREE_LIST_FAILED`；加 `--require-clean` 时 `WORKTREE_DIRTY` 亦为阻断码。未要求 clean 时 `WORKTREE_DIRTY`、`NO_UPSTREAM`、`UPSTREAM_BEHIND` 是 warnings，须先确认未提交工作归属并处理同步。脚本不执行 fetch、创建/删除/恢复分支或 push；有 blocker 时不得继续当前操作。
 
 ## 按操作选择流程
 
