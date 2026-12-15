@@ -20,3 +20,13 @@ description: "将验收与风险映射到可执行验证，区分进入开发前
 在同一[验证矩阵](../../../templates/delivery/verification-matrix.md)填写规划项及所需证据，已有实测引用原始结果/对象/版本/时间/局限，未执行不填通过。阶段04执行并保存当前结果，阶段05独立汇总；本技能不运行测试或给整体交付批准。需要编码预研则由方案技能按独立worktree规则执行，结果再回矩阵。
 
 输出可执行映射、未覆盖/限制及解阻、自动化/人工边界、必需CI和各节点停止动作，交计划与评审；关键验证不可执行时补环境/受控预研或调整方案，不用“后续观察”消除阻塞。
+
+## 机械计划检查
+
+将验收/风险与验证项写成 JSON 计划（`schema_version: 1`；`requirements` 每项含 `id`、`kind`、`source`；`checks` 每项含 `id`、`covers`、`node`、`scenario`、`method`、`environment`、`criterion`、`owner`、`evidence`、`failure_stop`），并运行：
+
+```sh
+.venv/bin/python -m scripts.verification_plan --root <repo> --plan <verification-plan.json>
+```
+
+成功时输出[共享证据契约](../../../scripts/evidence_contract.py)的 stage 03 证据包，只核对计划结构、覆盖和引用：未覆盖为 `VERIFICATION_COVERAGE_MISSING`，引用不存在的要求为 `VERIFICATION_UNKNOWN_REQUIREMENT`。`status=passed` 不表示任何检查已执行或通过，也不替代验收取舍、阈值、实际验证和阶段03评审；不能把规划项写成实测。
