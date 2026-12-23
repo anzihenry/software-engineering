@@ -19,7 +19,6 @@ class EvidenceContractTests(unittest.TestCase):
     def packet(self) -> dict[str, object]:
         return build_packet(
             tool="branch-preflight",
-            stage="04",
             scope="trial",
             source_version="a" * 64,
             checks={"git.repository": {"state": "passed"}},
@@ -37,7 +36,6 @@ class EvidenceContractTests(unittest.TestCase):
     def test_blockers_make_the_packet_blocked(self) -> None:
         packet = build_packet(
             tool="branch-preflight",
-            stage="04",
             scope="trial",
             source_version="a" * 40,
             checks={"git.repository": {"state": "passed"}},
@@ -78,11 +76,7 @@ class EvidenceContractTests(unittest.TestCase):
         packet["status"] = "blocked"
         self.assertTrue(validate_packet(packet))
 
-    def test_unhashable_stage_or_state_is_a_structural_error(self) -> None:
-        for bad_stage in ([], {}):
-            packet = self.packet()
-            packet["stage"] = bad_stage
-            self.assertTrue(validate_packet(packet))
+    def test_unhashable_state_is_a_structural_error(self) -> None:
         for bad_state in ([], {}):
             packet = self.packet()
             packet["checks"]["git.repository"]["state"] = bad_state

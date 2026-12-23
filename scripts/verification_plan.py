@@ -1,4 +1,4 @@
-"""Check a structured stage 03 verification plan for coverage and traceability.
+"""Check a structured verification plan for coverage and traceability.
 
 This checks plan structure only: every acceptance/risk item has at least one
 verification entry and every reference is known.  It never executes a check,
@@ -170,7 +170,6 @@ def evaluate_plan(
 
     return build_packet(
         tool=TOOL,
-        stage="03",
         scope=str(data["scope"]),
         source_version=str(state["digest"]),
         checks=checks_out,

@@ -215,7 +215,6 @@ def evaluate_health(
 
     return build_packet(
         tool=TOOL,
-        stage="06",
         scope=str(data["scope"]),
         source_version=str(state["digest"]),
         checks=checks,

@@ -73,15 +73,15 @@ updated: "2026-12-16"
 
 ## 阶段 03–06 的共享证据契约
 
-[evidence_contract.py](../scripts/evidence_contract.py) 定义阶段 03–06 的 JSON 证据包（schema_version 1）：`tool`、`stage`、`scope`、`source_version`、`observed_at`、`status`、`checks`、`blockers`、`warnings`、`evidence` 与 `details`。单项状态沿用本页六态；`status=passed` 只表示该工具未发现 blockers，既不是 quality_gate readiness，也不产生批准。消费方仍按受控策略使用 quality_gate.py 判定；证据包的来源摘要不能替代 commit、CI 或独立评审的身份核验。
+[evidence_contract.py](../scripts/evidence_contract.py) 定义阶段 03–06 的 JSON 证据包（schema_version 1）：`tool`、`scope`、`source_version`、`observed_at`、`status`、`checks`、`blockers`、`warnings`、`evidence` 与 `details`。单项状态沿用本页六态；`status=passed` 只表示该工具未发现 blockers，既不是 quality_gate readiness，也不产生批准。消费方仍按受控策略使用 quality_gate.py 判定；证据包的来源摘要不能替代 commit、CI 或独立评审的身份核验。
 
 当前机械入口：
 
 - `python -m scripts.branch_preflight --root <repo> --default-branch <name>`：只读收集分支、HEAD、默认分支、upstream、worktree、未提交状态和进行中的 Git 操作；`ON_DEFAULT_BRANCH`、`HEAD_DETACHED`、`DEFAULT_BRANCH_UNKNOWN`、`GIT_OPERATION_IN_PROGRESS`、`BRANCH_IN_MULTIPLE_WORKTREES`、`GIT_STATUS_UNAVAILABLE`、`GIT_OPERATION_STATE_UNKNOWN`、`GIT_WORKTREE_LIST_FAILED` 为阻断码，`--require-clean` 启用 `WORKTREE_DIRTY` 阻断。它不 fetch、不改变分支。
 - `python -m scripts.quality_evidence --root <repo> --plan <plan.json> --output <path>`：以参数数组运行显式命令，保存 stdout/stderr、退出码、时间和哈希；失败为 `COMMAND_FAILED`、超时为 `COMMAND_TIMEOUT`、无法启动为 `COMMAND_START_FAILED`，执行期间源码摘要变化为 `SOURCE_CHANGED_DURING_RUN` 并把对应 passed 标为 stale。输出路径及日志必须位于仓库外或已被 Git 忽略，否则在运行命令前失败。
 - `python -m scripts.verification_plan --root <repo> --plan <verification-plan.json>`：按同一契约检查阶段03验证计划的结构、覆盖和引用；未覆盖或引用未知为 `VERIFICATION_COVERAGE_MISSING` / `VERIFICATION_UNKNOWN_REQUIREMENT`，不执行检查，也不代表验证通过。
-- `python -m scripts.pr_readiness --root <checkout> --repository OWNER/REPO --pr <N> --required-check <name>`：只读读取 GitHub PR 与 check-runs，核对当前 checkout/head 和必需检查（当前 head 全部同名 run 必须成功，重试不能抹掉失败），并比较给定本地证据的 `source_version` 与内层 status/checks；后两者不符时 `EVIDENCE_SOURCE_MISMATCH` / `EVIDENCE_NOT_PASSED`。输出 stage 05 证据包，不认证 App 身份或评审、不产生合入授权。
-- `python -m scripts.release_health --root <repo> --health <health.json>`：按阈值、窗口、最低样本对调用方提供的发布观测给出 `passed` / `observe` / `abnormal` / `indeterminate` verdict，并写入 stage 06 证据包；不采集指标、不执行批次动作。
+- `python -m scripts.pr_readiness --root <checkout> --repository OWNER/REPO --pr <N> --required-check <name>`：只读读取 GitHub PR 与 check-runs，核对当前 checkout/head 和必需检查（当前 head 全部同名 run 必须成功，重试不能抹掉失败），并比较给定本地证据的 `source_version` 与内层 status/checks；后两者不符时 `EVIDENCE_SOURCE_MISMATCH` / `EVIDENCE_NOT_PASSED`。输出 `pr-readiness` 证据包，不认证 App 身份或评审、不产生合入授权。
+- `python -m scripts.release_health --root <repo> --health <health.json>`：按阈值、窗口、最低样本对调用方提供的发布观测给出 `passed` / `observe` / `abnormal` / `indeterminate` verdict，并写入 `release-health` 证据包；不采集指标、不执行批次动作。
 
 ## 本步影响与验收
 

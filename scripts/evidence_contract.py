@@ -1,4 +1,4 @@
-"""Shared machine contract for stage 03-06 evidence packets.
+"""Shared machine contract for lifecycle evidence packets.
 
 A packet is the deterministic outcome of one local check or collector.  It is
 evidence only: no field here approves a gate, grants authority, or changes a
@@ -8,7 +8,6 @@ quality_gate policy vocabulary; the six check states are shared with that tool.
 Required top-level fields:
     schema_version  integer 1
     tool            stable CLI/tool id (lower-case hyphenated)
-    stage           one of 03, 04, 05, 06
     scope           non-empty scope of the observation
     source_version  40-hex commit or 64-hex content digest
     observed_at     ISO 8601 timestamp with timezone
@@ -33,7 +32,6 @@ from pathlib import Path
 from scripts.quality_gate import STATES
 
 SCHEMA_VERSION = 1
-STAGES = frozenset({"03", "04", "05", "06"})
 SIX_STATES = frozenset(STATES)
 BLOCKER_CODE = re.compile(r"^[A-Z][A-Z0-9_]*$")
 TOOL_ID = re.compile(r"^[a-z][a-z0-9-]*$")
@@ -64,7 +62,6 @@ def blocker(code: str, message: str, *, check: str | None = None) -> dict[str, s
 def build_packet(
     *,
     tool: str,
-    stage: str,
     scope: str,
     source_version: str,
     checks: Mapping[str, object],
@@ -78,7 +75,6 @@ def build_packet(
     packet: dict[str, object] = {
         "schema_version": SCHEMA_VERSION,
         "tool": tool,
-        "stage": stage,
         "scope": scope,
         "source_version": source_version,
         "observed_at": timestamp(observed_at),
@@ -125,9 +121,6 @@ def validate_packet(value: object) -> list[str]:
     tool = value.get("tool")
     if not isinstance(tool, str) or TOOL_ID.fullmatch(tool) is None:
         errors.append("tool must be lower-case hyphenated")
-    stage = value.get("stage")
-    if not isinstance(stage, str) or stage not in STAGES:
-        errors.append("stage must be one of 03, 04, 05, 06")
     if not _nonempty_string(value.get("scope")):
         errors.append("scope must be non-empty")
     source_version = value.get("source_version")

@@ -258,7 +258,6 @@ def evaluate_pr(
 
     return build_packet(
         tool=TOOL,
-        stage="05",
         scope=f"{repository}#{number} @ {_short(head, 12)}",
         source_version=str(state["digest"]),
         checks=checks,

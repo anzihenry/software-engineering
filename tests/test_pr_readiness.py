@@ -73,7 +73,6 @@ class PrReadinessTests(unittest.TestCase):
     def test_current_head_with_successful_check_passes(self) -> None:
         packet = self.evaluate()
         self.assertEqual(packet["status"], "passed")
-        self.assertEqual(packet["stage"], "05")
         self.assertEqual(packet["checks"]["github.check.validate"]["state"], "passed")
         self.assertEqual(packet["details"]["head_sha"], self.head)
 
@@ -125,7 +124,6 @@ class PrReadinessTests(unittest.TestCase):
             path,
             build_packet(
                 tool="quality-evidence",
-                stage="04",
                 scope="trial",
                 source_version=digest,
                 checks={"check": {"state": "passed"}},
@@ -163,7 +161,6 @@ class PrReadinessTests(unittest.TestCase):
             path,
             build_packet(
                 tool="quality-evidence",
-                stage="04",
                 scope="trial",
                 source_version=digest,
                 checks={"failing": {"state": "failed", "reason": "exit code 1"}},

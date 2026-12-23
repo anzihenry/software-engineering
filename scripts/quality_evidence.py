@@ -161,7 +161,6 @@ def run_plan(
     plan_path: Path,
     output: Path,
     *,
-    stage: str = "04",
     scope: str | None = None,
     observed_at: datetime | None = None,
 ) -> dict[str, object]:
@@ -274,7 +273,6 @@ def run_plan(
 
     packet = build_packet(
         tool=TOOL,
-        stage=stage,
         scope=effective_scope,
         source_version=str(before["digest"]),
         checks=packet_checks,
@@ -313,7 +311,6 @@ def parse_args(arguments: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--root", type=Path, default=Path.cwd())
     parser.add_argument("--plan", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--stage", choices=("03", "04", "05", "06"), default="04")
     parser.add_argument("--scope")
     return parser.parse_args(arguments)
 
@@ -325,7 +322,6 @@ def main(arguments: list[str] | None = None) -> int:
             args.root,
             args.plan,
             args.output,
-            stage=args.stage,
             scope=args.scope,
             observed_at=datetime.now(UTC),
         )

@@ -18,7 +18,6 @@ from scripts.evidence_contract import ContractError, blocker, build_packet
 from scripts.source_state import run_git, source_state
 
 TOOL = "branch-preflight"
-DEFAULT_STAGE = "04"
 
 
 def _text(process: Any) -> str:
@@ -82,7 +81,6 @@ def collect(
     *,
     default_branch: str | None = None,
     require_clean: bool = False,
-    stage: str = DEFAULT_STAGE,
     scope: str | None = None,
     observed_at: datetime | None = None,
 ) -> dict[str, object]:
@@ -301,7 +299,6 @@ def collect(
     source_version = str(state["digest"])
     return build_packet(
         tool=TOOL,
-        stage=stage,
         scope=scope,
         source_version=source_version,
         checks=checks,
@@ -317,7 +314,6 @@ def parse_args(arguments: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--root", type=Path, default=Path.cwd())
     parser.add_argument("--default-branch")
     parser.add_argument("--require-clean", action="store_true")
-    parser.add_argument("--stage", choices=("03", "04", "05", "06"), default=DEFAULT_STAGE)
     parser.add_argument("--scope")
     return parser.parse_args(arguments)
 
@@ -329,7 +325,6 @@ def main(arguments: list[str] | None = None) -> int:
             args.root,
             default_branch=args.default_branch,
             require_clean=args.require_clean,
-            stage=args.stage,
             scope=args.scope,
             observed_at=datetime.now(UTC),
         )

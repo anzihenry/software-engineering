@@ -69,7 +69,6 @@ class VerificationPlanTests(unittest.TestCase):
             self.root, valid_plan(), observed_at=datetime(2026, 12, 16, tzinfo=UTC)
         )
         self.assertEqual(packet["status"], "passed")
-        self.assertEqual(packet["stage"], "03")
         self.assertEqual(packet["checks"]["verification.coverage"]["state"], "passed")
         self.assertEqual(packet["checks"]["verification.references"]["state"], "passed")
         self.assertIn("no check was run", packet["details"]["meaning"])

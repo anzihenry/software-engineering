@@ -29,4 +29,4 @@ description: "将验收与风险映射到可执行验证，区分进入开发前
 .venv/bin/python -m scripts.verification_plan --root <repo> --plan <verification-plan.json>
 ```
 
-成功时输出[共享证据契约](../../../scripts/evidence_contract.py)的 stage 03 证据包，只核对计划结构、覆盖和引用：未覆盖为 `VERIFICATION_COVERAGE_MISSING`，引用不存在的要求为 `VERIFICATION_UNKNOWN_REQUIREMENT`。`status=passed` 不表示任何检查已执行或通过，也不替代验收取舍、阈值、实际验证和阶段03评审；不能把规划项写成实测。
+成功时输出[共享证据契约](../../../scripts/evidence_contract.py)的 `verification-plan` 证据包，只核对计划结构、覆盖和引用：未覆盖为 `VERIFICATION_COVERAGE_MISSING`，引用不存在的要求为 `VERIFICATION_UNKNOWN_REQUIREMENT`。`status=passed` 不表示任何检查已执行或通过，也不替代验收取舍、阈值、实际验证和阶段03评审；不能把规划项写成实测。

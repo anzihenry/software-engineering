@@ -20,7 +20,7 @@ description: "依据预设业务与技术健康信号判断发布批次应继续
 .venv/bin/python -m scripts.release_health --root <repo> --health <health.json>
 ```
 
-输出[共享证据契约](../../../scripts/evidence_contract.py)的 stage 06 证据包，`details.verdict` 为 `passed`、`observe`、`abnormal` 或 `indeterminate`；`status=passed` 仅表示提交的观测满足预设条件。阻断码：`HEALTH_THRESHOLD_VIOLATION`、`HEALTH_SAMPLE_INSUFFICIENT`、`HEALTH_WINDOW_INSUFFICIENT`、`HEALTH_DATA_UNAVAILABLE`；`value: null` 表示缺观测。脚本只计算调用方提供的观测，不采集指标、不判断来源真实性、不改变批次、不执行恢复，也不替代责任人的继续/暂停决定。
+输出[共享证据契约](../../../scripts/evidence_contract.py)的 `release-health` 证据包，`details.verdict` 为 `passed`、`observe`、`abnormal` 或 `indeterminate`；`status=passed` 仅表示提交的观测满足预设条件。阻断码：`HEALTH_THRESHOLD_VIOLATION`、`HEALTH_SAMPLE_INSUFFICIENT`、`HEALTH_WINDOW_INSUFFICIENT`、`HEALTH_DATA_UNAVAILABLE`；`value: null` 表示缺观测。脚本只计算调用方提供的观测，不采集指标、不判断来源真实性、不改变批次、不执行恢复，也不替代责任人的继续/暂停决定。
 
 ## 证据与判定
 
