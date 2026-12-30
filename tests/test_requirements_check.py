@@ -203,7 +203,7 @@ class RequirementsCoverageTests(unittest.TestCase):
             )
             data = copy.deepcopy(self.data)
             data["baseline"] = git("rev-parse", "HEAD")
-            removed = "skills/01-demand-and-opportunity/problem-framing/SKILL.md"
+            removed = "skills/01-requirements-and-opportunity/problem-framing/SKILL.md"
             (root / removed).unlink()
             data["scope"].remove(removed)
             data["sources"] = [s for s in data["sources"] if s["path"] != removed]
@@ -241,7 +241,7 @@ class RequirementsCoverageTests(unittest.TestCase):
             data["baseline"] = subprocess.check_output(
                 ["git", "rev-parse", "HEAD"], cwd=root, text=True
             ).strip()
-            removed = "skills/01-demand-and-opportunity/problem-framing/SKILL.md"
+            removed = "skills/01-requirements-and-opportunity/problem-framing/SKILL.md"
             (root / removed).unlink()
             old_rows = [r for r in data["requirements"] if r["source"] == removed]
             data["scope"].remove(removed)

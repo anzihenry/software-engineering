@@ -15,13 +15,13 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 from scripts.evidence_contract import ContractError, blocker, build_packet
+from scripts.quality_gate import NODES
 from scripts.source_state import source_state
 
 TOOL = "verification-plan"
 PLAN_SCHEMA_VERSION = 1
 ID = re.compile(r"^[A-Za-z][A-Za-z0-9._-]*$")
 KINDS = frozenset({"acceptance", "risk"})
-NODES = frozenset({"03", "04", "05", "06"})
 CHECK_FIELDS = (
     "scenario",
     "method",
@@ -95,7 +95,7 @@ def parse_plan(value: object) -> dict[str, object]:
             raise PlanError(f"{label}.covers must be a non-empty requirement ID list")
         node = item.get("node")
         if not isinstance(node, str) or node not in NODES:
-            raise PlanError(f"{label}.node must be one of 03, 04, 05, 06")
+            raise PlanError(f"{label}.node must be one of {', '.join(sorted(NODES))}")
         for field in CHECK_FIELDS:
             if not _nonempty(item.get(field)):
                 raise PlanError(f"{label}.{field} must be non-empty")

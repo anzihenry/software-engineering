@@ -9,15 +9,15 @@ updated: "2026-12-16"
 
 ## 对象、权限与方法
 
-依据[实施计划](phase05-optimization-plan.md)，从已合入阶段04的 `ee55b63d9bf44f5d86671828df4800a754b08c92` fetch后建立 `codex/phase05-integration-validation`；初始工作区干净、无其他worktree。先提交计划，再四包本地实施/检查/独立复核/提交。未推送、合入或发布，不把本轮资产准备完成说成真实项目阶段05已完成。
+依据[实施计划](phase05-optimization-plan.md)，从已合入阶段04的 `ee55b63d9bf44f5d86671828df4800a754b08c92` fetch后建立 `codex/phase04-integration-validation`；初始工作区干净、无其他worktree。先提交计划，再四包本地实施/检查/独立复核/提交。未推送、合入或发布，不把本轮资产准备完成说成真实项目阶段05已完成。
 
 作者/root；非作者全新上下文 `/root/phase05_delivery_review`按文档交付验证自行读实际文件/diff/规范/证据，未修改候选。另一全新上下文 `/root/phase05_forward_trial`仅获[20案原始请求](exercises/fixtures/phase05-integration.json)与最低执行材料，没有计划答案、作者报告或其他Agent发现；按实际资产完成决定和E18本地真实CLI生命周期。所有输入中的角色/批准/已有通过都是模拟事实，不代表真实专业人员、GitHub审批或生产权限。
 
 每包沿现有.venv Python3.14.8、Ruff0.16.7、PyYAML6.0.3运行四检查，保留完整路径/SHA-256/执行位、HEAD/分支、实际argv/起止时区时间/退出码和原始报告，验证执行前后快照未变：
 
 ```sh
-.venv/bin/python -m ruff check scripts tests skills/05-integration-validation/github-actions-bootstrap/scripts
-.venv/bin/python -m ruff format --check scripts tests skills/05-integration-validation/github-actions-bootstrap/scripts
+.venv/bin/python -m ruff check scripts tests skills/04-integration-validation/github-actions-bootstrap/scripts
+.venv/bin/python -m ruff format --check scripts tests skills/04-integration-validation/github-actions-bootstrap/scripts
 .venv/bin/python -m unittest discover --start-directory tests
 .venv/bin/python scripts/check_repository.py
 ```

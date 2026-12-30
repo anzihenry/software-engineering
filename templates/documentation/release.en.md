@@ -30,7 +30,7 @@ updated: "2026-10-16"
 
 ## Release scope and conclusion
 
-- Primary release record: `<REL ID/revision and single record link; candidate/authorization/batch/health/recovery/phase 07 evidence stays in that record>`.
+- Primary release record: `<REL ID/revision and single record link; candidate/authorization/batch/health/recovery/phase 06 evidence stays in that record>`.
 - Approved target and actual scope: `<environments/platforms/channels/regions; review/listing/availability/installation facts and combined target>`.
 - Post-release verification and observation: `<actual critical-path/data results, time/minimum samples and health conclusion>`.
 - Process and outcome: `<delivered successfully/cancelled/failed and recovered/failed and transferred to incident response; paused/recovering remains open; original change delivery facts>`.

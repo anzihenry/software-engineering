@@ -1,7 +1,7 @@
 ---
 template_name: operations-record
 template_version: 1
-lifecycle_stages: [7]
+lifecycle_stages: [6]
 traceability_fields:
   - record_id
   - record_type
@@ -31,7 +31,7 @@ Choose acceptance, health, maintenance or support sections for the work unit; re
 - Owner: object/current response/communication roles, backup and actual coverage
 - Decision authority: identity/data access, diagnosis/change/notification authorization source, action scope and validity
 - Risk level: actual risk/priority and basis; link incident severity separately
-- Related records: phase 06 release, original signals/cases, primary incident/defect, maintenance/change, phase 08 review/actions
+- Related records: phase 05 release, original signals/cases, primary incident/defect, maintenance/change, phase 07 review/actions
 - Source/artifact version: current versions/configuration/dependencies/artifacts and supported client compatibility
 - Environment and scope: object, platform/channel, environment/users and critical paths
 - Evidence: raw checks/requests/delivery/acceptance/actions/recovery and current digests; no sensitive originals
@@ -50,7 +50,7 @@ Choose acceptance, health, maintenance or support sections for the work unit; re
 
 - Object/actual version distribution/dependencies/limits, primary/backup/coverage, actual monitoring/feedback/runbook/access and response or escalation capability checks:
 - Older client support/compatibility deadlines, supplier coordination, recovery methods/limits, open risks/owners/deadlines/criteria:
-- Conclusion: accepted | awaiting completion | emergency takeover; scope/responsibility effective time and gaps/follow-ups without backdating phase 06 success:
+- Conclusion: accepted | awaiting completion | emergency takeover; scope/responsibility effective time and gaps/follow-ups without backdating phase 05 success:
 
 ## Health and maintenance (when applicable)
 
@@ -70,16 +70,16 @@ Choose acceptance, health, maintenance or support sections for the work unit; re
 - Verified environment/reproduction or non-reproduction scope, version applicability, actual action/authorization/result/side effects and original failures:
 - Processing: in progress | awaiting user | awaiting internal/supplier | transferred | escalated | resolved | concluded:
 - User information needed/reason/alternatives/review; internal/supplier acceptance/follow-up/update and internal coordination:
-- Temporary workaround limits/deadline/permanent arrangement; new code/configuration/production actions linked to phase 06:
+- Temporary workaround limits/deadline/permanent arrangement; new code/configuration/production actions linked to phase 05:
 - Resolution verification: user confirmation | objective evidence | unconfirmed; facts/evidence/time:
 - Closure reason: verified resolution | no reply | transfer/escalation | duplicate | withdrawal | outside support scope; reminder/waiting policy/communication/actual acceptance/reopen path, not all counted as resolved:
 - Repeat patterns/frequency/impact/versions/workarounds, feedback recipient/priority basis/next decision point; sanitized knowledge with applicability/preconditions/verified steps/risks/failure path:
 
-## Result and phase 08 acceptance
+## Result and phase 07 acceptance
 
 - Applicable seven baseline criteria and results/evidence; unfinished/unverified items with owner/action/review:
 - Required audience/authorization/actual delivery and next update; no unsupported repair date:
-- Follow-up risks/owners/deadlines/completion and effect criteria, actual recipient/time; phase 08 facts/impact definitions/limits/information at the time/failures/controls/actions:
+- Follow-up risks/owners/deadlines/completion and effect criteria, actual recipient/time; phase 07 facts/impact definitions/limits/information at the time/failures/controls/actions:
 - Only this work unit concludes; continuous operations and responsibility for ongoing severe impact/unrecovered incidents/restricted response continue:
 
 ## Documentation delivery check

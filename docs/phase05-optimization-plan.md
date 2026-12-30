@@ -9,7 +9,7 @@ updated: "2026-12-16"
 
 ## 授权、基线与完成定义
 
-用户已确认全部讨论并授权按四包实施，每包检查、非作者独立复核后单独提交。阶段04已通过PR47合入main；本轮fetch后从 `ee55b63d9bf44f5d86671828df4800a754b08c92` 建立 `codex/phase05-integration-validation`，初始工作区干净、无其他worktree或任务分支。先单独提交正式计划，再依次实施。当前交付本地任务分支，后续推送/合入按实际授权处理。
+用户已确认全部讨论并授权按四包实施，每包检查、非作者独立复核后单独提交。阶段04已通过PR47合入main；本轮fetch后从 `ee55b63d9bf44f5d86671828df4800a754b08c92` 建立 `codex/phase04-integration-validation`，初始工作区干净、无其他worktree或任务分支。先单独提交正式计划，再依次实施。当前交付本地任务分支，后续推送/合入按实际授权处理。
 
 完成定义：对明确的集成候选完成独立评审及全部适用验证，取得有当前证据支持的合入决定，经授权通过项目机制合入main；实际合入版本的必需端到端验证通过，形成可追溯的阶段06交接。正式接收、可合入、实际合入和本阶段完成分别判断；接收不是通过，可合入不是合并授权，合入不是发布批准。
 
@@ -56,7 +56,7 @@ CI核对完整期望集合和真实来源/对象，不只看出现的绿项。�
 
 ## 检查、影响和能力限制
 
-每包运行现有四项：`ruff check scripts tests skills/05-integration-validation/github-actions-bootstrap/scripts`、同范围`ruff format --check`、`python -m unittest discover --start-directory tests`、`python scripts/check_repository.py`；实际使用已有.venv，不升级依赖/工具链。改动技能quick_validate；源码前读取语言SKILL/common/匹配语言和实际配置。报告绑定提交或全文件SHA-256/执行位快照、实际命令/时间/退出码及原始日志；修改后重验，最终非作者独立内容/双语复核不能自批。
+每包运行现有四项：`ruff check scripts tests skills/04-integration-validation/github-actions-bootstrap/scripts`、同范围`ruff format --check`、`python -m unittest discover --start-directory tests`、`python scripts/check_repository.py`；实际使用已有.venv，不升级依赖/工具链。改动技能quick_validate；源码前读取语言SKILL/common/匹配语言和实际配置。报告绑定提交或全文件SHA-256/执行位快照、实际命令/时间/退出码及原始日志；修改后重验，最终非作者独立内容/双语复核不能自批。
 
 九域初评：research不适用（无产品研究）；product/design无需目标文档更新（无产品行为架构）；engineering更新规则/按需机械检查；guides更新workflow/技能/模板/演练；planning本计划和验证；initiatives不适用（harness维护）；releases/CHANGELOG不适用（无发布事件）；入口/导航/catalog随源更新并保留旧要求ID/替代链。逐包落到文件。中文harness无需英文，目标模板中英同步独立核对；历史01–04报告保留当时版本，不以新要求改写旧结果。
 

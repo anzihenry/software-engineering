@@ -40,7 +40,7 @@ P1 的目标是让后端与 Web 项目能够按风险选择专项、执行真实
 
 在本计划基线上核对首批后端、Web 及其跨边界旅程，形成文件级清单：要求 ID/完整原文、触发条件、支持矩阵、实际项目事实、执行者/决策人、工具/人工验证、失败动作、证据与完成条件。角色映射到目标项目实际负责人；本计划角色不冒充已分配的人。
 
-代表性来源包括后端[契约与集成](../skills/05-integration-validation/backend-contract-integration-validation/SKILL.md)、[安全授权](../skills/05-integration-validation/backend-security-authorization-validation/SKILL.md)，Web [功能兼容](../skills/05-integration-validation/web-functional-compatibility-validation/SKILL.md)、[视觉可访问性](../skills/05-integration-validation/web-visual-accessibility-validation/SKILL.md)及[系统验证](../skills/05-integration-validation/system-level-validation/SKILL.md)。固定基线中的 REQ-82f2677516fe448c（替身差异）、REQ-2671bc2136fe8b45（真实授权入口）、REQ-f3ef88e00fa56314（真实集成）、REQ-f61544ae9054a59c（批准视觉基线）、REQ-69fa1d975f3d76a8（键盘路径）可作为首批验收锚点；它们是选样，不是完整要求清单，不能忽略其他已触发强制项。
+代表性来源包括后端[契约与集成](../skills/04-integration-validation/backend-contract-integration-validation/SKILL.md)、[安全授权](../skills/04-integration-validation/backend-security-authorization-validation/SKILL.md)，Web [功能兼容](../skills/04-integration-validation/web-functional-compatibility-validation/SKILL.md)、[视觉可访问性](../skills/04-integration-validation/web-visual-accessibility-validation/SKILL.md)及[系统验证](../skills/04-integration-validation/system-level-validation/SKILL.md)。固定基线中的 REQ-82f2677516fe448c（替身差异）、REQ-2671bc2136fe8b45（真实授权入口）、REQ-f3ef88e00fa56314（真实集成）、REQ-f61544ae9054a59c（批准视觉基线）、REQ-69fa1d975f3d76a8（键盘路径）可作为首批验收锚点；它们是选样，不是完整要求清单，不能忽略其他已触发强制项。
 
 保留 P0 的 ID、退役和历史可达性；新增/修订来源同步维护清单，不能把提案中的未来要求直接当作已生效要求或已验证采用状态。先核既有工具/配置，再决定需要新增的执行载体；不升级工具链或生产依赖以迎合示例。
 
@@ -62,7 +62,7 @@ P1 的目标是让后端与 Web 项目能够按风险选择专项、执行真实
 
 ### 动作与资产
 
-1. 区分 harness 使用/执行质量与目标产品业务/SLO；按[效果度量](../skills/08-measurement-and-retrospective/outcome-measurement/SKILL.md)记录定义、分子分母、单位、来源、时间窗口、去重、缺失/取消/失败分类与适用限制。先收基线，不在无数据时承诺提升比例。
+1. 区分 harness 使用/执行质量与目标产品业务/SLO；按[效果度量](../skills/07-measurement-and-retrospective/outcome-measurement/SKILL.md)记录定义、分子分母、单位、来源、时间窗口、去重、缺失/取消/失败分类与适用限制。先收基线，不在无数据时承诺提升比例。
 2. 首批仅采集决定可行动改进的指标：已触发且适用要求的有效证据覆盖；被独立复核的阻塞样本中误阻塞占比；按原因分类的阻塞；检查耗时/重跑次数；需复验对象的逾期与关闭情况。明确每个指标的实际 owner 和采集对象，不将评审样本比例冒充总体误阻塞率。
 3. 优先从已有 CI、采用/评审/门禁记录只读提取最小字段，保存可追溯原始位置，形成指标字典和可复现汇总。无事件时显示无数据，分母未知或为零不写 100% 成功；重复/重跑、时区、观察窗口及变更前后口径不一致须可发现。
 4. 定义复验触发：入口/知识 pin/要求、命令/工具/依赖、环境/支持矩阵、责任、权限/规则改变或内容复审到期。复用采用诊断、内容治理及 playbook-evolution/improvement-action-tracking，输出对象、原因、owner、期限、解阻与效果判据；不自动改日期、豁免门禁或声称未执行的周期任务已启用。
@@ -77,7 +77,7 @@ P1 的目标是让后端与 Web 项目能够按风险选择专项、执行真实
 ### 前置探索与动作
 
 1. 由项目负责人选定后端与 Web 各自的实际交付目标、环境和机制，先评估能复用的现有 CI/CD。用户已确认采用隔离合成本地后端/Web 渠道；本轮不使用云账户/区域。具体进程身份、对象、健康信号与恢复条件仍须进入本包前落到配置；探索退出条件是形成可审查的最小方案与明确授权范围，或明确不可实施原因。
-2. 按[CI/CD 模式](../skills/05-integration-validation/github-actions-bootstrap/references/cd-modes.md)先验证 ci/artifact：真实构建同一候选，记录 source SHA、配置/依赖、制品摘要、保留期和原始构建报告，再由渠道消费同一不可变制品；不在部署步骤重建另一份。
+2. 按[CI/CD 模式](../skills/04-integration-validation/github-actions-bootstrap/references/cd-modes.md)先验证 ci/artifact：真实构建同一候选，记录 source SHA、配置/依赖、制品摘要、保留期和原始构建报告，再由渠道消费同一不可变制品；不在部署步骤重建另一份。
 3. 只有实际目标、短期身份/最小权限、环境保护、部署命令、健康窗口、失败/超时、停止和恢复均可验证时才进入 deployment。参考流程放项目侧或第一层 references/模板，不扩张第二层写入范围；密钥只记录名称与受控位置。
 4. 先在明确隔离的测试目标或已授权 staging 执行；记录目标身份、原始平台/进程输出、部署标识、制品摘要和健康结果。演练失败、取消、重复/并发执行、暂停与恢复，不把提交成功或健康接口单点成功当整体发布成功。
 5. 复用 release-candidate-preparation/release-readiness、progressive-release-execution、release-health-assessment、release-recovery-execution、release-closure 的现有权限/观察规则；生产仍需单独具体人类 Go/No-Go，不由 P1 计划或演练自动获得授权。

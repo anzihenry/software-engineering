@@ -13,7 +13,7 @@ updated: "2026-10-12"
 
 本目录是 harness 的第一层模板资产，配套[项目文档规范](../../docs/documentation-standard.md)。模板供目标项目按需采用，不要求 software-engineering 自身创建目标项目目录；当前安装器不分发本目录。
 
-规范和模板已通过[接入说明](../../docs/documentation-integration.md)连入 harness 入口、八阶段 workflow 与 SKILL。目标项目检查器、配置和 CI 模板见[工具接入](../../docs/documentation-tooling.md)；使用模板不能代替实际检查或独立评审。
+规范和模板已通过[接入说明](../../docs/documentation-integration.md)连入 harness 入口、七阶段 workflow 与 SKILL。目标项目检查器、配置和 CI 模板见[工具接入](../../docs/documentation-tooling.md)；使用模板不能代替实际检查或独立评审。
 
 ## 模板导航
 

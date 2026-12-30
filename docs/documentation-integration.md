@@ -11,7 +11,7 @@ updated: "2026-10-10"
 
 ## 当前能力与边界
 
-文档规范已成为 harness 第一层默认研发要求：入口指令、八阶段 workflow、文档维护/独立验证技能和交付模板均已接入。规范版本为 0.1.0；[规范](documentation-standard.md)负责规则，[模板](../templates/documentation/README.md)负责交付内容。本阶段不改变第二、三层安装器或 GitHub policy，不创建目标项目目录，也不声称目标 CI 已启用文档门禁。
+文档规范已成为 harness 第一层默认研发要求：入口指令、七阶段 workflow、文档维护/独立验证技能和交付模板均已接入。规范版本为 0.1.0；[规范](documentation-standard.md)负责规则，[模板](../templates/documentation/README.md)负责交付内容。本阶段不改变第二、三层安装器或 GitHub policy，不创建目标项目目录，也不声称目标 CI 已启用文档门禁。
 
 ## harness 加载前提
 
@@ -35,7 +35,7 @@ updated: "2026-10-10"
 | 正式发布 | 核对版本说明、兼容/升级指南、实际候选与检查证据 | 文档检查通过再进入既有人类 Go/No-Go |
 | 运行与复盘 | 回写手册和研究结论，保留历史与受限证据 | 修正仍走检查，定期复核补充交付门槛 |
 
-[文档维护技能](../skills/04-implementation-and-self-test/documentation-maintenance/SKILL.md)可跨阶段使用；[独立验证技能](../skills/05-integration-validation/documentation-delivery-validation/SKILL.md)不能由作者上下文执行。现有需求、方案、交接、PR评审、合入就绪、发布就绪和收口技能均有直接调用要求。
+[文档维护技能](../skills/03-implementation-and-self-test/documentation-maintenance/SKILL.md)可跨阶段使用；[独立验证技能](../skills/04-integration-validation/documentation-delivery-validation/SKILL.md)不能由作者上下文执行。现有需求、方案、交接、PR评审、合入就绪、发布就绪和收口技能均有直接调用要求。
 
 ## 检查与评审执行
 

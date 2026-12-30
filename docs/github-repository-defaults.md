@@ -22,10 +22,10 @@ updated: "2026-10-10"
 
 ## 默认执行路由
 
-- 首次采用或发现设置漂移时，使用 [仓库初始化技能](../skills/05-integration-validation/github-repository-bootstrap/SKILL.md)读取现状、规划差异并验证。已有 CI 提供可信稳定检查时复用；否则先用 [Actions 初始化技能](../skills/05-integration-validation/github-actions-bootstrap/SKILL.md)通过首次 PR 取得当前 head SHA 的成功 check/App 证据，再配置保护，避免引用不存在的检查。
+- 首次采用或发现设置漂移时，使用 [仓库初始化技能](../skills/04-integration-validation/github-repository-bootstrap/SKILL.md)读取现状、规划差异并验证。已有 CI 提供可信稳定检查时复用；否则先用 [Actions 初始化技能](../skills/04-integration-validation/github-actions-bootstrap/SKILL.md)通过首次 PR 取得当前 head SHA 的成功 check/App 证据，再配置保护，避免引用不存在的检查。
 - 使用跨项目安装器的完整采用默认选择 `full`，仅需要治理时选择 `governance`；二者已有实现会配置上述两项。明确选择 `incident` 或 `release` 仍保持其单项职责，不额外扩展写入范围；单项安装完成不能据此声称已满足完整 harness 治理基线，须另走仓库初始化技能。
 - 每个目标仓库确认身份、管理权限、套餐能力与已有组织/仓库规则。执行必要且已获授权的写入；已有明确授权时不重复请求。仅加载 harness 不构成任意远端写入授权；缺少授权时先提供可审查差异再取得授权。缺少权限、能力、真实检查或规则冲突时报告治理未完成及最小解阻动作，不绕过或削弱既有保护。
-- 日常 PR 通过 [PR 集成](../skills/05-integration-validation/github-pr-integration/SKILL.md)和[合入就绪确认](../skills/05-integration-validation/merge-readiness/SKILL.md)核对基线；漂移交回仓库初始化技能，不由日常 PR 流程隐式修改规则。
+- 日常 PR 通过 [PR 集成](../skills/04-integration-validation/github-pr-integration/SKILL.md)和[合入就绪确认](../skills/04-integration-validation/merge-readiness/SKILL.md)核对基线；漂移交回仓库初始化技能，不由日常 PR 流程隐式修改规则。
 
 ## 安装器操作与验证
 

@@ -1,7 +1,7 @@
 ---
 template_name: change-handoff
 template_version: 1
-lifecycle_stages: [4, 5]
+lifecycle_stages: [3, 4]
 traceability_fields:
   - record_id
   - record_type
@@ -21,7 +21,7 @@ traceability_fields:
 
 [中文](change-handoff.md)
 
-Use one authoritative record linked to existing requirements, solution, tasks and the [verification matrix](verification-matrix.en.md); keep facts at their original source without duplicate statuses. Follow [phase 04](../../docs/workflows/04-implementation-and-self-test.md) and [phase 05](../../docs/workflows/05-integration-validation.md). A template is neither execution evidence nor approval. Draft discussion or diagnostic CI does not establish phase 04 completion or formal validation in progress.
+Use one authoritative record linked to existing requirements, solution, tasks and the [verification matrix](verification-matrix.en.md); keep facts at their original source without duplicate statuses. Follow [phase 03](../../docs/workflows/03-implementation-and-self-test.md) and [phase 04](../../docs/workflows/04-integration-validation.md). A template is neither execution evidence nor approval. Draft discussion or diagnostic CI does not establish phase 03 completion or formal validation in progress.
 
 ## Traceability
 
@@ -55,7 +55,7 @@ Use one authoritative record linked to existing requirements, solution, tasks an
 - Initial failure, all retries, pre-existing baseline issues, impact/owner/remedy/recheck; no cherry-picking green runs or weakening required checks:
 - Current evidence validity and invalidation/rechecks after changes; actual tested object if contents change during execution:
 
-Use passed/failed/not-run/blocked/stale/not-applicable. Not applicable requires both a rule and factual basis; missing tools/environments do not qualify. Mocks/simulators/small samples support only their tested scope. Scale copy-change checks to risk while preserving project requirements. Unpassed required phase checks prevent formal handoff and cannot be retroactively deferred to phase 05.
+Use passed/failed/not-run/blocked/stale/not-applicable. Not applicable requires both a rule and factual basis; missing tools/environments do not qualify. Mocks/simulators/small samples support only their tested scope. Scale copy-change checks to risk while preserving project requirements. Unpassed required phase checks prevent formal handoff and cannot be retroactively deferred to phase 04.
 
 ## Limitations and later validation
 
@@ -63,7 +63,7 @@ Use passed/failed/not-run/blocked/stale/not-applicable. Not applicable requires 
 | --- | --- | --- | --- | --- |
 
 - Valid nonmandatory exceptions: rule, actual authority source, expiry, remedy and review conditions; preserve original results. Required CI, documentation/translations/evidence/independence and human high-risk decisions cannot be waived:
-- Authorized work that may continue and affected work waiting or returning to phase 02/03:
+- Authorized work that may continue and affected work waiting or returning to phase 01/02:
 
 ## Supporting work and release impact
 
@@ -76,17 +76,17 @@ All migrations retain high-risk requirements. Scripts or successful test-environ
 
 ## Formal handoff and status history
 
-- Check phase 04's seven implementation and seven self-test criteria, supporting work and complete materials; if unmet, remain in implementation/preparation/Draft collaboration:
+- Check phase 03's seven implementation and seven self-test criteria, supporting work and complete materials; if unmet, remain in implementation/preparation/Draft collaboration:
 - Actual handoff decision, version/scope, decision maker/authority, time/evidence, recipient, open actions/next evidence:
-- Actual phase 05 receipt/prerequisite checks, returned scope, independent review/CI/specialized execution and current-head merge decision:
+- Actual phase 04 receipt/prerequisite checks, returned scope, independent review/CI/specialized execution and current-head merge decision:
 - Actual PR/merge SHA/time/evidence; closure or stopping reason, existing results and transferred outstanding work:
 
 | Previous → new status | Reason/candidate version and scope | Actual actor/authority source | Time with timezone | Decision evidence/remedy and recheck |
 | --- | --- | --- | --- | --- |
 
-Implementing means implementation or required phase self-tests are incomplete; Awaiting review means phase 04 is complete with formal materials ready; Validating means phase 05 has formally received the change and is actually validating; Ready to merge requires phase 05 confirmation of all conditions for the current candidate; Blocked means a necessary advancement gap; Merged means actual merge; Closed means actual completion or stopping closure, not proof of success. Author self-tests can establish at most Awaiting review. Receipt is not a pass; merge is not release. Changes require reassessing affected status/evidence; do not reuse approval for an old candidate or invent decisions.
+Implementing means implementation or required phase self-tests are incomplete; Awaiting review means phase 03 is complete with formal materials ready; Validating means phase 04 has formally received the change and is actually validating; Ready to merge requires phase 04 confirmation of all conditions for the current candidate; Blocked means a necessary advancement gap; Merged means actual merge; Closed means actual completion or stopping closure, not proof of success. Author self-tests can establish at most Awaiting review. Receipt is not a pass; merge is not release. Changes require reassessing affected status/evidence; do not reuse approval for an old candidate or invent decisions.
 
-## Phase 05 end-to-end sets and actual merge objects
+## Phase 04 end-to-end sets and actual merge objects
 
 - Complete core, change-specific and risk-specialized case IDs/maintainers, acceptance/risks, environment/initial data/dependencies, observable criteria and failure contacts; basis for deduplicating overlapping cases:
 - Real business entry → applicable internal UI/services/database/messages → final user outcome and data invariants; asynchronous completion conditions/timeouts:
@@ -110,11 +110,11 @@ Categories are blocking, clarification, nonblocking improvement and optional sug
 - Pre-merge readiness decision: complete CI/independent/specialized/end-to-end/documentation set, non-Draft/no conflicts/no blockers, governance and actual authority; main validation remains pending, never prefill it as passed:
 - Actual merge fact: PR/head/base/main merge SHA/time/evidence; does not establish phase completion or release:
 - Post-merge validation: actual result for main, initial failure/all retries, impact, owner, repair/revert authority and revalidation of the resulting version/data recovery:
-- Phase 05 completion conclusion: Integration validation complete for the specified scope | Incomplete; retain the existing seven change states, with Merged expressing only a Git fact:
+- Phase 04 completion conclusion: Integration validation complete for the specified scope | Incomplete; retain the existing seven change states, with Merged expressing only a Git fact:
 - Baseline restored by revert: incident handling alone is complete, the original feature remains undelivered; link a repair task or actual stopping decision, never backfill success:
-- Actual phase 06 handoff: approved/actual scope; PR/source/merge and existing artifact identity; CI/independent/specialized/pre-post end-to-end evidence; issue handling/outstanding work; release compatibility/configuration/migration/dependencies; observability/recovery/documentation/translations/later nodes; actual transfer/receipt/owners/time with timezone:
+- Actual phase 05 handoff: approved/actual scope; PR/source/merge and existing artifact identity; CI/independent/specialized/pre-post end-to-end evidence; issue handling/outstanding work; release compatibility/configuration/migration/dependencies; observability/recovery/documentation/translations/later nodes; actual transfer/receipt/owners/time with timezone:
 
-Required failures or missing execution block the corresponding gate. Post-merge failure retains the Merged fact with phase incomplete and stops the failed version from entering release. Phase 06 still fixes and verifies the actual candidate/environment and obtains production authority; green main does not automatically mark a candidate verified or authorize release. This template authenticates neither identities nor execution and does not prove project CI integration.
+Required failures or missing execution block the corresponding gate. Post-merge failure retains the Merged fact with phase incomplete and stops the failed version from entering release. Phase 05 still fixes and verifies the actual candidate/environment and obtains production authority; green main does not automatically mark a candidate verified or authorize release. This template authenticates neither identities nor execution and does not prove project CI integration.
 
 ## Documentation delivery check
 

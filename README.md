@@ -9,7 +9,7 @@
 | 你的目标 | 入口 | 会发生什么 |
 | --- | --- | --- |
 | 使用研发方法、SKILL、模板或演练 | [研发全流程](docs/software-development-lifecycle.md) | 读取并应用第一层知识资产；不会执行 GitHub 写操作 |
-| 用图查看整体流程与资产全景 | [Harness 资产全景图](docs/assets/harness-assets-overview.drawio)（[PNG 预览](docs/assets/harness-assets-overview.png)） | 五页 draw.io：八阶段与三层边界、阶段门禁 / SKILL 路由、跨项目采用、GitHub 自动化、资产地图；图用于导航，规则以源文件为准 |
+| 用图查看整体流程与资产全景 | [Harness 资产全景图](docs/assets/harness-assets-overview.drawio)（[PNG 预览](docs/assets/harness-assets-overview.png)） | 五页 draw.io：七阶段与三层边界、阶段门禁 / SKILL 路由、跨项目采用、GitHub 自动化、资产地图；图用于导航，规则以源文件为准 |
 | 在其他仓库采用 GitHub 生命周期能力 | [10 分钟快速开始](docs/getting-started.md) | 按 profile 安装第二层，并用第三层 dry-run、诊断和显式引导 |
 | 从旧自动化版本安全升级 | [升级指南](UPGRADING.md) | 比较固定的新旧包，只自动更新未经本地修改的托管文件 |
 | 判断版本、profile 或 adapter 是否适用 | [版本兼容矩阵](docs/version-compatibility.md) | 查看已发布版本的 manifest、安装和升级能力 |
@@ -40,7 +40,7 @@
 
 使用 harness 的 GitHub 项目默认必须完成[仓库治理基线](docs/github-repository-defaults.md)：保护默认分支（新项目为 `main`）并开启 PR 合并后自动删除功能分支；首次采用自动路由到现有初始化技能，实际应用和验证后才算完成。
 
-Git 项目的日常开发默认调用[Git 任务分支管理](skills/04-implementation-and-self-test/git-branch-management/SKILL.md)，遵循[分支开发与管理规范](docs/git-branch-workflow.md)：修改前进入任务分支，按当前 coding agent 命名，安全同步、恢复误提交并在合入后核对清理；规则已接入本仓库与目标项目入口模板及开发/集成技能。
+Git 项目的日常开发默认调用[Git 任务分支管理](skills/03-implementation-and-self-test/git-branch-management/SKILL.md)，遵循[分支开发与管理规范](docs/git-branch-workflow.md)：修改前进入任务分支，按当前 coding agent 命名，安全同步、恢复误提交并在合入后核对清理；规则已接入本仓库与目标项目入口模板及开发/集成技能。
 
 ## 三层能力边界
 
@@ -56,7 +56,7 @@ Git 项目的日常开发默认调用[Git 任务分支管理](skills/04-implemen
 
 跨阶段交付物可从[生命周期交付物模板](templates/delivery/README.md)开始，使用统一追溯字段关联机会、需求、方案、验证、变更、发布、事件和复盘行动。
 
-通过[端到端研发演练](docs/exercises/README.md)检验低、中、高风险变更能否实际走通八阶段门禁、证据和回流。
+通过[端到端研发演练](docs/exercises/README.md)检验低、中、高风险变更能否实际走通七阶段门禁、证据和回流。
 
 [GitHub 生命周期自动化](docs/github-lifecycle-automation.md)将 PR、发布、普通事故和复盘逐步固化为最小权限、可复制的原生编排，并提供跨项目安装、版本感知安全升级、只读诊断和显式仓库引导。
 
@@ -68,15 +68,15 @@ Git 项目的日常开发默认调用[Git 任务分支管理](skills/04-implemen
 
 集成验证与发布阶段默认适配独立开发者或微型团队使用 GitHub 的场景：PR、Actions、Environments、Deployments 和 Releases 分别承载合入门禁、确定性执行、环境控制、部署追踪与对外版本记录；平台套餐不支持的审批能力使用明确的人类决策记录替代，不虚构自动化保证。
 
-项目文档治理见[项目文档规范](docs/documentation-standard.md)、[双语模板](templates/documentation/README.md)与[接入说明](docs/documentation-integration.md)。它们是面向目标项目的第一层 harness 资产，已接入入口、八阶段 workflow 与文档维护/独立验证 SKILL；目标项目检查器与 CI 模板已提供，实际平台门禁须由项目接入并验证。
+项目文档治理见[项目文档规范](docs/documentation-standard.md)、[双语模板](templates/documentation/README.md)与[接入说明](docs/documentation-integration.md)。它们是面向目标项目的第一层 harness 资产，已接入入口、七阶段 workflow 与文档维护/独立验证 SKILL；目标项目检查器与 CI 模板已提供，实际平台门禁须由项目接入并验证。
 
 Coding Agent 的跨项目语言约束见 [编码规范](docs/coding-standards.md)，当前覆盖 TypeScript 7、ArkTS、Python 3.14、Swift 6.4 及以上、Kotlin 2.4、Go 1.27、SQL、zsh 和 C++20。
 
 workflow 与 SKILL 的所有者、适用范围、状态和定期复审规则见[内容治理](docs/content-governance.md)；过期内容由仓库自检阻止合入。
 
-阶段06维护见[优化计划](docs/phase06-optimization-plan.md)和[验证报告](docs/phase06-validation.md)；发布的候选、授权、批次验证观察及运行接收以[发布流程](docs/workflows/06-release-and-change-management.md)为准。
+阶段06维护见[优化计划](docs/phase06-optimization-plan.md)和[验证报告](docs/phase06-validation.md)；发布的候选、授权、批次验证观察及运行接收以[发布流程](docs/workflows/05-release-and-change-management.md)为准。
 
-阶段07维护见[优化计划](docs/phase07-optimization-plan.md)和[验证报告](docs/phase07-validation.md)，工作单元、责任/分诊、恢复和08接收以[运行与支持](docs/workflows/07-operations-and-support.md)为准。
+阶段07维护见[优化计划](docs/phase07-optimization-plan.md)和[验证报告](docs/phase07-validation.md)，工作单元、责任/分诊、恢复和08接收以[运行与支持](docs/workflows/06-operations-and-support.md)为准。
 - [阶段08优化计划](docs/phase08-optimization-plan.md)：工作单元、可信度量、复盘与行动效果闭环。[验证与证据](docs/phase08-validation.md)。
 
 ## 仓库自检
@@ -94,8 +94,8 @@ Dependabot 每周为 Python 开发依赖和固定 SHA 的 GitHub Actions 创建�
 
 ```sh
 python3 -m pip install --requirement requirements-dev.txt
-ruff check scripts tests skills/05-integration-validation/github-actions-bootstrap/scripts
-ruff format --check scripts tests skills/05-integration-validation/github-actions-bootstrap/scripts
+ruff check scripts tests skills/04-integration-validation/github-actions-bootstrap/scripts
+ruff format --check scripts tests skills/04-integration-validation/github-actions-bootstrap/scripts
 python3 -m unittest discover --start-directory tests
 python3 scripts/check_repository.py
 ```

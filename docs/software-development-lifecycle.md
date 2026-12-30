@@ -19,7 +19,6 @@
 
 ```text
 需求与机会
-  → 澄清与立项
   → 方案与计划
   → 开发与自测
   → 集成验证
@@ -29,18 +28,21 @@
                  └───────────────←
 ```
 
-可编辑的逐页总览见 [Harness 资产全景图](assets/harness-assets-overview.drawio)（[PNG 预览](assets/harness-assets-overview.png)）：八阶段闭环、阶段门禁与 SKILL 路由、跨项目采用、GitHub 自动化回路和资产入口地图。图只做导航，规则、状态与门禁以本页及对应 workflow 为准。
+可编辑的逐页总览见 [Harness 资产全景图](assets/harness-assets-overview.drawio)（[PNG 预览](assets/harness-assets-overview.png)）：七阶段闭环、阶段门禁与 SKILL 路由、跨项目采用、GitHub 自动化回路和资产入口地图。图只做导航，规则、状态与门禁以本页及对应 workflow 为准。
 
 | 阶段 | 目标 | 核心交付物 | 离开条件（质量门禁） |
 | --- | --- | --- | --- |
-| 1. 需求与机会 | 判断是否值得投入澄清 | 机会主记录、问题证据、可观察结果、初步范围/风险与决定 | 满足[阶段 01 六项标准](workflows/01-demand-and-opportunity.md#决策门禁)，有权负责人仅批准澄清投入，不承诺开发 |
-| 2. 澄清与立项 | 形成足以投入方案设计的需求 | 当前需求基线、可判定验收/NFR、风险控制、依赖/未知与决定 | 满足[阶段 02 七项标准](workflows/02-refinement-and-initiation.md#决策门禁)，有权角色仅批准方案投入，必需评估按节点实际完成 |
-| 3. 方案与计划 | 对明确范围形成有据方案和可执行计划并获实际开发批准 | 方案基线、技术预研证据、契约/验证/恢复、实施计划及实际决定 | 满足[阶段 03 门禁](workflows/03-solution-and-planning.md#决策门禁)，技术评审/实施准备/实际开发批准分别成立，仅推进授权范围 |
-| 4. 开发与自测 | 在批准范围形成可审查实现与可信自测 | 完整切片、当前自测证据、配套文档和变更交接 | 满足[阶段 04 门禁](workflows/04-implementation-and-self-test.md#决策门禁)，本阶段必需自测实际通过，具备05独立验证条件；Draft不代表完成 |
-| 5. 集成验证 | 独立验证、受控合入并核对main集成结果 | 当前CI/独立/专项、每次功能合入前后端到端、实际合入及06交接 | 满足[阶段05七项标准](workflows/05-integration-validation.md#最低完成七项标准)；已合入不等于完成，实际main必需端到端通过后交06 |
-| 6. 发布与变更管理 | 在有效授权下将明确候选交付至批准范围 | 候选/授权、实际批次与版本、发布后验证/观察、恢复与运行接收 | [八项标准](workflows/06-release-and-change-management.md#最低成功完成八项标准)满足才成功；失败结案保留未交付事实 |
-| 7. 运行与支持 | 持续维持可靠运行并据实处置支持与异常 | 运行接收、健康/维护、事件/支持/受限专项及08交接证据 | 按[工作单元及七底线](workflows/07-operations-and-support.md#七项共同验收底线)验收，不把持续运行整体关闭或转交等同解决 |
-| 8. 度量与复盘 | 按工作单元作出有据判断、学习和后续决定 | 效果/趋势评估、复盘、行动效果及规则演进 | [七底线](workflows/08-measurement-and-retrospective.md#七项共同验收底线)满足；复盘、实施、效果分别验收，责任实际接收 |
+| 1. 需求与机会 | 判断是否值得做，并形成足以进入方案设计的需求基线 | 机会与需求简报、问题与证据、可观察结果、可判定验收/NFR、风险/依赖/未知与实际决定 | 满足[阶段 01 六项标准](workflows/01-requirements-and-opportunity.md#决策门禁)，有权负责人仅批准方案设计投入，不承诺开发；高风险在阶段内加严 |
+| 2. 方案与计划 | 对明确范围形成有据方案和可执行计划并获实际开发批准 | 方案基线、技术预研证据、契约/验证/恢复、实施计划及实际决定 | 满足[阶段 02 门禁](workflows/02-solution-and-planning.md#决策门禁)，技术评审/实施准备/实际开发批准分别成立，仅推进授权范围 |
+| 3. 开发与自测 | 在批准范围形成可审查实现与可信自测 | 完整切片、当前自测证据、配套文档和变更交接 | 满足[阶段 03 门禁](workflows/03-implementation-and-self-test.md#决策门禁)，本阶段必需自测实际通过，具备04独立验证条件；Draft不代表完成 |
+| 4. 集成验证 | 独立验证、受控合入并核对main集成结果 | 当前CI/独立/专项、每次功能合入前后端到端、实际合入及05交接 | 满足[阶段 04七项标准](workflows/04-integration-validation.md#最低完成七项标准)；已合入不等于完成，实际main必需端到端通过后交05 |
+| 5. 发布与变更管理 | 在有效授权下将明确候选交付至批准范围 | 候选/授权、实际批次与版本、发布后验证/观察、恢复与运行接收 | [八项标准](workflows/05-release-and-change-management.md#最低成功完成八项标准)满足才成功；失败结案保留未交付事实 |
+| 6. 运行与支持 | 持续维持可靠运行并据实处置支持与异常 | 运行接收、健康/维护、事件/支持/受限专项及07交接证据 | 按[工作单元及七底线](workflows/06-operations-and-support.md#七项共同验收底线)验收，不把持续运行整体关闭或转交等同解决 |
+| 7. 度量与复盘 | 按工作单元作出有据判断、学习和后续决定 | 效果/趋势评估、复盘、行动效果及规则演进 | [七底线](workflows/07-measurement-and-retrospective.md#七项共同验收底线)满足；复盘、实施、效果分别验收，责任实际接收 |
+
+## 裁剪规则与独立评审
+
+默认按七段推进，按风险裁剪：本地个人项目通常走到阶段 04 的受控合入与 main 验证后结束；只有向真实目标环境交付才进入阶段 05，之后按 06→07 运行与改进。低风险 solo 变更的独立评审可由非作者、新上下文的 Agent 承担，记录须写明非作者、独立上下文、不是人类批准、覆盖范围与局限；高风险、合规或专业风险仍要求真人或相应专业角色。阶段编号只用于文档与导航；进入工具或证据契约时使用工具与检查标识，不使用阶段字段。
 
 ## Git 分支开发与管理
 
@@ -54,7 +56,7 @@ GitHub 目标项目首次采用本 harness 时必须按[默认治理](github-rep
 
 使用 harness 研发的目标项目默认遵循[项目文档规范](documentation-standard.md)，通过[接入说明](documentation-integration.md)和[双语模板](../templates/documentation/README.md)配置执行方式。
 
-[文档维护](../skills/04-implementation-and-self-test/documentation-maintenance/SKILL.md)贯穿需求、研究、设计、实施、运行和复盘；[独立文档验证](../skills/05-integration-validation/documentation-delivery-validation/SKILL.md)是合入、专题完成和正式发布的必经检查。低风险可以减少文件和检查规模，但不能省略文件级影响说明、受影响英文同步、实际证据或独立性。缺少本次必需文档不得通过一般豁免放行。
+[文档维护](../skills/03-implementation-and-self-test/documentation-maintenance/SKILL.md)贯穿需求、研究、设计、实施、运行和复盘；[独立文档验证](../skills/04-integration-validation/documentation-delivery-validation/SKILL.md)是合入、专题完成和正式发布的必经检查。低风险可以减少文件和检查规模，但不能省略文件级影响说明、受影响英文同步、实际证据或独立性。缺少本次必需文档不得通过一般豁免放行。
 
 本阶段实现指令和流程要求；目标项目机械门禁与 CI 模板见[工具接入](documentation-tooling.md)，实际强制需项目接入验证。没有专用工具时必须逐项记录实际方法与证据，既有项目必过检查仍必须通过。资产库保持原结构和治理契约，不自动按目标目录重排。
 
@@ -62,14 +64,13 @@ GitHub 目标项目首次采用本 harness 时必须按[默认治理](github-rep
 
 每份手册均定义了可串联的输入、操作、门禁、输出和异常路径：
 
-1. [需求与机会](workflows/01-demand-and-opportunity.md)
-2. [澄清与立项](workflows/02-refinement-and-initiation.md)
-3. [方案与计划](workflows/03-solution-and-planning.md)
-4. [开发与自测](workflows/04-implementation-and-self-test.md)
-5. [集成验证](workflows/05-integration-validation.md)
-6. [发布与变更管理](workflows/06-release-and-change-management.md)
-7. [运行与支持](workflows/07-operations-and-support.md)
-8. [度量与复盘](workflows/08-measurement-and-retrospective.md)
+1. [需求与机会](workflows/01-requirements-and-opportunity.md)
+2. [方案与计划](workflows/02-solution-and-planning.md)
+3. [开发与自测](workflows/03-implementation-and-self-test.md)
+4. [集成验证](workflows/04-integration-validation.md)
+5. [发布与变更管理](workflows/05-release-and-change-management.md)
+6. [运行与支持](workflows/06-operations-and-support.md)
+7. [度量与复盘](workflows/07-measurement-and-retrospective.md)
 
 ## 变更分级与门禁
 

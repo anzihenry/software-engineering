@@ -21,14 +21,13 @@ else:
     from requirements_check import validate as validate_requirements
 
 PHASES = {
-    1: "01-demand-and-opportunity",
-    2: "02-refinement-and-initiation",
-    3: "03-solution-and-planning",
-    4: "04-implementation-and-self-test",
-    5: "05-integration-validation",
-    6: "06-release-and-change-management",
-    7: "07-operations-and-support",
-    8: "08-measurement-and-retrospective",
+    1: "01-requirements-and-opportunity",
+    2: "02-solution-and-planning",
+    3: "03-implementation-and-self-test",
+    4: "04-integration-validation",
+    5: "05-release-and-change-management",
+    6: "06-operations-and-support",
+    7: "07-measurement-and-retrospective",
 }
 TRACEABILITY_FIELDS = (
     "record_id",
@@ -59,23 +58,21 @@ TRACEABILITY_LABELS = {
     "updated_at": "更新时间及时区",
 }
 DELIVERY_TEMPLATES = {
-    "opportunity-record.md": (1,),
-    "requirements-risk-package.md": (2,),
-    "solution-decision.md": (3,),
-    "verification-matrix.md": (3, 4, 5),
-    "change-handoff.md": (4, 5),
-    "release-record.md": (6,),
-    "incident-record.md": (7,),
-    "outcome-retrospective-actions.md": (8,),
+    "opportunity-requirements-brief.md": (1,),
+    "solution-decision.md": (2,),
+    "verification-matrix.md": (2, 3, 4),
+    "change-handoff.md": (3, 4),
+    "release-record.md": (5,),
+    "incident-record.md": (6,),
+    "outcome-retrospective-actions.md": (7,),
 }
 # Supplemental records are selected by applicability; exercises need not invent incidents.
 SUPPLEMENTAL_DELIVERY_TEMPLATES = {
-    "gate-exception.md": (4, 5, 6),
-    "operations-record.md": (7,),
+    "gate-exception.md": (3, 4, 5),
+    "operations-record.md": (6,),
 }
 TRANSLATED_DELIVERY_TEMPLATES = {
-    "opportunity-record.md",
-    "requirements-risk-package.md",
+    "opportunity-requirements-brief.md",
     "solution-decision.md",
     "verification-matrix.md",
     "change-handoff.md",
@@ -85,14 +82,13 @@ TRANSLATED_DELIVERY_TEMPLATES = {
     *SUPPLEMENTAL_DELIVERY_TEMPLATES,
 }
 WORKFLOW_DELIVERY_TEMPLATES = {
-    1: ("opportunity-record.md",),
-    2: ("requirements-risk-package.md",),
-    3: ("solution-decision.md", "verification-matrix.md"),
+    1: ("opportunity-requirements-brief.md",),
+    2: ("solution-decision.md", "verification-matrix.md"),
+    3: ("change-handoff.md", "verification-matrix.md"),
     4: ("change-handoff.md", "verification-matrix.md"),
-    5: ("change-handoff.md", "verification-matrix.md"),
-    6: ("release-record.md",),
-    7: ("incident-record.md", "operations-record.md"),
-    8: ("outcome-retrospective-actions.md",),
+    5: ("release-record.md",),
+    6: ("incident-record.md", "operations-record.md"),
+    7: ("outcome-retrospective-actions.md",),
 }
 END_TO_END_EXERCISES = {
     "low-risk-copy-change.md": ("low", "copy-change"),

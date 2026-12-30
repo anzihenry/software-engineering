@@ -24,7 +24,7 @@ def valid_plan() -> dict[str, object]:
             {
                 "id": "VER-1",
                 "covers": ["AC-1"],
-                "node": "04",
+                "node": "local",
                 "scenario": "normal search returns matching rows",
                 "method": "python -m unittest tests.test_search",
                 "environment": "local Python 3.14",
@@ -36,7 +36,7 @@ def valid_plan() -> dict[str, object]:
             {
                 "id": "VER-2",
                 "covers": ["RISK-1"],
-                "node": "05",
+                "node": "integration",
                 "scenario": "boundary query under malformed input",
                 "method": "contract test",
                 "environment": "isolated fixture",
