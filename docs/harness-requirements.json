@@ -278,7 +278,7 @@
   },
   {
     "path": "docs/project-boundaries.md",
-    "sha256": "84f65e12daa7a31aeb03833ff52dda53ed1fb07ac8b82f3ce201ecbbe135e637",
+    "sha256": "9d61fa09a766ff9186e6a4b46b48bd65bf70ba4b4f3ad8090adbb82e97e55a98",
     "translation": null
   },
   {
@@ -1641,7 +1641,7 @@
     {"id": "REQ-e578f71c4ae23abb", "source": "docs/project-boundaries.md", "execution_asset": "docs/project-boundaries.md", "applicability": "按原来源的适用范围、章节前置条件及推荐/可选上下文判断；不从分类推导无条件要求", "line": 13, "section": "第一层：研发知识与 SKILL", "summary": "| 写权限 | 不执行 GitHub 或外部系统写操作；具体操作须由人、Agent 或下层自动化在各自授权范围内完成 |", "text_sha256": "003a8b6bd8c0b8819e5d72b9996224147325a8e43d5088b3020bc0ade6bd12be", "kind": "mandatory", "controls": ["automation"], "capability": "manual-executable", "adoption": "unverified", "gaps": ["GAP-04"]},
     {"id": "REQ-def6a74cc6549890", "source": "docs/project-boundaries.md", "execution_asset": "docs/project-boundaries.md", "applicability": "按原来源的适用范围、章节前置条件及推荐/可选上下文判断；不从分类推导无条件要求", "line": 14, "section": "第一层：研发知识与 SKILL", "summary": "| 分发范围 | 作为本仓库的知识资产发布；当前不由跨项目 `install` 安装 |", "text_sha256": "dd5787e7a9cbc0c5f40c2dfe963ee36ece967b108744976abee445318dee37b9", "kind": "instruction", "controls": ["automation"], "capability": "manual-executable", "adoption": "unverified", "gaps": ["GAP-04"]},
     {"id": "REQ-d5d73f8bfd5dbe89", "source": "docs/project-boundaries.md", "execution_asset": "docs/project-boundaries.md", "applicability": "按原来源的适用范围、章节前置条件及推荐/可选上下文判断；不从分类推导无条件要求", "line": 15, "section": "第一层：研发知识与 SKILL", "summary": "| 非目标 | 不替代项目事实、专业审批或平台自动化，不把 GitHub 的限制提升为通用研发原则 |", "text_sha256": "a9ab0c070714efdb6b049fb46d2fda6e73eeda02da54be17470ff0608becf09e", "kind": "instruction", "controls": ["automation"], "capability": "manual-executable", "adoption": "unverified", "gaps": ["GAP-04"]},
-    {"id": "REQ-9ec64491456cac31", "source": "docs/project-boundaries.md", "execution_asset": "docs/project-boundaries.md", "applicability": "按原来源的适用范围、章节前置条件及推荐/可选上下文判断；不从分类推导无条件要求", "line": 17, "section": "第一层：研发知识与 SKILL", "summary": "第一层回答“应该怎样研发”。`docs/workflows` 与 `skills` 按八个生命周期阶段路由，`templates/delivery` 保存跨阶段记录契约，`docs/exercises` 验证流程是否真正可执行。内容治理只负责这些知识资产的所有者、状态和复审期限，不负责目标 GitHub 仓库的设置。", "text_sha256": "047d77b3441726d9ee9e974f61ddbff922c5fc131878f68794b6debd69c54ea6", "kind": "instruction", "controls": ["automation"], "capability": "manual-executable", "adoption": "unverified", "gaps": ["GAP-04"]},
+    {"id": "REQ-4ce0833694b2e188", "source": "docs/project-boundaries.md", "execution_asset": "docs/project-boundaries.md", "applicability": "按原来源的适用范围、章节前置条件及推荐/可选上下文判断；不从分类推导无条件要求", "line": 17, "section": "第一层：研发知识与 SKILL", "summary": "第一层回答“应该怎样研发”。`docs/workflows` 与 `skills` 按七个生命周期阶段路由，`templates/delivery` 保存跨阶段记录契约，`docs/exercises` 验证流程是否真正可执行。内容治理只负责这些知识资产的所有者、状态和复审期限，不负责目标 GitHub 仓库的设置。", "text_sha256": "9a580fc27e81b6a0ddc19062569ff198683738d49e0f98ecffba7f8a26be884e", "kind": "instruction", "controls": ["automation"], "capability": "manual-executable", "adoption": "unverified", "gaps": ["GAP-04"]},
     {"id": "REQ-9cfb7fb6217f1816", "source": "docs/project-boundaries.md", "execution_asset": "docs/project-boundaries.md", "applicability": "按原来源的适用范围、章节前置条件及推荐/可选上下文判断；不从分类推导无条件要求", "line": 21, "section": "第二层：GitHub 生命周期自动化", "summary": "| 项目 | 定义 |", "text_sha256": "3d62f28873dc5e2d52e2d295db6c23a8948191ff4664dd1ef726ba076cf1cbd1", "kind": "instruction", "controls": ["automation"], "capability": "manual-executable", "adoption": "unverified", "gaps": ["GAP-04"]},
     {"id": "REQ-d448f0607510c200", "source": "docs/project-boundaries.md", "execution_asset": "docs/project-boundaries.md", "applicability": "按原来源的适用范围、章节前置条件及推荐/可选上下文判断；不从分类推导无条件要求", "line": 23, "section": "第二层：GitHub 生命周期自动化", "summary": "| 目标 | 把第一层中稳定、重复且可机械验证的规则落实为 GitHub 原生编排 |", "text_sha256": "dfcbf28f8b48fc4177a41aecc70aac3426d748c8137b03d20dd00b5e09c3e2e0", "kind": "instruction", "controls": ["automation"], "capability": "manual-executable", "adoption": "unverified", "gaps": ["GAP-04"]},
     {"id": "REQ-cc6caac28d99962c", "source": "docs/project-boundaries.md", "execution_asset": "docs/project-boundaries.md", "applicability": "按原来源的适用范围、章节前置条件及推荐/可选上下文判断；不从分类推导无条件要求", "line": 24, "section": "第二层：GitHub 生命周期自动化", "summary": "| 受众 | 使用 GitHub PR、Actions、Release 和 Issues 的独立开发者或微型团队 |", "text_sha256": "2a17bebfdb91d317d80912283929126b5b212a2066cc3dd767ab00c68e681ed4", "kind": "instruction", "controls": ["automation"], "capability": "manual-executable", "adoption": "unverified", "gaps": ["GAP-04"]},
@@ -17712,6 +17712,16 @@
     "disposition": "replaced",
     "replacements": [
       "REQ-7b365ec6dae69a8d"
+    ]
+  },
+  {
+    "id": "REQ-9ec64491456cac31",
+    "owner": "process-owner",
+    "reason": "7 段 SDLC 迁移：入口、规范与导航中的阶段编号、路径与合并后的表述更新。",
+    "decision": "按已确认的 7 段 SDLC 设计与迁移清单执行；经独立复核后交付。",
+    "disposition": "replaced",
+    "replacements": [
+      "REQ-4ce0833694b2e188"
     ]
   },
   {
