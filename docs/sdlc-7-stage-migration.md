@@ -61,7 +61,7 @@ SKILL 名称保持不变，共 71 个；只调整所属阶段目录与 `scope` �
 ### 机器检查、演练与图
 
 - `scripts/check_repository.py` 的 `PHASES`、`WORKFLOW_DELIVERY_TEMPLATES`、阶段路径结构和相关断言；相关 unittest。`verification_plan` 的 `node` 枚举由阶段号改为 `quality_gate` 的节点名（`local`、`review`、`merge`、`integration` 等），不再在代码里绑定阶段编号。
-- `scripts/requirements_check.py` 的 `CORE_SOURCES`/`source_paths` 与 catalog：需求 ID 由 path + section + text 决定，路径或正文变化会改写大量 ID；必须显式 retired 与 replacement，不能自动删除。当前 catalog 3417 requirements / 2831 retired / 162 sources（迁移完成后）。
+- `scripts/requirements_check.py` 的 `CORE_SOURCES`/`source_paths` 与 catalog：需求 ID 由 path + section + text 决定，路径或正文变化会改写大量 ID；必须显式 retired 与 replacement，不能自动删除。当前 catalog 3417 requirements / 2832 retired / 162 sources（迁移及边界措辞修正后）。
 - `docs/exercises/` 的阶段序号、场景夹具与演练文档；`docs/quality-gates.md`、`docs/project-boundaries.md` 等跨阶段规则。
 - `docs/assets/harness-assets-overview.drawio` 的五页图和 PNG 已改为七阶段并重新导出，复核了合并后的布局与文字。
 

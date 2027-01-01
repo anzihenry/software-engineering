@@ -5,6 +5,7 @@
 ## 文件
 
 - [requirements-mapping.json](requirements-mapping.json)：迁移前 active requirement 到后继条款的逐条映射。
+- [skill-consolidation-plan.md](skill-consolidation-plan.md)：后续将 SKILL 中重复门禁文本收敛为 workflow 引用的分阶段计划；尚未开始重构。
 - 迁移背景与影响清单：[7 段 SDLC 迁移映射与影响清单](../../sdlc-7-stage-migration.md)。
 
 ## 数据口径
