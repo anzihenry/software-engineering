@@ -11,7 +11,7 @@ updated: "2026-10-10"
 
 使用本 harness 的 Git 项目默认遵循本文，代码、文档和配置修改同样适用。默认分支及其他受保护分支统称基线分支；新项目默认 `main`，已有项目使用实际默认分支。非 Git 项目标记不适用。用户明确要求或项目更具体的规范优先；偏离必须说明依据，不由 Agent 静默决定。
 
-本文维护分支操作的唯一规则来源；[Git 任务分支管理技能](../skills/04-implementation-and-self-test/git-branch-management/SKILL.md)负责按实际操作执行。[仓库治理基线](github-repository-defaults.md)负责 GitHub 远端保护和自动删分支设置；本地操作规则不自动获得远端写入或 PR 合并权限。采用时将[项目入口模板](../templates/codex/AGENTS.md)的分支条款合并到既有入口，保证本文中文固定版本可访问，或提供项目提交的等价规范。第一层资产不由现有 GitHub 自动化安装器复制；仅安装自动化包不证明 Agent 已加载本文，也不代表平台已强制本地分支规则。
+本文维护分支操作的唯一规则来源；[Git 任务分支管理技能](../skills/03-implementation-and-self-test/git-branch-management/SKILL.md)负责按实际操作执行。[仓库治理基线](github-repository-defaults.md)负责 GitHub 远端保护和自动删分支设置；本地操作规则不自动获得远端写入或 PR 合并权限。采用时将[项目入口模板](../templates/codex/AGENTS.md)的分支条款合并到既有入口，保证本文中文固定版本可访问，或提供项目提交的等价规范。第一层资产不由现有 GitHub 自动化安装器复制；仅安装自动化包不证明 Agent 已加载本文，也不代表平台已强制本地分支规则。
 
 ## 1. 修改前检查与任务分支
 
@@ -61,17 +61,17 @@ Squash 合并可能改变提交身份，判断是否可清理时结合 PR 状态
 
 ## 技术预研隔离与收口
 
-需要编码验证方案可落地的技术预研属于[阶段 03](workflows/03-solution-and-planning.md#编码预研的-worktree-生命周期)，使用独立worktree和本次任务分支，遵循前述归属/remote/固定基线检查。它不把普通资产维护改成预研，也不扩大外部系统、数据或安装权限。
+需要编码验证方案可落地的技术预研属于[阶段 02](workflows/02-solution-and-planning.md#编码预研的-worktree-生命周期)，使用独立worktree和本次任务分支，遵循前述归属/remote/固定基线检查。它不把普通资产维护改成预研，也不扩大外部系统、数据或安装权限。
 
-清理前按阶段03规则将必要可复验材料保全到工作区外，检查未提交/未跟踪/忽略文件、其他任务/使用者和仍需复验内容，再移除准确目标及不再使用的预研分支，支持时优先可恢复归档。未满足保全/归属条件则保留并说明解阻，不以强删或自动合入原型代替收口；成功、失败、无结论均记录实际结果。
+清理前按阶段 02规则将必要可复验材料保全到工作区外，检查未提交/未跟踪/忽略文件、其他任务/使用者和仍需复验内容，再移除准确目标及不再使用的预研分支，支持时优先可恢复归档。未满足保全/归属条件则保留并说明解阻，不以强删或自动合入原型代替收口；成功、失败、无结论均记录实际结果。
 
 ## 阶段路由与交付证据
 
 | 时机 | 执行入口 | 必需记录 |
 | --- | --- | --- |
-| 修改前及实现 | [Git 任务分支管理](../skills/04-implementation-and-self-test/git-branch-management/SKILL.md)，由[开发与自测](workflows/04-implementation-and-self-test.md)调用 | 当前分支/工作区、任务归属、实际基线和 fetch 结果 |
-| 提交、推送与 PR 交接 | [交接准备](../skills/04-implementation-and-self-test/change-handoff-preparation/SKILL.md)、[PR 集成](../skills/05-integration-validation/github-pr-integration/SKILL.md) | 任务分支、base/head、同步/冲突处理和检查证据 |
-| 合入判断 | [合入就绪](../skills/05-integration-validation/merge-readiness/SKILL.md) | 最新 SHA 的检查与评审，无阻塞冲突；不以分支命名代替内容核对 |
-| 误提交恢复、合入后清理 | 本文第 5、6 节；首次引导另遵循[Bootstrap 收口](../skills/05-integration-validation/github-repository-bootstrap/references/bootstrap-finalization.md) | 原提交与恢复位置、PR/精确 head、远端删除结果、本地 worktree 与待保留工作核对 |
+| 修改前及实现 | [Git 任务分支管理](../skills/03-implementation-and-self-test/git-branch-management/SKILL.md)，由[开发与自测](workflows/03-implementation-and-self-test.md)调用 | 当前分支/工作区、任务归属、实际基线和 fetch 结果 |
+| 提交、推送与 PR 交接 | [交接准备](../skills/03-implementation-and-self-test/change-handoff-preparation/SKILL.md)、[PR 集成](../skills/04-integration-validation/github-pr-integration/SKILL.md) | 任务分支、base/head、同步/冲突处理和检查证据 |
+| 合入判断 | [合入就绪](../skills/04-integration-validation/merge-readiness/SKILL.md) | 最新 SHA 的检查与评审，无阻塞冲突；不以分支命名代替内容核对 |
+| 误提交恢复、合入后清理 | 本文第 5、6 节；首次引导另遵循[Bootstrap 收口](../skills/04-integration-validation/github-repository-bootstrap/references/bootstrap-finalization.md) | 原提交与恢复位置、PR/精确 head、远端删除结果、本地 worktree 与待保留工作核对 |
 
 GitHub 操作用 `gh`，本地分支、fetch、提交、推送用 `git`；身份、权限和平台限制遵循项目既有规则。未验证或未执行项明确记录，不能把本地操作成功当成 PR 已合入或远端规则已生效。

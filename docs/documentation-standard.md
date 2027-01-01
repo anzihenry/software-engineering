@@ -15,7 +15,7 @@ updated: "2026-10-10"
 
 `software-engineering` 是规范、workflow、SKILL 和模板的资产仓库，保留既有结构。下面的目录属于使用 harness 研发的目标项目，不要求资产仓库按目标项目目录重排。规范及模板属于第一层知识资产，不进入现有 GitHub 自动化安装包。
 
-规范和模板已接入 harness 入口、八阶段 workflow 与文档维护/独立验证 SKILL，作为使用本 harness 研发的默认要求。目标项目检查器与 CI 模板已提供，实际门禁按[工具接入](documentation-tooling.md)配置和验证后生效。使用方式见[文档治理接入](documentation-integration.md)。
+规范和模板已接入 harness 入口、七阶段 workflow 与文档维护/独立验证 SKILL，作为使用本 harness 研发的默认要求。目标项目检查器与 CI 模板已提供，实际门禁按[工具接入](documentation-tooling.md)配置和验证后生效。使用方式见[文档治理接入](documentation-integration.md)。
 
 ## harness 资产的语言边界
 

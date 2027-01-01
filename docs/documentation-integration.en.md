@@ -35,7 +35,7 @@ Relative links work in a full checkout. Plugin or standalone-skill distribution 
 | Publication | Version contents, compatibility/upgrade guidance, actual candidate/check evidence | Passed check before existing human Go/No-Go |
 | Operations/retrospective | Update guides/findings; preserve history and restricted evidence | Corrections still checked, periodic review supplements gates |
 
-[Maintenance](../skills/04-implementation-and-self-test/documentation-maintenance/SKILL.md) applies across phases; [independent validation](../skills/05-integration-validation/documentation-delivery-validation/SKILL.md) cannot run in the author context. Existing requirement, solution, handoff, PR review, merge-readiness, release-readiness/closure skills also route directly.
+[Maintenance](../skills/03-implementation-and-self-test/documentation-maintenance/SKILL.md) applies across phases; [independent validation](../skills/04-integration-validation/documentation-delivery-validation/SKILL.md) cannot run in the author context. Existing requirement, solution, handoff, PR review, merge-readiness, release-readiness/closure skills also route directly.
 
 ## Checks and reviews
 

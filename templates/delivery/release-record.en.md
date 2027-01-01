@@ -1,7 +1,7 @@
 ---
 template_name: release-record
 template_version: 1
-lifecycle_stages: [6]
+lifecycle_stages: [5]
 traceability_fields:
   - record_id
   - record_type
@@ -36,7 +36,7 @@ traceability_fields:
 - Created at with timezone:
 - Updated at with timezone:
 
-## Phase 05 acceptance and candidate inventory
+## Phase 04 acceptance and candidate inventory
 
 - Scope/acceptance criteria, all included changes and exclusion/isolation evidence; PR and actual main merge SHA:
 - Passed CI, independent review, specialist and pre/post-merge E2E evidence; issue disposition/open items; actual handoff and recipient/time:
@@ -91,13 +91,13 @@ Readiness does not authorize execution; unmet conditions block execution. Explic
 - Unexecuted routine checks, risk/decision maker/follow-up owner/deadline/criteria; mitigated/recovered versus still open:
 - Mainline synchronization, full verification, documentation, bypass record, accepted follow-ups, retrospective actions and closure evidence:
 
-## Conclusion and phase 07 acceptance
+## Conclusion and phase 06 acceptance
 
 - Approved target and actual versions/artifacts/configuration/distribution; each channel's review/listing/availability/installation and combined target result:
 - Evidence for all eight success criteria: handoff, candidate, authorization, execution, target verification, observation, issues and closure/acceptance:
 - Outcome: delivered successfully | cancelled | failed and recovered | failed and transferred to incident response; decision maker/time/basis; original change delivered/partial/undelivered:
 - Paused/recovering remains open: owner/next action/review time; incident owner's acceptance and continuing response record:
-- Actual phase 07 recipient/time with timezone (also for one person in both roles); versions/mixed distribution, configuration/migrations/compatibility, monitoring/on-call/escalation, recovery methods/limits, follow-up observation/support:
+- Actual phase 06 recipient/time with timezone (also for one person in both roles); versions/mixed distribution, configuration/migrations/compatibility, monitoring/on-call/escalation, recovery methods/limits, follow-up observation/support:
 - Open issues/temporary measures/flags/dual writes/old interfaces: risk, owner, deadline, completion criteria and exit conditions; mandatory gaps cannot be waived by handoff:
 - Bilingual release notes/upgrade guides/runbooks, actual notifications within authorization and evidence; unfinished items:
 

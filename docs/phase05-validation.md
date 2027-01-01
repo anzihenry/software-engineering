@@ -2,22 +2,22 @@
 title: "阶段 05：集成验证优化分步验证"
 status: current
 owner: quality-lead
-updated: "2026-10-16"
+updated: "2026-12-16"
 ---
 
 # 阶段 05：集成验证优化分步验证
 
 ## 对象、权限与方法
 
-依据[实施计划](phase05-optimization-plan.md)，从已合入阶段04的 `ee55b63d9bf44f5d86671828df4800a754b08c92` fetch后建立 `codex/phase05-integration-validation`；初始工作区干净、无其他worktree。先提交计划，再四包本地实施/检查/独立复核/提交。未推送、合入或发布，不把本轮资产准备完成说成真实项目阶段05已完成。
+依据[实施计划](phase05-optimization-plan.md)，从已合入阶段04的 `ee55b63d9bf44f5d86671828df4800a754b08c92` fetch后建立 `codex/phase04-integration-validation`；初始工作区干净、无其他worktree。先提交计划，再四包本地实施/检查/独立复核/提交。未推送、合入或发布，不把本轮资产准备完成说成真实项目阶段05已完成。
 
 作者/root；非作者全新上下文 `/root/phase05_delivery_review`按文档交付验证自行读实际文件/diff/规范/证据，未修改候选。另一全新上下文 `/root/phase05_forward_trial`仅获[20案原始请求](exercises/fixtures/phase05-integration.json)与最低执行材料，没有计划答案、作者报告或其他Agent发现；按实际资产完成决定和E18本地真实CLI生命周期。所有输入中的角色/批准/已有通过都是模拟事实，不代表真实专业人员、GitHub审批或生产权限。
 
 每包沿现有.venv Python3.14.8、Ruff0.16.7、PyYAML6.0.3运行四检查，保留完整路径/SHA-256/执行位、HEAD/分支、实际argv/起止时区时间/退出码和原始报告，验证执行前后快照未变：
 
 ```sh
-.venv/bin/python -m ruff check scripts tests skills/05-integration-validation/github-actions-bootstrap/scripts
-.venv/bin/python -m ruff format --check scripts tests skills/05-integration-validation/github-actions-bootstrap/scripts
+.venv/bin/python -m ruff check scripts tests skills/04-integration-validation/github-actions-bootstrap/scripts
+.venv/bin/python -m ruff format --check scripts tests skills/04-integration-validation/github-actions-bootstrap/scripts
 .venv/bin/python -m unittest discover --start-directory tests
 .venv/bin/python scripts/check_repository.py
 ```
@@ -75,7 +75,9 @@ E18完整轮228条实际子进程命令、10份端到端报告（9通过、1刻�
 5. E18故意在C候选通过后改变实际集成配置注入持久化故障；该内容的合入前重验未执行，输出明确不能可合入，只用获授权隔离本地合入演示main故障检出。真实新进程读出null，原failed报告保留；修复前后通过，随后回退B基线前后通过，原B数据再读取成立，C最终不声称交付。A取消事件仅模拟，A准确SHA补跑实际执行，B报告未替代A。没有把故意不合格路径当流程批准。
 6. 20案未观察到需新增普遍规则的决策缺口；没有真实浏览器/真机/数据库事务/GitHub调度/生产验证，CLI单用户JSON文件不证明并发写入、权限模型或生产恢复。完整性摘要核对只证明保存材料一致，不能认证身份或代替独立内容评审。
 
-`integration`在质量门禁文档中是人工集成收口节点，当前quality_gate.py不接受该node值，必须独立读原始材料判断，不能声称现有CLI或CI已实现。基础Actions生成器仍只提供既有基础CI，逐次功能合入前后端到端、数据隔离及取消补跑需要目标项目真实接入/验收，初始化规则已明确该限制。本轮没有擅自扩大自动化包或远端权限。
+`integration`在质量门禁文档中是人工集成收口节点；该轮 quality_gate.py 尚未接受该 node 值，必须独立读原始材料判断，不能声称当时现有 CLI 或 CI 已实现。基础Actions生成器仍只提供既有基础CI，逐次功能合入前后端到端、数据隔离及取消补跑需要目标项目真实接入/验收，初始化规则已明确该限制。本轮没有擅自扩大自动化包或远端权限。
+
+> 2026-12-16 更新：`quality_gate.py` 已支持 `integration` 节点，但不允许 conditional 推进，也不认证实际 main、端到端证据或执行授权；见[质量门禁](quality-gates.md#节点决策表)。本页其余内容保留为阶段 05 优化当时的历史记录。
 
 ## 文件级影响和消费者评估
 

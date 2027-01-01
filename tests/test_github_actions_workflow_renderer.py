@@ -10,7 +10,7 @@ import yaml
 
 MODULE_PATH = (
     Path(__file__).parents[1]
-    / "skills/05-integration-validation/github-actions-bootstrap/scripts/render_workflow.py"
+    / "skills/04-integration-validation/github-actions-bootstrap/scripts/render_workflow.py"
 )
 
 

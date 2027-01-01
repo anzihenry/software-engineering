@@ -24,7 +24,7 @@ class AdoptionTests(unittest.TestCase):
             self.git(root, "config", "user.name", "Fixture")
             self.git(root, "config", "user.email", "fixture@example.invalid")
         for path in PREREQUISITES | {
-            "skills/04-implementation-and-self-test/language-coding-standards/references/python.md"
+            "skills/03-implementation-and-self-test/language-coding-standards/references/python.md"
         }:
             target = self.harness / path
             target.parent.mkdir(parents=True, exist_ok=True)

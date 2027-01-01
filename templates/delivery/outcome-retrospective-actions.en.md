@@ -1,7 +1,7 @@
 ---
 template_name: outcome-retrospective-actions
 template_version: 1
-lifecycle_stages: [8]
+lifecycle_stages: [7]
 traceability_fields:
   - record_id
   - record_type
@@ -108,11 +108,11 @@ Action progress: Awaiting acceptance → Accepted → Implementing → Awaiting 
 - Record publication, entry-point access/execution conditions/actual adoption behavior, effectiveness/side effects/cost separately:
 - Affected workflows/skills/templates/navigation/references/applicable translations/checks and current independent validation:
 - Review date and actual revalidation, change triggers, replacement links, and affected recipients:
-- Feedback to 01/02/03/04 and subsequent phases/07: source, receiving ID, recipient, and acceptance time; original coordinator continues until accepted:
+- Feedback to 01/02 and subsequent phases/06: source, receiving ID, recipient, and acceptance time; original coordinator continues until accepted:
 
 ## Assessment Acceptance and Follow-through
 
-- Check the [seven phase08 minimum conditions](../../docs/workflows/08-measurement-and-retrospective.md#七项共同验收底线) and applicable work-unit requirements (Chinese source):
+- Check the [seven phase08 minimum conditions](../../docs/workflows/07-measurement-and-retrospective.md#七项共同验收底线) and applicable work-unit requirements (Chinese source):
 - Current conclusion, impact of insufficient evidence, and disposition of open actions/major risks:
 - Actual decision maker/authority/time, next review date/milestone or justified exclusion, and reassessment conditions; review completion does not prove action effectiveness, stopping does not mark the target met:
 - [Documentation delivery check](../documentation/delivery-check.en.md): file impacts, applicable English, non-author verification of the current version, findings/corrections, and evidence:

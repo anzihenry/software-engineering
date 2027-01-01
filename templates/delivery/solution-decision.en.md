@@ -1,7 +1,7 @@
 ---
 template_name: solution-decision
 template_version: 1
-lifecycle_stages: [3]
+lifecycle_stages: [2]
 traceability_fields:
   - record_id
   - record_type
@@ -21,7 +21,7 @@ traceability_fields:
 
 [中文](solution-decision.md)
 
-Reuse one authoritative solution record/existing issue with versioned attachments; do not create six skill documents or duplicate task state. The [Phase 03 workflow](../../docs/workflows/03-solution-and-planning.md) (Chinese) defines completion, research, six solution states and changes. Record solution approval, implementation readiness and actual development authorization separately. Completion requires an evidence-supported solution, executable plan and actual development approval for explicit scope; it does not automatically commit dates or production release. Small tasks may use entries. Retain all traceability fields, explain inapplicability and invent no facts, evidence or approval. Template metadata is not the actual record state.
+Reuse one authoritative solution record/existing issue with versioned attachments; do not create six skill documents or duplicate task state. The [Phase 02 workflow](../../docs/workflows/02-solution-and-planning.md) (Chinese) defines completion, research, six solution states and changes. Record solution approval, implementation readiness and actual development authorization separately. Completion requires an evidence-supported solution, executable plan and actual development approval for explicit scope; it does not automatically commit dates or production release. Small tasks may use entries. Retain all traceability fields, explain inapplicability and invent no facts, evidence or approval. Template metadata is not the actual record state.
 
 ## Traceability
 
@@ -44,7 +44,7 @@ Reuse one authoritative solution record/existing issue with versioned attachment
 - Referenceable revisions, commits or file digests/locations for solution, contracts, verification and plan:
 - Acceptance/NFRs, explicitly specified solution/technology constraints, sources and unacceptable risks:
 - Existing architecture/interactions/data/interfaces/operations, actual platform/tool configuration and cost boundaries:
-- Known facts, unverified hypotheses and missing business meaning, separately; return business gaps to Phase 02:
+- Known facts, unverified hypotheses and missing business meaning, separately; return business gaps to Phase 01:
 
 ## Choices and key design
 
@@ -65,7 +65,7 @@ Compare alternatives only for substantive tradeoffs; small tasks can be brief. D
 | Question/hypothesis and impact | Category/destination | Owner/judge/actual authorization source | Judgment or allowed adjustment boundary | Time/cost limit and data/environment/operation boundaries | Actual conclusion/evidence/limits and next action |
 | --- | --- | --- | --- | --- | --- |
 
-Coding to establish feasibility is Phase 03 technical research and uses an independent worktree. Prototypes are not merged automatically; small-scale success does not prove production capability. Unknown high-risk impact needs professional evaluation first; missing business criteria return to Phase 02. Stop expanding research at its limit or on new risk and obtain a renewed decision.
+Coding to establish feasibility is Phase 02 technical research and uses an independent worktree. Prototypes are not merged automatically; small-scale success does not prove production capability. Unknown high-risk impact needs professional evaluation first; missing business criteria return to Phase 01. Stop expanding research at its limit or on new risk and obtain a renewed decision.
 
 - Git repository/main checkout, exact research worktree path/dedicated branch, fixed source baseline and ownership/permission checks:
 - Raw commands, actual versions/environment/data scale, output/exit status/time, supported/unsatisfied/inconclusive result and limits:
@@ -102,15 +102,15 @@ Reference the authoritative task table in the existing task system; do not dupli
 
 ## State history, changes and legacy records
 
-Maintain state/owner once in the main record; readiness and development authorization remain separate. Follow [solution state rules](../../docs/workflows/03-solution-and-planning.md#方案状态与基线变更) (Chinese). Retain history; missing evidence for legacy approval requires current reassessment, never invented past decisions.
+Maintain state/owner once in the main record; readiness and development authorization remain separate. Follow [solution state rules](../../docs/workflows/02-solution-and-planning.md#方案状态与基线变更) (Chinese). Retain history; missing evidence for legacy approval requires current reassessment, never invented past decisions.
 
 | Previous state/baseline | New state/baseline | Reason/impact and invalidated evidence | Actual actor/authority/evidence and timestamp with timezone | Work that may continue/must wait and re-review conditions |
 | --- | --- | --- | --- | --- |
 
-- Wording-only edits update the record; implementation details within scope stay in Phase 04; key technology/contracts/migration/recovery return to 03; business/acceptance/cost constraints/risk to 02; users/value/priority to 01; capacity/dependencies/time trigger plan/commitment reassessment:
+- Wording-only edits update the record; implementation details within scope stay in Phase 03; key technology/contracts/migration/recovery return to 02; business/acceptance/cost constraints/risk to 01; users/value/priority to 01; capacity/dependencies/time trigger plan/commitment reassessment:
 - Legacy ID/state/version/time/source, unavailable material and current evidence; rejected-result treatment and supersession links/historical scope:
 
-## Phase 04 handoff
+## Phase 03 handoff
 
 - Receiving owner and seven versioned locations: requirements/approved scope, solution decisions, evidence/unknowns, plan, verification/quality commands, later controls/documentation/translations and actual development approval:
 - Startup check: valid versions, authorization/prerequisites for the current task, blockers resolved and accessible standards/configuration/commands; gaps/owners/unblocking actions:

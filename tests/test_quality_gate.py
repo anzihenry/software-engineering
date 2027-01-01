@@ -94,6 +94,7 @@ class QualityGateTests(unittest.TestCase):
             "local",
             "review",
             "merge",
+            "integration",
             "initiative",
             "candidate",
             "production",
@@ -106,6 +107,15 @@ class QualityGateTests(unittest.TestCase):
                 self.assertEqual(result["readiness"], "conditional")
                 self.assertEqual(result["may_advance"], node in {"local", "review", "batch"})
                 self.assertEqual(result["checks"]["limit"]["state"], "failed")
+
+    def test_integration_node_is_supported_but_never_conditional(self) -> None:
+        self.record["node"] = self.policy["node"] = "integration"
+        self.exception["node"] = "integration"
+        self.record["checks"]["limit"]["state"] = "failed"
+        self.record["exceptions"]["limit"] = self.exception
+        result = evaluate(self.record, self.policy, NOW)
+        self.assertEqual(result["readiness"], "conditional")
+        self.assertFalse(result["may_advance"])
 
     def test_unrun_stale_or_blocked_cannot_be_excepted(self) -> None:
         for state in ["not-run", "stale", "blocked"]:

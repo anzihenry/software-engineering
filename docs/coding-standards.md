@@ -13,7 +13,7 @@ updated: "2026-10-13"
 
 ## 结构
 
-- [`language-coding-standards`](../skills/04-implementation-and-self-test/language-coding-standards/SKILL.md) 负责识别语言并按需加载通用和语言专项规则。
+- [`language-coding-standards`](../skills/03-implementation-and-self-test/language-coding-standards/SKILL.md) 负责识别语言并按需加载通用和语言专项规则。
 - 仓库根 [`AGENTS.md`](../AGENTS.md) 是本 playbook 的强制入口。
 - [`templates/codex/AGENTS.md`](../templates/codex/AGENTS.md) 用于接入其他代码仓库；复制后补齐项目命令和局部覆盖。
 
@@ -40,7 +40,7 @@ Codex 在工作前读取 `AGENTS.md`，并按全局、仓库根到当前目录�
 
 ## 任务执行与证据
 
-编码技能先确认实际项目事实，再按本次涉及语言和边界加载参考；实现与纯评审使用不同输出。通用的项目事实清单和[风险验证表](../skills/04-implementation-and-self-test/language-coding-standards/references/common.md#按变更风险选择验证)是唯一维护位置，项目入口与领域技能引用它们，不复制另一套检查表。
+编码技能先确认实际项目事实，再按本次涉及语言和边界加载参考；实现与纯评审使用不同输出。通用的项目事实清单和[风险验证表](../skills/03-implementation-and-self-test/language-coding-standards/references/common.md#按变更风险选择验证)是唯一维护位置，项目入口与领域技能引用它们，不复制另一套检查表。
 
 - 实现/重构保留目标、影响范围、变更与验证映射、项目实际命令和当前报告；缺陷修复在可行时用修复前后行为证明回归检查有效。
 - 纯评审核对当前候选、调用路径和测试，区分实测与静态推断，不自动修改源码或工具配置；输出具体风险、可选建议和证据缺口。未发现缺陷不等于已通过交付门禁。

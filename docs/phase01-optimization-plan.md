@@ -13,7 +13,7 @@ updated: "2026-10-14"
 
 用户已确认阶段边界、六项最小完成标准、分层处理路径、六种状态、相对排序，以及单一主记录与交接建议。本文是实施计划；下列规则在对应 workflow、SKILL、模板及验证完成前，不代表现有执行资产已同步或目标项目已采用。计划交付、工作包完成、实际项目采用和正式发布分别判断。
 
-依据为[研发全流程](software-development-lifecycle.md)、[阶段 01 workflow](workflows/01-demand-and-opportunity.md)、[阶段 02 workflow](workflows/02-refinement-and-initiation.md)、[阶段 03 workflow](workflows/03-solution-and-planning.md)、[机会模板](../templates/delivery/opportunity-record.md)及[追溯契约](../templates/delivery/README.md)。文档、授权、证据和独立性继续遵循[文档规范](documentation-standard.md)、[质量门禁](quality-gates.md)与[可信来源](evidence-trust.md)。
+依据为[研发全流程](software-development-lifecycle.md)、[阶段 01 workflow](workflows/01-requirements-and-opportunity.md)、[阶段 02 workflow](workflows/01-requirements-and-opportunity.md)、[阶段 03 workflow](workflows/02-solution-and-planning.md)、[机会模板](../templates/delivery/opportunity-requirements-brief.md)及[追溯契约](../templates/delivery/README.md)。文档、授权、证据和独立性继续遵循[文档规范](documentation-standard.md)、[质量门禁](quality-gates.md)与[可信来源](evidence-trust.md)。
 
 ## 已确认的目标设计
 
@@ -76,7 +76,7 @@ updated: "2026-10-14"
 | 机会模板当前无英文副本，检查器只允许部分补充模板的英文文件 | 同包补英文模板，并精确适配检查器及行为测试；不能只加英文文件后忽略检查失败 |
 | 检查器固定 template_version=1，模板有统一追溯字段 | 先核对消费者，优先保持 schema、版本和追溯字段兼容；确需变更契约时先单独说明迁移，不顺手升级或删除字段 |
 
-现有[阶段 02 需求细化](../skills/02-refinement-and-initiation/requirements-refinement/SKILL.md)、[范围对齐](../skills/02-refinement-and-initiation/delivery-scope-alignment/SKILL.md)与[阶段 03 实现计划](../skills/03-solution-and-planning/implementation-planning/SKILL.md)需评估交接影响，只调整确有冲突的入口。阶段 04–08、GitHub 生命周期自动化及安装包不扩展职责，不新增外部平台或生产依赖。此前编码规范和 Swift 6.4 修改保留在原任务分支，本计划不复制或撤销那些修改。
+现有[阶段 02 需求细化](../skills/01-requirements-and-opportunity/requirements-refinement/SKILL.md)、[范围对齐](../skills/01-requirements-and-opportunity/delivery-scope-alignment/SKILL.md)与[阶段 03 实现计划](../skills/02-solution-and-planning/implementation-planning/SKILL.md)需评估交接影响，只调整确有冲突的入口。阶段 04–08、GitHub 生命周期自动化及安装包不扩展职责，不新增外部平台或生产依赖。此前编码规范和 Swift 6.4 修改保留在原任务分支，本计划不复制或撤销那些修改。
 
 ## 工作包、顺序与规模
 

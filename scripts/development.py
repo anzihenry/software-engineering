@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 QUALITY_PATHS = (
     "scripts",
     "tests",
-    "skills/05-integration-validation/github-actions-bootstrap/scripts",
+    "skills/04-integration-validation/github-actions-bootstrap/scripts",
 )
 
 

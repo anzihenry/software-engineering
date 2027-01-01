@@ -11,7 +11,7 @@ updated: "2026-10-15"
 
 本计划承接用户逐项确认的阶段 02 设计：七项完成标准、验收质量、未知与依赖分类、风险与推进资格分开、需求基线/变更、五种状态、单一主记录及阶段 03 交接。完成阶段 02 只批准投入方案设计；阶段 03 完成可行方案、投入和计划后，由有权角色确认开发承诺，不自动承诺日期或代表外部团队接受依赖。
 
-固定盘点基线为 `229330dcb5dfcd6fac4151e94ee7c404b31e85e2`，包含已完成阶段 01；从该本地依赖建立 `codex/phase02-refinement`，远端默认分支尚未包含该成果，不能报告已合入。此前编码规范/Swift 修改留原工作区，不复制或撤销。依据为[阶段 01](workflows/01-demand-and-opportunity.md)、[阶段 02](workflows/02-refinement-and-initiation.md)、[阶段 03](workflows/03-solution-and-planning.md)、[需求模板](../templates/delivery/requirements-risk-package.md)、[质量门禁](quality-gates.md)及[文档规范](documentation-standard.md)。
+固定盘点基线为 `229330dcb5dfcd6fac4151e94ee7c404b31e85e2`，包含已完成阶段 01；从该本地依赖建立 `codex/phase02-refinement`，远端默认分支尚未包含该成果，不能报告已合入。此前编码规范/Swift 修改留原工作区，不复制或撤销。依据为[阶段 01](workflows/01-requirements-and-opportunity.md)、[阶段 02](workflows/01-requirements-and-opportunity.md)、[阶段 03](workflows/02-solution-and-planning.md)、[需求模板](../templates/delivery/opportunity-requirements-brief.md)、[质量门禁](quality-gates.md)及[文档规范](documentation-standard.md)。
 
 本计划初始制定时描述待实施设计，当前实施进度以本表和分步验证为准；计划通过本身不证明规则执行。工作包、目标项目采用、远端门禁与发布分别判断。用户已授权继续实施并按任务独立提交，本轮不推送、合并或发布。
 

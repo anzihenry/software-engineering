@@ -16,11 +16,11 @@ else:
     from documentation_check import git, inventory, local, read_json, require
 
 PREREQUISITES = {
-    "skills/04-implementation-and-self-test/git-branch-management/SKILL.md",
-    "skills/04-implementation-and-self-test/language-coding-standards/SKILL.md",
-    "skills/04-implementation-and-self-test/language-coding-standards/references/common.md",
-    "skills/04-implementation-and-self-test/documentation-maintenance/SKILL.md",
-    "skills/05-integration-validation/documentation-delivery-validation/SKILL.md",
+    "skills/03-implementation-and-self-test/git-branch-management/SKILL.md",
+    "skills/03-implementation-and-self-test/language-coding-standards/SKILL.md",
+    "skills/03-implementation-and-self-test/language-coding-standards/references/common.md",
+    "skills/03-implementation-and-self-test/documentation-maintenance/SKILL.md",
+    "skills/04-integration-validation/documentation-delivery-validation/SKILL.md",
     "docs/git-branch-workflow.md",
     "docs/coding-standards.md",
     "docs/documentation-standard.md",
@@ -30,8 +30,8 @@ PREREQUISITES = {
 }
 GITHUB_PREREQUISITES = {
     "docs/github-repository-defaults.md",
-    "skills/05-integration-validation/github-actions-bootstrap/SKILL.md",
-    "skills/05-integration-validation/github-repository-bootstrap/SKILL.md",
+    "skills/04-integration-validation/github-actions-bootstrap/SKILL.md",
+    "skills/04-integration-validation/github-repository-bootstrap/SKILL.md",
 }
 LANGUAGES = {"python", "typescript", "arkts", "swift", "kotlin", "go", "sql", "zsh", "cpp"}
 COMMANDS = {"format", "lint", "build", "test", "documentation"}
@@ -68,7 +68,7 @@ def inspect(root: Path, harness: Path, manifest: dict, base: str) -> dict:
         "invalid language references",
     )
     paths |= {
-        "skills/04-implementation-and-self-test/language-coding-standards/references/"
+        "skills/03-implementation-and-self-test/language-coding-standards/references/"
         + language
         + ".md"
         for language in languages

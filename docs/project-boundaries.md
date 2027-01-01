@@ -14,7 +14,7 @@
 | 分发范围 | 作为本仓库的知识资产发布；当前不由跨项目 `install` 安装 |
 | 非目标 | 不替代项目事实、专业审批或平台自动化，不把 GitHub 的限制提升为通用研发原则 |
 
-第一层回答“应该怎样研发”。`docs/workflows` 与 `skills` 按八个生命周期阶段路由，`templates/delivery` 保存跨阶段记录契约，`docs/exercises` 验证流程是否真正可执行。内容治理只负责这些知识资产的所有者、状态和复审期限，不负责目标 GitHub 仓库的设置。
+第一层回答“应该怎样研发”。`docs/workflows` 与 `skills` 按七个生命周期阶段路由，`templates/delivery` 保存跨阶段记录契约，`docs/exercises` 验证流程是否真正可执行。内容治理只负责这些知识资产的所有者、状态和复审期限，不负责目标 GitHub 仓库的设置。
 
 ## 第二层：GitHub 生命周期自动化
 

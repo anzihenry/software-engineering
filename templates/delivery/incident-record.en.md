@@ -1,7 +1,7 @@
 ---
 template_name: incident-record
 template_version: 1
-lifecycle_stages: [7]
+lifecycle_stages: [6]
 traceability_fields:
   - record_id
   - record_type
@@ -44,7 +44,7 @@ Use for ordinary incidents. Security/privacy entries contain only permitted mini
 - Known facts, hypotheses, unknowns, non-reproduction scope and next verification:
 - Duplicate linkage/merge basis, retained reports/times/impact/communication; splits and reasons:
 - Provisional severity, basis/scope/duration/trend/workaround, severe single-user risks; evidence/decision maker/time for level changes:
-- Triage destination and actual acceptance; supplier escalation and internal coordination; emergency takeover scope/gaps and incomplete phase 06 facts:
+- Triage destination and actual acceptance; supplier escalation and internal coordination; emergency takeover scope/gaps and incomplete phase 05 facts:
 
 ## Responsibilities, clocks and authorization
 
@@ -58,20 +58,20 @@ Use for ordinary incidents. Security/privacy entries contain only permitted mini
 | Time with timezone | Fact/hypothesis/action/decision and original record | Operator/decision maker and authorization | Actual applied/running/unexecuted state and side effects | Result/evidence/next action |
 | --- | --- | --- | --- | --- |
 
-- Conflicting-operation coordination and scope; new code/artifacts/migrations linked to phase 06 and applicable emergency process:
+- Conflicting-operation coordination and scope; new code/artifacts/migrations linked to phase 05 and applicable emergency process:
 - Actual reconciliation after timeout/cancellation/disconnection/partial success, safe retry/compensation/continuation basis and linked execution; retain initial failures:
 - Mitigated milestone and remaining impact (no new platform state); actual user-path/service/data/version/configuration verification:
 - Required stability window/valid samples/monitoring quality, actual start/end/samples/criteria; insufficiency or indeterminate results:
 - Predefined minimum standard for degraded recovery, limited capabilities/deadline/full recovery plan; blocking impact/partial recovery:
 - Recurrence intervals, reopening/linkage, original closure basis and new response:
 
-## Communication, closure and phase 08 acceptance
+## Communication, closure and phase 07 acceptance
 
 - Known impact/scope, actions/workarounds, next update; audience/authorization/actual delivery or pending evidence; no unsupported recovery date:
 - Recovery verification, impact end and residual risks; recovered and ready to close assessed separately:
 - Security signal/response/impact separately (restricted IDs and permitted sanitized references only); detailed notification/preservation decisions remain restricted:
 - Closure/escalation basis, decision maker/time; current recovery, required communication/records/documentation and accepted follow-ups complete:
-- Phase 08 acceptance of facts/revisions, impact definitions/limits, information/hypotheses/authorization/successes/failures at the time, controls and actions; recipient/time:
+- Phase 07 acceptance of facts/revisions, impact definitions/limits, information/hypotheses/authorization/successes/failures at the time, controls and actions; recipient/time:
 - Action/review IDs, owners/priority basis/deadlines/completion and effect criteria; unimplemented improvements stay open and unrecovered response responsibility continues:
 
 ## Documentation delivery check

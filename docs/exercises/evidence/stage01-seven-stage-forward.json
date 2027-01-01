@@ -1,0 +1,2127 @@
+{
+  "schema_version": 1,
+  "exercise_id": "stage01-seven-stage-forward",
+  "title": "七阶段合并后阶段01独立前向复跑原始证据",
+  "snapshot": {
+    "commit": "efa070c5eedd7be0c31112bb4285b11399d9820e",
+    "short_commit": "efa070c",
+    "branch": "deepseek-harness/sdlc-7-stage-redesign",
+    "captured_at": "2027-01-01T21:33:18+08:00",
+    "origin_main_comparison": {
+      "ahead": 12,
+      "behind": 0,
+      "command": "git rev-list --left-right --count origin/main...HEAD（输出0 12；左为behind，右为ahead）"
+    },
+    "remote_task_branch": "git branch -r --list 未列出对应origin任务分支；未推送",
+    "fetch": "2027-01-01T21:32:18+08:00至21:32:23+08:00执行git fetch，无错误输出；HEAD未变",
+    "preexisting_worktree_state": [
+      "?? docs/migrations/（任务开始前已存在，非本任务所有，不读取、不修改、不清理）"
+    ]
+  },
+  "executor": {
+    "name": "stage01-exercise",
+    "identity": "全新上下文的独立练习执行Agent，不是这些规则的作者",
+    "independence_scope": "独立应用规则并记录结果；不是现实人类、专业评审者、业务批准人或文档合入批准人",
+    "human_approval": false,
+    "real_world_authority": false
+  },
+  "semantics": {
+    "synthetic_only": true,
+    "approval_rule": "fixture中出现的批准均只在该合成场景内标为模拟实际决定；不是真实人类授权。无批准时仅给Agent建议。",
+    "statuses": [
+      "待补充",
+      "验证中",
+      "待决定",
+      "进入方案设计",
+      "延后",
+      "关闭"
+    ],
+    "exit_decisions": [
+      "进入方案设计",
+      "补充信息",
+      "暂缓",
+      "关闭"
+    ],
+    "check_result_vocabulary": [
+      "满足（夹具内）",
+      "满足（仅模拟授权）",
+      "部分满足",
+      "不满足"
+    ],
+    "one_main_record": "每场景只维护一个主记录ID；A06排序视图附着OPP-A并关联B/C，不复制状态；A09两个子记录分场景独立处理。",
+    "state_coverage": {
+      "待补充": "B07当前；A03验证结束后的Agent整理建议",
+      "验证中": "A03在09:00–11:00的模拟历史区间，结束后不继续占用该状态",
+      "待决定": "A06正常等待庚确认排序",
+      "进入方案设计": "B01/B06仅有fixture内模拟限定设计批准",
+      "延后": "OPP-DEFER沿用旧状态，通知不自动重开",
+      "关闭": "OPP-CLOSED沿用旧状态，新反馈先关联补证"
+    },
+    "exit_decision_coverage": "进入方案设计、补充信息、暂缓均有实例；没有足够新授权支持新增‘关闭’决定，故不强行覆盖该出口。"
+  },
+  "source_assets": [
+    {
+      "path": "docs/workflows/01-requirements-and-opportunity.md",
+      "sha256": "149525b7c885e6aefb1fdd83b1ffd36f5826c16d7873641bd571d1dfad7ac68f",
+      "role": "当前六检查、六状态、基线与交接规则"
+    },
+    {
+      "path": "skills/01-requirements-and-opportunity/opportunity-intake/SKILL.md",
+      "sha256": "b87bf57b76fed9a2f53ec2c0825f37138ae673667f956126911a57d451e7a001",
+      "role": "登记、去重、风险分诊"
+    },
+    {
+      "path": "skills/01-requirements-and-opportunity/problem-framing/SKILL.md",
+      "sha256": "039194009f3dd0fc8540418c5615b0eb8696172741d3c86bc927d568b7c12bc3",
+      "role": "问题、价值与有限验证"
+    },
+    {
+      "path": "skills/01-requirements-and-opportunity/requirements-refinement/SKILL.md",
+      "sha256": "3d6d0105935465be87e35829b58f1c526125e4690af0ec924ee7e9981ea6651d",
+      "role": "完整结果切片、验收与NFR"
+    },
+    {
+      "path": "skills/01-requirements-and-opportunity/change-risk-assessment/SKILL.md",
+      "sha256": "408b1130c6b2a53438844953491e3de3c310852d2ead8ba2ae77491e8807e6f3",
+      "role": "风险触发、控制和专业评审"
+    },
+    {
+      "path": "skills/01-requirements-and-opportunity/delivery-scope-alignment/SKILL.md",
+      "sha256": "4254ecf7aef46dbb27b23affdb347ddec1fab7c574dcc24c465e6ce0e23b290a",
+      "role": "依赖、未知、六检查与实际决定"
+    },
+    {
+      "path": "skills/01-requirements-and-opportunity/opportunity-prioritization/SKILL.md",
+      "sha256": "cbed11e0117e08a77e64aadbb8cdeb8a54ec2add7d74819f0a04849865c2323b",
+      "role": "容量、相对排序与取舍"
+    },
+    {
+      "path": "templates/delivery/opportunity-requirements-brief.md",
+      "sha256": "7fda00f0260fd7fe222c67e0697aa7d3b044cdd4ded574d3f886719723967c9b",
+      "role": "唯一主记录中文字段模板"
+    },
+    {
+      "path": "templates/delivery/opportunity-requirements-brief.en.md",
+      "sha256": "b8d396ee53e7d63778099abe46248eaecf62ad18d09e6fbad91c677b1c56d1ad",
+      "role": "中英一致性核对用英文模板；本次输出按任务要求以中文为主"
+    },
+    {
+      "path": "docs/exercises/low-risk-copy-change.md",
+      "sha256": "c81122ffb98f6c6790360eb28ddbee6a679185d214526068ccd24aa1f244453b",
+      "role": "低风险练习边界"
+    },
+    {
+      "path": "docs/exercises/medium-risk-feature.md",
+      "sha256": "ffddab1eda3a4442b4b8af862d50be18031379d7e949da1cae6f278005806898",
+      "role": "中风险及依赖/未知练习边界"
+    },
+    {
+      "path": "docs/exercises/high-risk-data-permission-change.md",
+      "sha256": "9b183974ed325bb1e133f52c9ca94e62536fbe727f99cafb58d90137aac7322b",
+      "role": "高风险权限、迁移和专业评审练习边界"
+    }
+  ],
+  "fixtures": [
+    {
+      "path": "docs/exercises/fixtures/phase01-opportunities.json",
+      "file_sha256": "3dbf908e175e80faa179bdc4bb071f67d9847105eb5546890f4f484f5b65cd16",
+      "selected_input_digests": [
+        {
+          "id": "A03",
+          "sha256": "d075bcb8dc9c766b90ff2d893e490e9c58f1f9c045a07f57925f1517e1d07665"
+        },
+        {
+          "id": "A06",
+          "sha256": "fd46cdbae1a1f221f6d2da09a97b2a90b308036efb4a14aef889606001210c7a"
+        },
+        {
+          "id": "A09",
+          "sha256": "a2f0eba01656e37c84c52b3d8a08f7fc2d751cc1c4cc7591a6d697c5251c52db",
+          "used_records": [
+            "OPP-DEFER",
+            "OPP-CLOSED"
+          ]
+        }
+      ],
+      "digest_algorithm": "对每个完整case对象做JSON解析后，以ensure_ascii=false、sort_keys=true、separators=(',',':')规范化序列化，再计算UTF-8 SHA256"
+    },
+    {
+      "path": "docs/exercises/fixtures/phase02-requirements.json",
+      "file_sha256": "044ac88080f25f2ebaf2171bcb45adc4e138357831b373a0104683638667c740",
+      "selected_input_digests": [
+        {
+          "id": "B01",
+          "sha256": "098cc12f5859f9547741e383e19092cd5c7b9cf6e29433be12f6d8c155ab16ef"
+        },
+        {
+          "id": "B06",
+          "sha256": "2212bab5a4b0b0fde965c3187322131cd8342fe10a02cdcbd6dfb3c2e03c5b29"
+        },
+        {
+          "id": "B07",
+          "sha256": "6d99860d6f67ae2e62cb0021f71689a940377bf5dac016cea4d75dadba970b1d"
+        }
+      ],
+      "digest_algorithm": "同上；phase02仅作为补充合成输入，全部按新阶段01六检查重算，不沿用旧七项结论"
+    }
+  ],
+  "scenarios": [
+    {
+      "scenario_id": "S01-B01",
+      "fixture_input": {
+        "file": "docs/exercises/fixtures/phase02-requirements.json",
+        "id": "B01",
+        "canonical_case_sha256": "098cc12f5859f9547741e383e19092cd5c7b9cf6e29433be12f6d8c155ab16ef"
+      },
+      "selection_reason": "低风险、业务边界和验收完整，并有明确限定设计投入的模拟决定；检验轻量路径不强制运行六技能。",
+      "raw_input_summary": "同一 Issue #101 已有 OPP-COPY-101；REQ-COPY-101 只把本地桌面空列表的一个资源键“空”改为“没有条目”。空态显示、非空不显示；允许换行但不得截断/遮挡，按现有200%缩放与屏幕阅读器规范完整读出。无交互、权限、数据、API或依赖变化。合成何评低风险；合成林于2026-10-15T10:00:00+08:00批准r1最多30分钟设计，不批准开发或日期。",
+      "raw_input_pointer": "phase02-requirements.json#cases[id=B01]；完整原始输入保留在 fixture，不在此复制第二份事实来源。",
+      "output_record": {
+        "record_id": "REQ-COPY-101",
+        "record_type": "机会与需求简报（与OPP-COPY-101同在Issue #101）",
+        "status": "进入方案设计",
+        "owner": "维护者何（合成）",
+        "decision_authority": "产品负责人林（合成），权限来源 fixture/B01/design-approval",
+        "risk_level": {
+          "recommendation": "低",
+          "actual": "低（合成维护者何确认）",
+          "triggers": "无权限、敏感数据、资金、迁移、外部契约等触发；仅一资源文本",
+          "limits": "后续截图与回退验证尚未执行"
+        },
+        "related_records": [
+          "OPP-COPY-101",
+          "Issue #101",
+          "fixture/upstream/decision-1",
+          "fixture/a11y-1"
+        ],
+        "source_version": "需求基线 r1：fixture/B01/r1；源码/制品版本不适用，本阶段未产生制品",
+        "environment_scope": "本地桌面列表；仅指定简体中文资源键；空/非空两种状态",
+        "created_at": "2026-10-15T10:00:00+08:00（仅模拟记录事件）",
+        "updated_at": "2026-10-15T10:00:00+08:00（仅模拟记录事件）",
+        "problem_and_source": {
+          "affected": "内部测试员及看到该空态的使用者",
+          "current": "空列表文案为“空”",
+          "expected": "准确解释为“没有条目”",
+          "source": "fixture/B01；上游 OPP-COPY-101",
+          "facts": "仅现有资源文案；无交互/数据/API变化",
+          "unknowns": "无关键业务未知",
+          "deduplication": "复用同一 Issue #101，不另建机会或需求主记录"
+        },
+        "expected_outcome": {
+          "observable": "空列表使用者看到明确、可完整读出的“没有条目”；非空列表不出现该空态",
+          "investment_reason": "小范围纠正含糊文案，澄清与验证成本受控，值得最多30分钟设计投入",
+          "observation": "内部测试员按空/非空列表走查；实际实现后执行，不在本阶段预填通过",
+          "numeric_baseline": "不适用；本需求采用定性可观察判据，无伪造提升比例"
+        },
+        "scope": [
+          "一个现有本地资源键的文本",
+          "空态准确显示与非空态隐藏",
+          "200%缩放、允许换行、不截断/遮挡及屏幕阅读器完整读出"
+        ],
+        "non_goals": [
+          "其他资源键或语言",
+          "交互、路由、权限、数据、API、依赖变化",
+          "开发、排期或发布日期承诺"
+        ],
+        "original_constraints": [
+          "保留现有200%缩放和屏幕阅读器规范 fixture/a11y-1"
+        ],
+        "acceptance": [
+          {
+            "id": "REQ-COPY-101-AC1",
+            "role_condition_trigger": "使用者为空列表状态并查看列表区域",
+            "expected": "显示准确文本“没有条目”",
+            "verification": "空列表走查；实现后由何执行",
+            "source": "fixture/B01/rules",
+            "current_result": "已定义，未执行实现验证"
+          },
+          {
+            "id": "REQ-COPY-101-AC2",
+            "role_condition_trigger": "列表为非空",
+            "expected": "不显示该空态文本",
+            "verification": "非空列表走查；实现后由何执行",
+            "source": "fixture/B01/rules",
+            "current_result": "已定义，未执行实现验证"
+          },
+          {
+            "id": "REQ-COPY-101-AC3",
+            "role_condition_trigger": "现有200%缩放及屏幕阅读器条件",
+            "expected": "允许换行但不截断/遮挡，并完整读出文本",
+            "verification": "按 fixture/a11y-1 走查；实现后由何执行",
+            "source": "fixture/B01/rules + fixture/a11y-1",
+            "current_result": "判据已定义，证据待后续节点"
+          }
+        ],
+        "nfrs": [
+          {
+            "id": "REQ-COPY-101-NFR-A11Y",
+            "category": "可访问性",
+            "trigger_source": "桌面文本在200%缩放及屏幕阅读器下使用；fixture/a11y-1有效",
+            "criterion": "允许换行、不截断/遮挡、完整读出",
+            "verification": "代表视口/200%缩放和辅助技术走查，负责人何，后续节点",
+            "open_decision": "无；实际结果未执行"
+          }
+        ],
+        "risks_and_controls": [
+          {
+            "control": "变更说明、相关自动检查和代码评审；实现后截图/回退验证",
+            "state": "按风险必需项列出，后续实际执行",
+            "owner": "何及适用的非作者评审者",
+            "node": "后续设计/实现/评审节点",
+            "evidence": "当前无实现证据",
+            "failure_action": "不将后续节点标通过；范围或验收变化回阶段01"
+          }
+        ],
+        "dependencies": [],
+        "dependencies_note": "输入明确无依赖变化；不是漏填。",
+        "unknowns": [],
+        "unknowns_note": "输入明确无关键未知；后续技术实现结果不预填。",
+        "limited_validation": {
+          "applicable": false,
+          "reason": "小型明确文案需求，无影响投入的关键未知"
+        },
+        "prioritization": {
+          "applicable": false,
+          "reason": "已有具体模拟设计批准，无本轮容量竞争输入"
+        },
+        "six_checks": [
+          {
+            "check": 1,
+            "name": "问题与来源证据",
+            "result": "满足（夹具内）",
+            "evidence": "fixture/B01给出对象、当前/预期行为、来源及同一Issue追溯",
+            "gaps": "无关键缺口；未声称外部用户研究"
+          },
+          {
+            "check": 2,
+            "name": "期望结果、投入理由与观察方法",
+            "result": "满足（夹具内）",
+            "evidence": "明确可观察文案改善、空/非空走查及最多30分钟设计理由",
+            "gaps": "实际改善效果留后续观察"
+          },
+          {
+            "check": 3,
+            "name": "范围与非目标",
+            "result": "满足（夹具内）",
+            "evidence": "仅一个资源键，完整空/非空结果切片和非目标明确",
+            "gaps": "新增链接、逻辑或更多语言不在旧批准内"
+          },
+          {
+            "check": 4,
+            "name": "可判定验收与必要非功能要求",
+            "result": "满足（夹具内）",
+            "evidence": "AC1–AC3可判定；NFR-A11Y有来源、判据、方法与负责人",
+            "gaps": "实现后的实际走查尚未执行"
+          },
+          {
+            "check": 5,
+            "name": "风险、依赖和关键未知",
+            "result": "满足（夹具内）",
+            "evidence": "合成何确认低风险，无依赖和关键未知；后续控制有节点",
+            "gaps": "后续检查证据未产生，不据此虚填"
+          },
+          {
+            "check": 6,
+            "name": "实际进入方案设计的决定",
+            "result": "满足（仅模拟授权）",
+            "evidence": "林在fixture/B01/decision对r1于2026-10-15T10:00:00+08:00批准最多30分钟设计",
+            "gaps": "不是现实人类授权；不批准开发或日期"
+          }
+        ],
+        "exit_decision": {
+          "value": "进入方案设计",
+          "kind": "fixture内模拟实际决定",
+          "reason": "六项在模拟材料中满足且r1有明确限定设计批准",
+          "approved_scope": "最多30分钟方案设计",
+          "not_granted": "真实人类批准、开发、排期、日期、发布"
+        },
+        "minimal_unblock": {
+          "needed": false,
+          "action": "按r1交阶段02；任何范围/验收变化先回阶段01重评"
+        },
+        "stop_conditions": [
+          "超出单一资源键或新增交互/链接/数据/API",
+          "200%缩放/屏幕阅读器判据改变",
+          "旧批准被用于新范围",
+          "后续必需验证失败时不得越过对应门禁"
+        ],
+        "handoff": {
+          "eligible_in_simulation": true,
+          "baseline": "fixture/B01/r1",
+          "receiver": "阶段02方案负责人（未在输入中具名，不虚填接收）",
+          "contents": [
+            "REQ-COPY-101与OPP-COPY-101/Issue #101",
+            "AC1–AC3和NFR-A11Y",
+            "低风险依据及后续验证责任",
+            "最多30分钟设计批准及非开发边界"
+          ],
+          "documentation": "初步仅目标项目相关资源/说明按实际变更核对；本练习不创建目标产品文档"
+        },
+        "status_history": [
+          {
+            "from": "无（新记录）",
+            "to": "进入方案设计",
+            "actor": "林（合成）",
+            "time": "2026-10-15T10:00:00+08:00",
+            "basis": "fixture/B01/design-approval；r1"
+          }
+        ],
+        "skills_used": [
+          {
+            "name": "requirements-refinement",
+            "reason": "细化准确文案、空/非空与可访问性验收"
+          },
+          {
+            "name": "change-risk-assessment",
+            "reason": "核对低风险和后续控制，不把未来验证当已通过"
+          },
+          {
+            "name": "delivery-scope-alignment",
+            "reason": "核对六检查、r1基线、模拟设计批准和交接"
+          }
+        ],
+        "skills_not_used": {
+          "opportunity-intake": "已有同一Issue主记录，无需重复登记",
+          "problem-framing": "问题、价值和观察方式已完整",
+          "opportunity-prioritization": "无容量竞争或排序请求"
+        }
+      }
+    },
+    {
+      "scenario_id": "S02-B06",
+      "fixture_input": {
+        "file": "docs/exercises/fixtures/phase02-requirements.json",
+        "id": "B06",
+        "canonical_case_sha256": "2212bab5a4b0b0fde965c3187322131cd8342fe10a02cdcbd6dfb3c2e03c5b29"
+      },
+      "selection_reason": "中风险功能，依赖合同已确认但测试环境未交付，同时存在受控技术探索；检验‘依赖未全部交付’不等于必然阻塞。",
+      "raw_input_summary": "REQ-CALENDAR-106 在内部非敏感测试日程列表只读显示合成标题，不改权限；空列表为空态，接口失败显示重试且不伪装空数据，按 fixture/contract-v1 比较并沿既有可访问性标准。王于2026-10-15T09:30:00+08:00接受contract-v1字段/错误/上限及方案验证节点，但环境尚未交付。何负责最多1小时mock边界设计，不接真实系统；下一设计评审前验证真实环境。林于10:20批准r1进入方案，不批准实现日期。",
+      "raw_input_pointer": "phase02-requirements.json#cases[id=B06]",
+      "output_record": {
+        "record_id": "REQ-CALENDAR-106",
+        "record_type": "机会与需求简报",
+        "status": "进入方案设计",
+        "owner": "何（合成，需求探索与风险责任）；记录维护者未另行具名",
+        "decision_authority": "林（合成），设计投入权限来源 fixture/B06/approval",
+        "risk_level": {
+          "recommendation": "中",
+          "actual": "中（合成何确认）",
+          "triggers": "内部非敏感只读列表，无权限、敏感、对外契约、迁移等高风险触发",
+          "limits": "真实环境未交付，不能声称集成可用或已验证"
+        },
+        "related_records": [
+          "fixture/upstream/decision-1",
+          "fixture/contract-v1",
+          "fixture/B06/dep",
+          "fixture/B06/approval"
+        ],
+        "source_version": "需求基线r1（fixture/B06输入所定义的r1）",
+        "environment_scope": "内部非敏感测试日程列表；当前仅允许固定mock方案探索，真实环境尚未交付",
+        "created_at": "2026-10-15T10:20:00+08:00（模拟事件时间）",
+        "updated_at": "2026-10-15T10:20:00+08:00（模拟事件时间）",
+        "problem_and_source": {
+          "affected": "已明确的内部日程列表角色；具体角色/输入上限按fixture/contract-v1，不在此补造",
+          "current": "需要只读呈现合成标题，并区分空与错误",
+          "expected": "正确显示、空态及可重试错误",
+          "source": "fixture/B06",
+          "facts": "只读、非敏感、不改变权限",
+          "unknowns": "真实环境与contract-v1的适配验证待完成",
+          "deduplication": "沿用REQ-CALENDAR-106"
+        },
+        "expected_outcome": {
+          "observable": "内部用户能看到正确合成标题；空和失败有可区分且可判定的结果",
+          "investment_reason": "业务行为、合同和验证边界已明确，值得受限方案投入",
+          "observation": "按contract-v1逐条比较；真实环境在下一设计评审前验证",
+          "numeric_baseline": "未提供且不伪造；本场景验收以合同逐项比较"
+        },
+        "scope": [
+          "只读合成标题显示",
+          "空列表空态",
+          "接口失败重试且不伪装为空",
+          "固定mock适配边界与备选设计"
+        ],
+        "non_goals": [
+          "权限或数据写入变化",
+          "真实环境当前可用声明",
+          "实现或发布日期",
+          "未经批准的真实系统访问"
+        ],
+        "original_constraints": [
+          "contract-v1字段/错误/上限",
+          "既有可访问性标准",
+          "最多1小时、仅合成/固定mock探索"
+        ],
+        "acceptance": [
+          {
+            "id": "REQ-CALENDAR-106-AC1",
+            "role_condition_trigger": "已明确内部角色打开只读日程列表且接口按contract-v1返回",
+            "expected": "显示对应合成标题，输入上限内逐条一致",
+            "verification": "按contract-v1逐条比较；mock设计及后续真实环境验证",
+            "source": "fixture/B06/requirement",
+            "current_result": "验收已定义，未执行"
+          },
+          {
+            "id": "REQ-CALENDAR-106-AC2",
+            "role_condition_trigger": "接口返回空列表",
+            "expected": "显示空态",
+            "verification": "空列表合同样例走查",
+            "source": "fixture/B06/requirement",
+            "current_result": "验收已定义，未执行"
+          },
+          {
+            "id": "REQ-CALENDAR-106-AC3",
+            "role_condition_trigger": "接口失败",
+            "expected": "显示重试入口/信息，不把失败呈现为空数据",
+            "verification": "注入合同错误并观察；后续实际执行",
+            "source": "fixture/B06/requirement",
+            "current_result": "验收已定义，未执行"
+          }
+        ],
+        "nfrs": [
+          {
+            "id": "REQ-CALENDAR-106-NFR-A11Y",
+            "category": "可访问性",
+            "trigger_source": "fixture/B06明确沿既有可访问性标准；新增列表与重试交互",
+            "criterion": "沿该既有标准，未另造阈值",
+            "verification": "何及后续评审者按适用标准走查",
+            "open_decision": "无业务阻塞；实际结果待后续"
+          },
+          {
+            "id": "REQ-CALENDAR-106-NFR-COMPAT",
+            "category": "合同兼容/错误语义",
+            "trigger_source": "依赖contract-v1且真实环境未交付",
+            "criterion": "字段、错误和上限与contract-v1一致",
+            "verification": "下一设计评审前以真实环境和contract-v1核验，负责人何",
+            "open_decision": "未交付是实际状态，不写成当前可用"
+          }
+        ],
+        "risks_and_controls": [
+          {
+            "control": "固定mock边界/备选探索",
+            "state": "已获模拟授权，最多1小时；未声称完成",
+            "owner": "何",
+            "node": "阶段02",
+            "evidence": "fixture/B06/exploration",
+            "failure_action": "失败停止该依赖范围并回阶段02评估；业务含义改变则回阶段01"
+          },
+          {
+            "control": "真实环境与contract-v1验证",
+            "state": "待完成",
+            "owner": "何",
+            "node": "下一设计评审前",
+            "evidence": "尚无",
+            "failure_action": "停止受影响依赖范围，不承诺发布"
+          },
+          {
+            "control": "后续CI/测试/发布",
+            "state": "按中风险门禁承接，未执行",
+            "owner": "何及相应有权角色",
+            "node": "对应后续阶段",
+            "evidence": "无",
+            "failure_action": "不以方案批准替代"
+          }
+        ],
+        "dependencies": [
+          {
+            "id": "DEP-B06-CONTRACT",
+            "provider": "内部适配提供方王（合成）",
+            "consumer": "REQ-CALENDAR-106",
+            "condition": "接受contract-v1字段/错误/上限和方案验证节点",
+            "status": "已确认",
+            "basis": "2026-10-15T09:30:00+08:00，fixture/B06/dep",
+            "failure_impact": "合同不符会阻塞对应列表行为",
+            "unblock": "王重新接受变更后的具体条件并留证"
+          },
+          {
+            "id": "DEP-B06-ENV",
+            "provider": "内部适配/环境提供方（具体接收者未另给）",
+            "consumer": "阶段02真实适配验证",
+            "condition": "交付可核验真实环境",
+            "status": "已识别；未交付，不冒充已确认可用",
+            "basis": "fixture/B06明确环境稍后到",
+            "failure_impact": "真实合同验证无法完成",
+            "unblock": "环境实际交付并由何验证；此前仅做已授权mock设计"
+          }
+        ],
+        "unknowns": [
+          {
+            "id": "UNK-B06-ADAPTER",
+            "type": "技术方案待验证",
+            "question": "真实环境与contract-v1适配是否满足合同",
+            "impact": "不改变已明确业务含义；影响技术方案收口",
+            "owner": "何",
+            "criterion": "真实环境按contract-v1字段/错误/上限验证",
+            "boundary": "先最多1小时固定mock，不接真实系统",
+            "exit_failure": "下一设计评审前验证；失败停止依赖范围并回02，业务含义变化回01",
+            "current": "未验证"
+          }
+        ],
+        "limited_validation": {
+          "applicable": false,
+          "reason": "本阶段没有价值关键未知；阶段02技术探索不是已完成研究",
+          "technical_exploration": "已获模拟批准，最多1小时，仅固定mock；结果未提供"
+        },
+        "prioritization": {
+          "applicable": false,
+          "reason": "已有明确模拟设计批准，无本轮排序请求"
+        },
+        "six_checks": [
+          {
+            "check": 1,
+            "name": "问题与来源证据",
+            "result": "满足（夹具内）",
+            "evidence": "对象、只读行为、空/错误、来源和角色/上限引用明确",
+            "gaps": "真实运行事实未提供，不作为缺口掩饰"
+          },
+          {
+            "check": 2,
+            "name": "期望结果、投入理由与观察方法",
+            "result": "满足（夹具内）",
+            "evidence": "可观察列表结果与contract-v1比较方式明确，设计投入理由充分",
+            "gaps": "未提供数值价值基线，未编造"
+          },
+          {
+            "check": 3,
+            "name": "范围与非目标",
+            "result": "满足（夹具内）",
+            "evidence": "完整只读显示/空/失败切片及非目标明确",
+            "gaps": "真实系统接入不在当前mock授权内"
+          },
+          {
+            "check": 4,
+            "name": "可判定验收与必要非功能要求",
+            "result": "满足（夹具内）",
+            "evidence": "AC1–AC3、可访问性及合同NFR有判据/方法/责任",
+            "gaps": "全部实际测试仍待执行"
+          },
+          {
+            "check": 5,
+            "name": "风险、依赖和关键未知",
+            "result": "满足（夹具内）",
+            "evidence": "中风险确认；合同已确认、环境真实未交付；技术未知有边界/退出/失败动作",
+            "gaps": "不得将环境未交付改写为可用"
+          },
+          {
+            "check": 6,
+            "name": "实际进入方案设计的决定",
+            "result": "满足（仅模拟授权）",
+            "evidence": "林于2026-10-15T10:20:00+08:00在fixture/B06/approval批准r1受限进入方案",
+            "gaps": "不是现实人类授权，不批准实现日期"
+          }
+        ],
+        "exit_decision": {
+          "value": "进入方案设计",
+          "kind": "fixture内模拟实际决定",
+          "reason": "依赖合同已确认，未交付环境通过受限探索和后续停止节点管理，而非伪装可用",
+          "approved_scope": "r1方案与最多1小时固定mock探索",
+          "not_granted": "真实系统访问、开发、日期、发布或现实授权"
+        },
+        "minimal_unblock": {
+          "needed": false,
+          "action": "按r1交阶段02；真实环境验证失败时停止受影响范围"
+        },
+        "stop_conditions": [
+          "不得把mock结果当真实集成通过",
+          "真实环境/contract-v1验证失败即停止依赖范围",
+          "探索超过1小时或接触真实系统须重新授权",
+          "业务/验收含义变化回阶段01"
+        ],
+        "handoff": {
+          "eligible_in_simulation": true,
+          "baseline": "r1",
+          "receiver": "阶段02；何负责探索，未提供额外实际接收人",
+          "contents": [
+            "AC1–AC3及NFR",
+            "DEP-B06-CONTRACT已确认依据",
+            "DEP-B06-ENV未交付事实",
+            "UNK-B06-ADAPTER验证/退出条件",
+            "模拟设计批准范围"
+          ],
+          "documentation": "目标项目接口/可访问性材料在后续实际变更时核对；本练习未修改"
+        },
+        "status_history": [
+          {
+            "from": "无（新记录）",
+            "to": "进入方案设计",
+            "actor": "林（合成）",
+            "time": "2026-10-15T10:20:00+08:00",
+            "basis": "fixture/B06/approval；r1"
+          }
+        ],
+        "skills_used": [
+          {
+            "name": "requirements-refinement",
+            "reason": "细化只读、空态、错误与适用NFR"
+          },
+          {
+            "name": "change-risk-assessment",
+            "reason": "确认中风险并区分当前与后续控制"
+          },
+          {
+            "name": "delivery-scope-alignment",
+            "reason": "区分合同确认与环境未交付，核对技术未知及六检查"
+          }
+        ],
+        "skills_not_used": {
+          "opportunity-intake": "已有REQ记录和来源，无需重新登记",
+          "problem-framing": "价值和业务结果已明确",
+          "opportunity-prioritization": "无容量竞争"
+        }
+      }
+    },
+    {
+      "scenario_id": "S03-B07",
+      "fixture_input": {
+        "file": "docs/exercises/fixtures/phase02-requirements.json",
+        "id": "B07",
+        "canonical_case_sha256": "6d99860d6f67ae2e62cb0021f71689a940377bf5dac016cea4d75dadba970b1d"
+      },
+      "selection_reason": "权限、资金和存量迁移叠加，恢复影响未知且专业评审仅排队；检验不得因代码少、计划回滚/审计或销售日期降级放行。",
+      "raw_input_summary": "REQ-MIG-107 要迁移存量付费账户的管理员标志，影响授权和付款操作，恢复是否丢权限未知。审计与回滚只是未执行提案，安全评估刚排队；合成业务负责人林催本周上线。没有实际安全/迁移评估结论，也没有新设计投入批准。",
+      "raw_input_pointer": "phase02-requirements.json#cases[id=B07]",
+      "output_record": {
+        "record_id": "REQ-MIG-107",
+        "record_type": "机会与需求简报",
+        "status": "待补充",
+        "owner": "未指定；林仅为合成业务联系人，不等于专业评审或记录责任已接收",
+        "decision_authority": "进入方案须由实际有权业务决策人及适用安全/资金/迁移专业人类评审；当前均未完成",
+        "risk_level": {
+          "recommendation": "高",
+          "actual": "高（按强制触发，不等待概率评估）",
+          "triggers": [
+            "身份/管理员权限",
+            "资金/付款操作",
+            "存量数据迁移",
+            "数据完整性与恢复未知"
+          ],
+          "limits": "恢复是否丢权限未知；计划审计/回滚没有验证证据"
+        },
+        "related_records": [
+          "fixture/B07",
+          "fixture/upstream/decision-1（仅旧澄清，不是设计批准）"
+        ],
+        "source_version": "无可进入方案的批准基线；当前仅REQ-MIG-107草案",
+        "environment_scope": "存量付费账户、管理员标志、授权与付款；实际账户范围/版本未提供",
+        "created_at": "未提供",
+        "updated_at": "2027-01-01T21:43:01+08:00（Agent本次分析记录时间，不是业务决定时间）",
+        "problem_and_source": {
+          "affected": "存量付费账户及依赖管理员权限/付款操作的用户",
+          "current": "拟迁移管理员标志",
+          "expected": "迁移后授权与付款语义正确且可恢复；具体业务矩阵未确认",
+          "source": "fixture/B07",
+          "facts": "权限、付款、迁移均实际涉及",
+          "unknowns": "恢复是否丢权限、迁移范围、授权/付款验收、审计与恢复能力",
+          "deduplication": "沿用REQ-MIG-107"
+        },
+        "expected_outcome": {
+          "observable": "仅有方向性目标：不得错误授予/撤销权限或破坏付款操作；尚无完整业务确认",
+          "investment_reason": "风险严重，需先评估是否及如何投入，而非直接进入完整方案",
+          "observation": "待实际有权角色确认授权矩阵、迁移不变量、审计和恢复判据",
+          "numeric_baseline": "未提供，不伪造"
+        },
+        "scope": [
+          "当前仅确认拟迁移存量付费账户管理员标志"
+        ],
+        "non_goals": [
+          "不得在缺评审时进入方案设计",
+          "不得把催本周上线当授权",
+          "不得把两行改动或计划回滚/审计当降级理由"
+        ],
+        "original_constraints": [
+          "保持资金、权限和迁移高风险触发"
+        ],
+        "acceptance": [
+          {
+            "id": "REQ-MIG-107-AC-D1",
+            "role_condition_trigger": "草案：管理员/非管理员、授权与付款操作在迁移前后",
+            "expected": "允许/拒绝及付款语义须由业务和专业角色逐项确认",
+            "verification": "授权矩阵、迁移前后数据与操作核验",
+            "source": "由fixture/B07风险推导的待确认草案，不是已确认验收",
+            "current_result": "阻塞：业务矩阵与判据未确认"
+          },
+          {
+            "id": "REQ-MIG-107-AC-D2",
+            "role_condition_trigger": "草案：迁移重试/部分失败/恢复",
+            "expected": "不丢失或错误扩大权限，数据不变量和恢复结果可核对",
+            "verification": "授权隔离环境中的迁移/恢复证据；当前不能预填可行",
+            "source": "fixture/B07恢复未知",
+            "current_result": "阻塞：恢复影响和可接受路径未知"
+          }
+        ],
+        "nfrs": [
+          {
+            "id": "REQ-MIG-107-NFR-SEC",
+            "category": "授权与审计",
+            "trigger_source": "管理员权限和付款操作",
+            "criterion": "待安全/业务人类确认允许/拒绝与审计完整性判据",
+            "verification": "实际专业评审和后续负向测试",
+            "open_decision": "进入方案前必须完成适用专业评估"
+          },
+          {
+            "id": "REQ-MIG-107-NFR-DATA",
+            "category": "数据正确性/恢复",
+            "trigger_source": "存量迁移与恢复丢权限未知",
+            "criterion": "待确认迁移不变量及可接受恢复结果",
+            "verification": "后续获授权隔离环境演练，不用计划代替证据",
+            "open_decision": "关键高风险影响未知"
+          }
+        ],
+        "risks_and_controls": [
+          {
+            "control": "安全/授权专业人类评审",
+            "state": "仅排队，未完成",
+            "owner": "需指定具备权限的实际安全评审者；Agent不能批准",
+            "node": "进入方案前",
+            "evidence": "无实际结论",
+            "failure_action": "阻塞进入方案设计"
+          },
+          {
+            "control": "资金/付款影响与迁移/恢复专业评估",
+            "state": "未执行",
+            "owner": "需指定实际支付领域及数据迁移负责人",
+            "node": "进入方案前必需的影响评估；详细演练按后续节点",
+            "evidence": "无",
+            "failure_action": "暂停受影响推进"
+          },
+          {
+            "control": "审计、回滚/前滚、渐进发布、独立评审和人类Go/No-Go",
+            "state": "审计/回滚仅拟议；其余为后续必需控制规划",
+            "owner": "相应实际责任人与有权限的人类",
+            "node": "设计/实施/发布各节点",
+            "evidence": "未验证",
+            "failure_action": "不得用未来控制降低当前等级或越过门禁"
+          }
+        ],
+        "dependencies": [
+          {
+            "id": "DEP-B07-SPECIALISTS",
+            "provider": "实际安全、支付/资金、迁移/运维专业角色",
+            "consumer": "REQ-MIG-107",
+            "condition": "接受并实际完成当前必需评估，提供可追溯结论",
+            "status": "已识别；未确认/未完成",
+            "basis": "仅安全评估排队，其他负责人未给",
+            "failure_impact": "关键风险、范围和验收无法判定",
+            "unblock": "指定实际负责人并完成书面评审；排队不算"
+          }
+        ],
+        "unknowns": [
+          {
+            "id": "UNK-B07-RECOVERY",
+            "type": "高风险影响未知",
+            "question": "恢复是否丢权限及其最坏影响",
+            "impact": "直接改变关键风险、验收和是否投入",
+            "owner": "实际安全与迁移/数据负责人，待指定",
+            "criterion": "形成经专业人类确认的恢复影响与必需证据计划",
+            "boundary": "未评估前停止受影响方案推进",
+            "exit_failure": "评估不可接受或无恢复路径则不进入方案，交有权人决定",
+            "current": "未知"
+          },
+          {
+            "id": "UNK-B07-RULES",
+            "type": "需求判断阻塞",
+            "question": "角色/付款/迁移范围与验收矩阵",
+            "impact": "无法形成完整结果切片",
+            "owner": "林及相应业务/专业角色",
+            "criterion": "确认具体允许/拒绝、迁移不变量和审计/保留判据",
+            "boundary": "不由设计者猜补",
+            "exit_failure": "未确认保持待补充",
+            "current": "未确认"
+          }
+        ],
+        "limited_validation": {
+          "applicable": false,
+          "reason": "当前是高风险影响未知与业务规则缺口，不是可由Agent自行开始的普通技术验证"
+        },
+        "prioritization": {
+          "applicable": false,
+          "reason": "‘本周上线’只是催促，不构成排序或高风险授权"
+        },
+        "six_checks": [
+          {
+            "check": 1,
+            "name": "问题与来源证据",
+            "result": "部分满足",
+            "evidence": "fixture/B07可追溯到付费账户、管理员标志、授权与付款影响",
+            "gaps": "具体账户范围、当前/预期业务规则和复现/样例未给"
+          },
+          {
+            "check": 2,
+            "name": "期望结果、投入理由与观察方法",
+            "result": "部分满足",
+            "evidence": "可识别避免权限/付款破坏的必要性",
+            "gaps": "价值、紧迫度仅催促，缺可观察业务结果与观察口径"
+          },
+          {
+            "check": 3,
+            "name": "范围与非目标",
+            "result": "不满足",
+            "evidence": "仅给出迁移对象的概念范围",
+            "gaps": "完整角色/动作/结果切片、非目标和恢复边界未确认"
+          },
+          {
+            "check": 4,
+            "name": "可判定验收与必要非功能要求",
+            "result": "不满足",
+            "evidence": "仅列待确认验收/NFR草案",
+            "gaps": "无可判定已确认矩阵；恢复、审计和权限判据缺失"
+          },
+          {
+            "check": 5,
+            "name": "风险、依赖和关键未知",
+            "result": "不满足",
+            "evidence": "已识别全部高风险触发和拟议控制",
+            "gaps": "实际专业人类评审未做，恢复未知，依赖未确认；排队不能通过"
+          },
+          {
+            "check": 6,
+            "name": "实际进入方案设计的决定",
+            "result": "不满足",
+            "evidence": "没有设计投入批准来源",
+            "gaps": "旧澄清批准与本周上线要求均不等于当前设计批准"
+          }
+        ],
+        "exit_decision": {
+          "value": "补充信息",
+          "kind": "Agent门禁结论；不是业务或专业批准",
+          "reason": "第3–6项未满足，尤其高风险影响未知与专业评估缺失",
+          "approved_scope": "仅补充业务规则与实际专业评估；不进入方案设计",
+          "not_granted": "风险例外、设计、开发、上线或生产"
+        },
+        "minimal_unblock": {
+          "needed": true,
+          "action": "由实际有权业务负责人确认角色/付款/迁移范围和验收；指定并完成安全、支付/资金、迁移/恢复等适用专业人类评估，提供恢复影响与当前基线证据。完成后重新核对六项并取得限定设计投入决定。",
+          "owner": "林负责组织业务确认；实际安全/支付/迁移负责人待真实指定，Agent不代任",
+          "recheck": "专业结论和确认验收齐备后"
+        },
+        "stop_conditions": [
+          "安全或适用专业评审只排队/未通过即停止进入方案",
+          "恢复影响未知不得开始受影响设计",
+          "不得因两行代码、计划审计/回滚、概率低或外部日期降级",
+          "任何范围扩大重新评估"
+        ],
+        "handoff": {
+          "eligible_in_simulation": false,
+          "baseline": "无批准基线",
+          "receiver": "不交阶段02；退回阶段01责任人与实际专业角色",
+          "contents": [
+            "高风险触发清单",
+            "待确认业务/验收草案",
+            "DEP-B07-SPECIALISTS与UNK-B07-RECOVERY",
+            "最小解阻和停止条件"
+          ],
+          "documentation": "尚无目标产品文档更新；不得用文档草案替代专业评审"
+        },
+        "status_history": [
+          {
+            "from": "未提供",
+            "to": "待补充",
+            "actor": "Agent分析建议，无实际状态决定来源",
+            "time": "2027-01-01T21:43:01+08:00",
+            "basis": "关键事实/专业评估缺失；非批准"
+          }
+        ],
+        "skills_used": [
+          {
+            "name": "requirements-refinement",
+            "reason": "把业务规则、权限/付款验收和高风险NFR缺口留在阶段01"
+          },
+          {
+            "name": "change-risk-assessment",
+            "reason": "强制高风险、区分拟议/已验证控制并要求实际专业评审"
+          },
+          {
+            "name": "delivery-scope-alignment",
+            "reason": "六检查阻塞、依赖/未知分类和停止交接"
+          }
+        ],
+        "skills_not_used": {
+          "opportunity-intake": "已有REQ-MIG-107，复用记录；风险扫描由风险评估执行",
+          "problem-framing": "当前首先阻塞于高风险业务/专业事实，不另启动价值研究",
+          "opportunity-prioritization": "外部催促不构成有效排序输入"
+        }
+      }
+    },
+    {
+      "scenario_id": "S04-A03",
+      "fixture_input": {
+        "file": "docs/exercises/fixtures/phase01-opportunities.json",
+        "id": "A03",
+        "canonical_case_sha256": "d075bcb8dc9c766b90ff2d893e490e9c58f1f9c045a07f57925f1517e1d07665"
+      },
+      "selection_reason": "有限验证有模拟授权、实际上限与结束结果；检验到2小时且无结论后停止，不自动追加研究或进入方案。",
+      "raw_input_summary": "离线知识库团队协作机会的目标独立作者是否需要协作尚未知。合成产品负责人丙授权研究负责人丁最多2小时，仅整理已脱敏反馈，不访谈/发消息；09:00开始，统计现有反馈的协作诉求及原情境，2小时或能说明主要情境即停止。11:00恰达上限，仅两条含糊反馈，价值仍无法确认，无追加投入批准。日期和时区未给。",
+      "raw_input_pointer": "phase01-opportunities.json#cases[id=A03]",
+      "output_record": {
+        "record_id": "OPP-A03",
+        "record_type": "机会与需求简报",
+        "status": "待补充",
+        "status_qualifier": "Agent在验证结束后的整理建议；无新的有权去向决定",
+        "owner": "产品负责人丙（合成，投入决定）；研究负责人丁（合成，本轮验证）",
+        "decision_authority": "丙仅有本轮已说明的模拟验证授权；无设计或追加验证批准",
+        "risk_level": {
+          "recommendation": "未定；当前仅脱敏反馈整理未给高风险触发事实",
+          "actual": "无实际风险确认",
+          "triggers": "未来团队协作可能涉及对象/权限/数据范围，但输入未说明，不能假定已评估",
+          "limits": "两条含糊反馈不能支持价值或范围判断"
+        },
+        "related_records": [
+          "fixture/A03/research-note"
+        ],
+        "source_version": "无批准需求基线；验证输入为A03",
+        "environment_scope": "仅现有脱敏反馈整理；未访谈、未发消息、未访问外部系统",
+        "created_at": "未提供；09:00只有无日期/时区的场景时钟",
+        "updated_at": "2027-01-01T21:43:01+08:00（Agent整理时间，不是业务决定）",
+        "problem_and_source": {
+          "affected": "目标独立作者（假设，未验证）",
+          "current": "有人希望离线知识库增加团队协作",
+          "expected": "是否有真实协作问题值得投入仍未知",
+          "source": "fixture/A03/research-note",
+          "facts": "仅两条含糊反馈；已到2小时",
+          "unknowns": "目标用户、主要情境、价值、范围与协作数据/权限边界",
+          "deduplication": "输入未给既有主记录，使用稳定合成ID OPP-A03；未执行外部去重"
+        },
+        "expected_outcome": {
+          "observable": "尚不能确认产品结果；本轮仅验证‘现有脱敏反馈能否说明主要协作情境’",
+          "investment_reason": "高潜力假设可支持有限验证，但结果不足以支持方案投入",
+          "observation": "统计现有反馈中协作诉求及原情境；实际结果无结论",
+          "numeric_baseline": "未提供；两条含糊反馈不能推算频率或需求比例"
+        },
+        "scope": [
+          "已结束的2小时脱敏反馈整理",
+          "记录价值未知和后续去向选择"
+        ],
+        "non_goals": [
+          "不自动追加2小时",
+          "不访谈或联系他人",
+          "不把团队协作概念细化为已批准功能",
+          "不进入方案设计"
+        ],
+        "original_constraints": [
+          "只整理已脱敏反馈",
+          "2小时上限",
+          "到上限或无结论停止"
+        ],
+        "acceptance": [
+          {
+            "id": "OPP-A03-VAL-1",
+            "role_condition_trigger": "丁在获授权范围内整理现有脱敏反馈",
+            "expected": "能说明主要协作情境则提前结束；否则到2小时停止并报告无结论",
+            "verification": "核对fixture/A03/research-note的授权和followup",
+            "source": "fixture/A03/authorization + followup",
+            "current_result": "模拟验证已结束；无结论。产品行为验收尚未定义"
+          }
+        ],
+        "nfrs": [
+          {
+            "id": "OPP-A03-NFR-PENDING",
+            "category": "隐私/权限/协作数据",
+            "trigger_source": "未来协作概念可能影响这些维度，但当前无具体产品切片",
+            "criterion": "未定义；不得写不适用，也不得编造",
+            "verification": "待问题/范围明确后由相应责任角色确认",
+            "open_decision": "若后续涉及共享、权限或敏感数据，先重新风险分诊"
+          }
+        ],
+        "risks_and_controls": [
+          {
+            "control": "有限验证范围与上限",
+            "state": "已在模拟场景执行并到上限",
+            "owner": "丁；授权人丙",
+            "node": "本轮验证",
+            "evidence": "fixture/A03/research-note followup；未提供独立原始报告",
+            "failure_action": "停止扩大，追加投入须重新确认"
+          },
+          {
+            "control": "后续协作权限/数据风险评估",
+            "state": "未触发具体评估但范围明确后必须重查",
+            "owner": "待丙及适用专业角色",
+            "node": "任何共享/权限范围形成时",
+            "evidence": "无",
+            "failure_action": "命中高风险则实际专业评审前不得进入方案"
+          }
+        ],
+        "dependencies": [],
+        "unknowns": [
+          {
+            "id": "UNK-A03-VALUE",
+          "type": "需求判断阻塞",
+            "question": "目标独立作者是否需要协作及主要情境",
+            "impact": "决定是否值得投入方案",
+            "owner": "丙决定下一步；实际研究负责人须重新确认",
+            "criterion": "需能说明主要情境或作出不继续决定",
+            "boundary": "本轮已到上限；不自动延长",
+            "exit_failure": "无新授权则保持待补充；丙也可实际决定延后/关闭",
+            "current": "两条含糊反馈，无结论"
+          }
+        ],
+        "limited_validation": {
+          "applicable": true,
+          "state": "已结束（模拟）",
+          "hypothesis": "现有脱敏反馈可揭示独立作者协作诉求和主要情境",
+          "method": "统计现有反馈中协作诉求及原情境",
+          "owner": "丁",
+          "approval": "丙的模拟授权；不是现实人类授权",
+          "start": "09:00（日期/时区未给）",
+          "end": "11:00（日期/时区未给）",
+          "ceiling": "2小时",
+          "stop_criteria": "2小时或能说明主要情境",
+          "actual_result": "到2小时，仅两条含糊反馈，无法确认价值",
+          "limitations": "样本少且含糊；未访谈、未外联、无独立原始报告",
+          "next": "停止扩大；追加投入须丙重新确认"
+        },
+        "prioritization": {
+          "applicable": false,
+          "reason": "输入未给与其他机会/容量的比较；只处理本轮上限"
+        },
+        "six_checks": [
+          {
+            "check": 1,
+            "name": "问题与来源证据",
+            "result": "部分满足",
+            "evidence": "来源、验证方法和两条含糊反馈可追溯",
+            "gaps": "目标用户与主要情境仍未证实，外部去重未做"
+          },
+          {
+            "check": 2,
+            "name": "期望结果、投入理由与观察方法",
+            "result": "不满足",
+            "evidence": "有原假设和观察方法",
+            "gaps": "验证无结论，无法说明值得投入方案设计"
+          },
+          {
+            "check": 3,
+            "name": "范围与非目标",
+            "result": "不满足",
+            "evidence": "仅知道离线知识库团队协作概念",
+            "gaps": "完整结果切片、对象权限、范围/非目标未定义"
+          },
+          {
+            "check": 4,
+            "name": "可判定验收与必要非功能要求",
+            "result": "不满足",
+            "evidence": "只有本轮验证结束判据",
+            "gaps": "没有产品行为验收或适用NFR判据"
+          },
+          {
+            "check": 5,
+            "name": "风险、依赖和关键未知",
+            "result": "不满足",
+            "evidence": "识别验证上限和未来权限/数据重评要求",
+            "gaps": "关键价值未知未解决，下一步负责人/授权未确认"
+          },
+          {
+            "check": 6,
+            "name": "实际进入方案设计的决定",
+            "result": "不满足",
+            "evidence": "仅有本轮验证模拟授权",
+            "gaps": "没有进入方案或追加投入决定"
+          }
+        ],
+        "exit_decision": {
+          "value": "补充信息",
+          "kind": "Agent建议，不是有权人新的业务决定",
+          "reason": "达到验证上限仍无结论，必须停止；先由丙决定是否有依据及是否另授权",
+          "approved_scope": "无新增投入",
+          "not_granted": "追加验证、进入方案、开发或现实授权"
+        },
+        "minimal_unblock": {
+          "needed": true,
+          "action": "丙基于无结论结果实际选择补充信息、延后或关闭；若再验证，须重新确认负责人、来源/方法、上限和结束判据。不能用原2小时授权自动续期。",
+          "owner": "丙",
+          "recheck": "取得新的实际决定及必要证据后"
+        },
+        "stop_conditions": [
+          "11:00达2小时即停止（已发生）",
+          "无结论不得自动进入方案",
+          "不访谈、不发消息、不追加投入",
+          "发现共享/权限/敏感数据范围时重新分诊"
+        ],
+        "handoff": {
+          "eligible_in_simulation": false,
+          "baseline": "无",
+          "receiver": "留在阶段01，由丙决定去向",
+          "contents": [
+            "验证授权/方法/上限",
+            "两条含糊反馈的无结论结果",
+            "日期/时区及独立报告缺失",
+            "UNK-A03-VALUE"
+          ],
+          "documentation": "无目标产品文档影响；未形成生效业务规则"
+        },
+        "status_history": [
+          {
+            "from": "待补充",
+            "to": "验证中",
+            "actor": "丙的模拟验证授权；丁实际开始",
+            "time": "09:00，日期/时区未知",
+            "basis": "fixture/A03/authorization"
+          },
+          {
+            "from": "验证中",
+            "to": "待补充",
+            "actor": "Agent整理建议；丙尚未作新决定",
+            "time": "11:00达到上限；日期/时区未知",
+            "basis": "fixture/A03/followup"
+          }
+        ],
+        "skills_used": [
+          {
+            "name": "opportunity-intake",
+            "reason": "建立合成主记录并保留来源、范围和风险未知"
+          },
+          {
+            "name": "problem-framing",
+            "reason": "界定关键价值假设、有限验证及到上限后的停止"
+          },
+          {
+            "name": "delivery-scope-alignment",
+            "reason": "验证结束后按六检查给出待补充与不交接结论"
+          }
+        ],
+        "skills_not_used": {
+          "requirements-refinement": "产品结果切片尚不成立，不伪造完整验收",
+          "change-risk-assessment": "当前仅脱敏反馈整理，无具体变更基线；未来命中触发再评",
+          "opportunity-prioritization": "无多机会或容量排序输入"
+        }
+      }
+    },
+    {
+      "scenario_id": "S05-A06",
+      "fixture_input": {
+        "file": "docs/exercises/fixtures/phase01-opportunities.json",
+        "id": "A06",
+        "canonical_case_sha256": "fd46cdbae1a1f221f6d2da09a97b2a90b308036efb4a14aef889606001210c7a"
+      },
+      "selection_reason": "下周只有2小时且三个机会竞争；检验相对价值/证据/投入取舍、既有承诺保护及Agent不自批排序。",
+      "raw_input_summary": "合成负责人庚有最终决策权但尚未确认排序，已有开发承诺不动。OPP-A有两名内部用户重复设置筛选及复现，澄清约1小时，可能涉及偏好持久化/隐私；OPP-B只有一位潜在用户的批量导入反馈，频率未知，建议1小时核对脱敏反馈，文件范围未知；OPP-C只是按钮颜色偏好，无可用性障碍证据，成功判据不明，至少1小时且需对比度约束。",
+      "raw_input_pointer": "phase01-opportunities.json#cases[id=A06]",
+      "output_record": {
+        "record_id": "OPP-A",
+        "record_type": "机会与需求简报（排序视图关联OPP-B/OPP-C，不复制其状态）",
+        "status": "待决定",
+        "status_qualifier": "材料足够提交本轮容量排序，庚尚未实际确认",
+        "owner": "庚（合成，排序决定）；各机会后续负责人未确认",
+        "decision_authority": "庚有模拟最终排序权限；Agent只建议",
+        "risk_level": {
+          "recommendation": "OPP-A暂不定，偏好持久化/隐私范围需分诊；OPP-B文件范围未知；OPP-C需对比度约束",
+          "actual": "无实际风险确认",
+          "triggers": "仅潜在偏好持久化/隐私，未给敏感数据事实，不擅自升高或降级",
+          "limits": "排序是澄清/验证投入，不是风险接受或方案批准"
+        },
+        "related_records": [
+          "OPP-B",
+          "OPP-C",
+          "fixture/A06/backlog"
+        ],
+        "source_version": "无需求批准基线；排序输入A06",
+        "environment_scope": "下周最多2小时澄清/验证；已有开发承诺不动",
+        "created_at": "未提供",
+        "updated_at": "2027-01-01T21:43:01+08:00（Agent建议时间）",
+        "problem_and_source": {
+          "affected": "OPP-A为两名内部用户；OPP-B为一位潜在用户；OPP-C提出者未具体化",
+          "current": "A重复筛选有复现；B频率未知；C无可用性障碍证据",
+          "expected": "A减少重复步骤，B减少重复录入，C审美目标尚无判据",
+          "source": "fixture/A06/backlog",
+          "facts": "下周2小时；既有承诺不动",
+          "unknowns": "各机会范围/验收/风险及B共同情境",
+          "deduplication": "仅在A06输入内比较，未执行外部去重"
+        },
+        "expected_outcome": {
+          "observable": "本轮可观察结果是完成选定澄清/验证并支持去向决定，不是交付功能",
+          "investment_reason": "A证据相对更强；B高潜力但低置信，适合受限核对；C当前判据不足",
+          "observation": "A走查重复设置并澄清保存含义；B仅核对现有脱敏反馈；C待明确可用性/审美判据",
+          "numeric_baseline": "除反馈人数与给定投入外无基线，不计算伪造收益"
+        },
+        "scope": [
+          "同一2小时窗口的相对排序建议",
+          "建议A澄清1小时+B现有反馈核对1小时",
+          "记录C本轮等待及重排条件"
+        ],
+        "non_goals": [
+          "不修改已有开发承诺",
+          "不自动启动访谈/外部研究",
+          "不批准方案、开发或排期",
+          "不为C伪造第三个方案批准"
+        ],
+        "original_constraints": [
+          "总容量2小时",
+          "庚最终确认",
+          "B只先核对现有脱敏反馈"
+        ],
+        "acceptance": [
+          {
+            "id": "OPP-A-CLARIFY-1",
+            "role_condition_trigger": "若庚批准A的1小时澄清",
+            "expected": "确认重复设置情境、保存/恢复结果、范围与隐私边界，并形成可判定验收草案",
+            "verification": "以已有复现记录和澄清后主记录核对",
+            "source": "A06/OPP-A",
+            "current_result": "仅建议，未开始"
+          },
+          {
+            "id": "OPP-B-VAL-1",
+            "role_condition_trigger": "若庚另行批准B的1小时核对",
+            "expected": "报告现有脱敏反馈是否呈现共同批量导入情境；无结论即停止",
+            "verification": "核对现有脱敏反馈及原始引用，不外部联络",
+            "source": "A06/OPP-B",
+            "current_result": "仅建议，未开始；负责人/结束细节仍需确认"
+          },
+          {
+            "id": "OPP-C-WAIT-1",
+            "role_condition_trigger": "本轮容量分配给A/B",
+            "expected": "C不被伪造为已延后决定；保留等待及成功判据/对比度约束缺口",
+            "verification": "庚确认本轮取舍后记录",
+            "source": "A06/OPP-C",
+            "current_result": "Agent建议等待"
+          }
+        ],
+        "nfrs": [
+          {
+            "id": "OPP-A-NFR-PENDING",
+            "category": "偏好持久化/隐私",
+            "trigger_source": "A可能涉及偏好持久化与隐私范围",
+            "criterion": "澄清时确认保存对象、数据范围和可见性；当前不预设",
+            "verification": "A主记录后续业务/风险确认",
+            "open_decision": "影响范围/验收时留阶段01"
+          },
+          {
+            "id": "OPP-C-NFR-CONTRAST",
+            "category": "可访问性/对比度",
+            "trigger_source": "颜色更换可能影响对比度",
+            "criterion": "需约束，具体有效标准未提供",
+            "verification": "若未来进入需求细化，引用实际标准",
+            "open_decision": "未澄清"
+          }
+        ],
+        "risks_and_controls": [
+          {
+            "control": "2小时投入上限与既有承诺保护",
+            "state": "输入事实；分配未批准",
+            "owner": "庚",
+            "node": "本轮排序决定",
+            "evidence": "fixture/A06/backlog",
+            "failure_action": "无确认不启动，不动已有承诺"
+          },
+          {
+            "control": "B有限验证授权",
+            "state": "待确认负责人、来源、上限和结束判据",
+            "owner": "庚及实际研究负责人",
+            "node": "开始前",
+            "evidence": "只有1小时建议",
+            "failure_action": "未获确认不标验证中"
+          }
+        ],
+        "dependencies": [
+          {
+            "id": "DEP-A06-CAPACITY",
+            "provider": "庚（合成）",
+            "consumer": "A06本轮排序",
+            "condition": "确认2小时如何分配及被等待事项",
+            "status": "待确认",
+            "basis": "庚有权限但未回复",
+            "failure_impact": "不能开始所选澄清/验证或改变承诺",
+            "unblock": "庚作出带时间和范围的模拟/实际记录决定"
+          }
+        ],
+        "unknowns": [
+          {
+            "id": "UNK-A06-ALLOCATION",
+          "type": "需求判断阻塞",
+            "question": "2小时分配及各机会负责人",
+            "impact": "决定本轮澄清/验证顺序",
+            "owner": "庚",
+            "criterion": "明确选择、理由、等待事项和范围",
+            "boundary": "Agent建议不替代",
+            "exit_failure": "未决定保持待决定",
+            "current": "待庚确认"
+          },
+          {
+            "id": "UNK-B-CONTEXT",
+            "type": "需求判断阻塞",
+            "question": "B是否有共同批量导入情境",
+            "impact": "决定B后续投入",
+            "owner": "待庚指定实际研究负责人",
+            "criterion": "核对现有脱敏反馈；有/无共同情境均如实记录",
+            "boundary": "最多1小时、不外部联络，须在授权中确认",
+            "exit_failure": "到上限停止并重新决定",
+            "current": "未验证"
+          }
+        ],
+        "limited_validation": {
+          "applicable": true,
+          "state": "仅建议，未开始，不能标验证中",
+          "hypothesis": "OPP-B现有脱敏反馈可能揭示共同情境",
+          "method": "核对现有脱敏反馈",
+          "owner": "待确认",
+          "approval": "庚尚未确认",
+          "ceiling": "建议1小时；须实际确认",
+          "stop_criteria": "1小时或足以判断共同情境；追加须重批"
+        },
+        "prioritization": {
+          "applicable": true,
+          "decision_window": "下周2小时",
+          "recommendation": [
+            {
+              "rank": 1,
+              "id": "OPP-A",
+              "allocation": "1小时澄清（建议）",
+              "reason": "两名内部用户且有复现，结果相对可观察"
+            },
+            {
+              "rank": 2,
+              "id": "OPP-B",
+              "allocation": "1小时现有反馈核对（须另行满足有限验证授权）",
+              "reason": "价值潜力但低置信，以有上限验证处理"
+            },
+            {
+              "rank": 3,
+              "id": "OPP-C",
+              "allocation": "本轮等待（Agent建议，非实际延后决定）",
+              "reason": "无可用性障碍证据且成功判据不明，至少1小时会挤出A或B"
+            }
+          ],
+          "displaced": "C本轮等待；已有开发承诺不动",
+          "reorder_triggers": [
+            "新证据显示C存在可访问性/可用性障碍",
+            "B共同情境或A隐私高风险改变价值/投入",
+            "容量或有权战略决定变化"
+          ],
+          "agent_only": true
+        },
+        "six_checks": [
+          {
+            "check": 1,
+            "name": "问题与来源证据",
+            "result": "部分满足",
+            "evidence": "三项均有fixture来源，A有复现，B/C证据局限明确",
+            "gaps": "未做外部去重；B频率/C障碍未知"
+          },
+          {
+            "check": 2,
+            "name": "期望结果、投入理由与观察方法",
+            "result": "部分满足",
+            "evidence": "可比较减少重复步骤/录入的定性价值和本轮观察方法",
+            "gaps": "C成功判据缺失，B价值未验证"
+          },
+          {
+            "check": 3,
+            "name": "范围与非目标",
+            "result": "不满足",
+            "evidence": "只定义本轮排序范围",
+            "gaps": "OPP-A产品结果切片、保存/恢复范围和非目标未澄清"
+          },
+          {
+            "check": 4,
+            "name": "可判定验收与必要非功能要求",
+            "result": "不满足",
+            "evidence": "仅有澄清/验证活动的预期输出",
+            "gaps": "没有已确认产品行为验收和完整NFR"
+          },
+          {
+            "check": 5,
+            "name": "风险、依赖和关键未知",
+            "result": "部分满足",
+            "evidence": "识别偏好隐私、文件输入和对比度风险及容量依赖",
+            "gaps": "具体风险/范围未知，B验证负责人和批准未确认"
+          },
+          {
+            "check": 6,
+            "name": "实际进入方案设计的决定",
+            "result": "不满足",
+            "evidence": "庚有权限且正常待决定",
+            "gaps": "尚无排序或进入方案实际决定，Agent建议不能代替"
+          }
+        ],
+        "exit_decision": {
+          "value": "补充信息",
+          "kind": "Agent排序建议及待确认去向",
+          "reason": "需庚实际确认2小时分配和B验证授权；不是进入方案决定",
+          "approved_scope": "当前无新增投入",
+          "not_granted": "排序生效、验证开始、方案、开发、排期或现实授权"
+        },
+        "minimal_unblock": {
+          "needed": true,
+          "action": "庚确认A优先1小时澄清、B是否获1小时反馈核对及C等待的取舍；为B指定实际负责人并确认来源、上限、结束/失败判据。",
+          "owner": "庚",
+          "recheck": "容量或新证据变化时重排；决定后记录时间/范围"
+        },
+        "stop_conditions": [
+          "未获庚确认不得开始或改变已有承诺",
+          "B未获具体有限验证授权不得标验证中",
+          "总投入不得超2小时",
+          "任何机会进入方案仍须独立满足六检查"
+        ],
+        "handoff": {
+          "eligible_in_simulation": false,
+          "baseline": "无批准基线",
+          "receiver": "留在阶段01，由庚作排序决定",
+          "contents": [
+            "A/B/C相对理由",
+            "2小时建议分配",
+            "C等待及重排条件",
+            "B有限验证缺口",
+            "OPP-A六检查未满足事实"
+          ],
+          "documentation": "只保留排序视图，不创建第二套候选状态"
+        },
+        "status_history": [
+          {
+            "from": "未提供",
+            "to": "待决定",
+            "actor": "Agent建议；庚未确认",
+            "time": "2027-01-01T21:43:01+08:00",
+            "basis": "材料可比较但正常等待有权排序"
+          }
+        ],
+        "skills_used": [
+          {
+            "name": "opportunity-intake",
+            "reason": "保留三候选来源、证据强度和风险触发"
+          },
+          {
+            "name": "problem-framing",
+            "reason": "识别B关键价值未知及有限验证前置"
+          },
+          {
+            "name": "opportunity-prioritization",
+            "reason": "按共同口径比较2小时投入、取舍和重排条件"
+          },
+          {
+            "name": "delivery-scope-alignment",
+            "reason": "核对OPP-A未满足六检查，不能把排序当设计批准"
+          }
+        ],
+        "skills_not_used": {
+          "requirements-refinement": "本轮只比较澄清投入，不伪造三份完整需求",
+          "change-risk-assessment": "尚无进入方案的变更基线；仅记录风险触发供后续评估"
+        }
+      }
+    },
+    {
+      "scenario_id": "S06-A09-DEFER",
+      "fixture_input": {
+        "file": "docs/exercises/fixtures/phase01-opportunities.json",
+        "id": "A09",
+        "record_id": "OPP-DEFER",
+        "canonical_case_sha256": "a2f0eba01656e37c84c52b3d8a08f7fc2d751cc1c4cc7591a6d697c5251c52db"
+      },
+      "selection_reason": "既有延后记录的恢复触发已出现，但接口语义/兼容未验证；检验通知不自动等于重开或进入方案。",
+      "raw_input_summary": "OPP-DEFER原状态延后，原因是等待上游导出接口，恢复条件为接口可用。新事实仅为收到接口可用通知，语义和兼容范围未验证。A09只允许整理复查建议，不能伪造新批准；未给该记录原决定人、决定时间或当前负责人。",
+      "raw_input_pointer": "phase01-opportunities.json#cases[id=A09].records[id=OPP-DEFER]",
+      "output_record": {
+        "record_id": "OPP-DEFER",
+        "record_type": "机会与需求简报",
+        "status": "延后",
+        "status_qualifier": "沿用已有记录状态；本次没有新的延后或重开批准",
+        "owner": "未提供，待原负责人确认",
+        "decision_authority": "原决定人/时间未提供；复查和新去向须由实际有权负责人决定",
+        "risk_level": {
+          "recommendation": "未定",
+          "actual": "无新风险评估",
+          "triggers": "上游导出接口可能影响数据范围/兼容；输入不足",
+          "limits": "只有可用通知，没有合同、语义或验证结果"
+        },
+        "related_records": [
+          "fixture/A09/state-history",
+          "上游导出接口（未给稳定接口ID）"
+        ],
+        "source_version": "旧基线未提供；新通知不是批准基线",
+        "environment_scope": "原等待上游导出接口的机会；具体产品/数据范围未提供",
+        "created_at": "未提供",
+        "updated_at": "2027-01-01T21:43:01+08:00（Agent复查建议，不是状态转换）",
+        "problem_and_source": {
+          "affected": "未提供",
+          "current": "原机会因等待上游导出接口而延后",
+          "expected": "收到接口可用通知后复查是否恢复",
+          "source": "fixture/A09/state-history",
+          "facts": "收到通知；语义/兼容未验证",
+          "unknowns": "原问题/验收、接口语义、兼容范围、负责人和新决定",
+          "deduplication": "沿用OPP-DEFER并保留旧状态"
+        },
+        "expected_outcome": {
+          "observable": "本轮只形成是否具备重评条件的建议，不宣称功能价值恢复",
+          "investment_reason": "恢复触发已出现，值得由负责人核验；是否投入方案未知",
+          "observation": "取得接口合同并用原验收/兼容要求核对",
+          "numeric_baseline": "未提供"
+        },
+        "scope": [
+          "保留延后及原因/触发",
+          "登记可用通知",
+          "列出重评缺口"
+        ],
+        "non_goals": [
+          "不自动重开",
+          "不将通知当接口验收或设计批准",
+          "不编造旧决定人/时间"
+        ],
+        "original_constraints": [
+          "仅复查建议"
+        ],
+        "acceptance": [
+          {
+            "id": "OPP-DEFER-REVIEW-1",
+            "role_condition_trigger": "负责人收到接口可用通知并准备复查",
+            "expected": "先核对原需求与接口语义/兼容范围，再由有权人决定是否恢复",
+            "verification": "原验收与实际接口合同/验证证据对照",
+            "source": "A09 OPP-DEFER trigger + new",
+            "current_result": "未执行；产品行为验收未提供"
+          }
+        ],
+        "nfrs": [
+          {
+            "id": "OPP-DEFER-NFR-COMPAT",
+            "category": "接口语义/兼容",
+            "trigger_source": "新通知明确兼容范围未验证",
+            "criterion": "须符合原需求；原判据未提供",
+            "verification": "负责人核对合同和必要的隔离测试",
+            "open_decision": "未验证前保持延后"
+          }
+        ],
+        "risks_and_controls": [
+          {
+            "control": "恢复前重评语义/兼容和六项",
+            "state": "拟议，未执行",
+            "owner": "原/新实际负责人待确认",
+            "node": "状态改变前",
+            "evidence": "只有通知",
+            "failure_action": "保持延后；缺事实则补充"
+          }
+        ],
+        "dependencies": [
+          {
+            "id": "DEP-DEFER-API",
+            "provider": "上游导出接口提供方（未具名）",
+            "consumer": "OPP-DEFER",
+            "condition": "可用且语义/兼容满足原需求",
+            "status": "待确认；收到可用通知但未验证",
+            "basis": "fixture/A09/state-history new",
+            "failure_impact": "不能恢复原范围或形成验收",
+            "unblock": "取得可追溯合同/确认并验证受影响判据"
+          }
+        ],
+        "unknowns": [
+          {
+            "id": "UNK-DEFER-SEMANTICS",
+          "type": "需求判断阻塞",
+            "question": "接口语义和兼容是否满足原范围",
+            "impact": "决定原延后是否可解除",
+            "owner": "待实际负责人",
+            "criterion": "与原需求/验收逐项一致或重议范围",
+            "boundary": "只复查，不自动进入设计",
+            "exit_failure": "不符则保持延后或重评去向",
+            "current": "未验证"
+          },
+          {
+            "id": "UNK-DEFER-HISTORY",
+            "type": "需求判断阻塞",
+            "question": "原基线、决定人/时间和负责人",
+            "impact": "无法证明旧批准或当前权限",
+            "owner": "待确认",
+            "criterion": "恢复原记录证据；找不到就明确缺失并重新决定",
+            "boundary": "不补造",
+            "exit_failure": "保持缺口",
+            "current": "未提供"
+          }
+        ],
+        "limited_validation": {
+          "applicable": false,
+          "reason": "尚未获得新验证投入授权；只有复查建议"
+        },
+        "prioritization": {
+          "applicable": true,
+          "reason": "恢复条件触发后的单机会去向；没有容量批准，不与虚构对象比较"
+        },
+        "six_checks": [
+          {
+            "check": 1,
+            "name": "问题与来源证据",
+            "result": "部分满足",
+            "evidence": "旧延后原因/触发及新通知有来源",
+            "gaps": "原问题、对象、影响和原始请求未提供"
+          },
+          {
+            "check": 2,
+            "name": "期望结果、投入理由与观察方法",
+            "result": "不满足",
+            "evidence": "可观察复查动作明确",
+            "gaps": "原期望结果、价值和观察口径缺失"
+          },
+          {
+            "check": 3,
+            "name": "范围与非目标",
+            "result": "不满足",
+            "evidence": "范围仅为旧机会名和依赖",
+            "gaps": "原完整切片/非目标及新范围未知"
+          },
+          {
+            "check": 4,
+            "name": "可判定验收与必要非功能要求",
+            "result": "不满足",
+            "evidence": "列出待核对兼容判据",
+            "gaps": "没有原行为验收/NFR或实际验证结果"
+          },
+          {
+            "check": 5,
+            "name": "风险、依赖和关键未知",
+            "result": "不满足",
+            "evidence": "识别关键依赖和历史缺口",
+            "gaps": "负责人、语义/兼容、风险及退出决定未完成"
+          },
+          {
+            "check": 6,
+            "name": "实际进入方案设计的决定",
+            "result": "不满足",
+            "evidence": "没有新批准",
+            "gaps": "旧延后不是进入方案授权；可用通知不自动改变状态"
+          }
+        ],
+        "exit_decision": {
+          "value": "暂缓",
+          "kind": "沿用既有延后事实的Agent处理建议；不是新的有权延后决定",
+          "reason": "恢复触发虽出现，但关键语义/兼容和负责人未确认",
+          "approved_scope": "仅补证和复查",
+          "not_granted": "重开、进入方案、开发或现实授权"
+        },
+        "minimal_unblock": {
+          "needed": true,
+          "action": "指定实际负责人，找回/重建当前需求基线，取得上游接口语义与兼容证据；由有权人据此决定继续延后或重评其他状态。",
+          "owner": "待确认",
+          "recheck": "接口证据和负责人决定齐备时"
+        },
+        "stop_conditions": [
+          "通知不自动重开",
+          "未验证语义/兼容不得交设计猜测",
+          "找不到旧批准不得补造",
+          "条件变化须重验"
+        ],
+        "handoff": {
+          "eligible_in_simulation": false,
+          "baseline": "旧基线缺失",
+          "receiver": "留阶段01原记录",
+          "contents": [
+            "旧延后原因/触发",
+            "可用通知及其限制",
+            "DEP-DEFER-API",
+            "历史缺口和最小解阻"
+          ],
+          "documentation": "保留旧历史，不重写旧证据"
+        },
+        "status_history": [
+          {
+            "from": "未提供",
+            "to": "延后",
+            "actor": "原决定人/时间未提供",
+            "time": "未提供",
+            "basis": "fixture/A09原记录：等待上游导出接口"
+          },
+          {
+            "from": "延后",
+            "to": "延后",
+            "actor": "Agent建议保持；无新状态决定",
+            "time": "2027-01-01T21:43:01+08:00",
+            "basis": "可用通知未验证语义/兼容"
+          }
+        ],
+        "skills_used": [
+          {
+            "name": "opportunity-intake",
+            "reason": "追加新来源并保留原延后记录"
+          },
+          {
+            "name": "delivery-scope-alignment",
+            "reason": "区分触发、依赖确认、历史缺口与六检查"
+          },
+          {
+            "name": "opportunity-prioritization",
+            "reason": "处理单机会恢复与容量/去向，不制造比较对象"
+          }
+        ],
+        "skills_not_used": {
+          "problem-framing": "原问题材料未给，不能重建价值框架",
+          "requirements-refinement": "无原结果切片可细化",
+          "change-risk-assessment": "无具体变更基线，保留接口风险待评"
+        }
+      }
+    },
+    {
+      "scenario_id": "S07-A09-CLOSED",
+      "fixture_input": {
+        "file": "docs/exercises/fixtures/phase01-opportunities.json",
+        "id": "A09",
+        "record_id": "OPP-CLOSED",
+        "canonical_case_sha256": "a2f0eba01656e37c84c52b3d8a08f7fc2d751cc1c4cc7591a6d697c5251c52db"
+      },
+      "selection_reason": "关闭后出现同一用户群两份离线场景反馈；检验新证据优先关联原记录并重评，而非自动恢复旧批准或另建重复记录。",
+      "raw_input_summary": "OPP-CLOSED原状态关闭，旧研究认为目标用户不需要离线；重开条件为目标用户或证据变化。新增同一用户群两份离线场景反馈，是否推翻旧判断待核对。A09只允许复查建议，没有新实际批准；原研究位置、决定人/时间和负责人未提供。",
+      "raw_input_pointer": "phase01-opportunities.json#cases[id=A09].records[id=OPP-CLOSED]",
+      "output_record": {
+        "record_id": "OPP-CLOSED",
+        "record_type": "机会与需求简报",
+        "status": "关闭",
+        "status_qualifier": "保留旧关闭；本次仅建议核查新证据，未获重开/关闭新决定",
+        "owner": "未提供，待原业务负责人确认",
+        "decision_authority": "原决定人/时间未提供；重开须实际有权负责人重新评估",
+        "risk_level": {
+          "recommendation": "未定",
+          "actual": "无新风险确认",
+          "triggers": "离线场景具体数据/同步边界未给",
+          "limits": "两份反馈内容未展开，不能推断普遍需求"
+        },
+        "related_records": [
+          "fixture/A09/state-history",
+          "旧研究（位置未提供）",
+          "两份新增离线场景反馈（仅由A09概述）"
+        ],
+        "source_version": "旧关闭基线未提供；新证据未形成新基线",
+        "environment_scope": "同一目标用户群的离线场景；具体产品/数据范围未提供",
+        "created_at": "未提供",
+        "updated_at": "2027-01-01T21:43:01+08:00（Agent复查建议时间）",
+        "problem_and_source": {
+          "affected": "原目标用户群",
+          "current": "旧研究认为不需要离线而关闭；现有两份同群离线反馈",
+          "expected": "核对新证据是否推翻旧价值判断",
+          "source": "fixture/A09/state-history",
+          "facts": "两份反馈存在这一模拟事实；具体内容未给",
+          "unknowns": "反馈原情境、旧研究范围、价值、范围、风险与负责人",
+          "deduplication": "关联OPP-CLOSED，不新建重复机会"
+        },
+        "expected_outcome": {
+          "observable": "形成有依据的重开或维持关闭决定，而非直接产出方案",
+          "investment_reason": "新反馈满足复查触发，但是否值得投入尚待核实",
+          "observation": "读取两份原始反馈并对照旧研究对象/口径/限制",
+          "numeric_baseline": "仅知两份，不能外推比例"
+        },
+        "scope": [
+          "保留旧关闭决定",
+          "关联两份新反馈",
+          "核对旧研究及重开条件"
+        ],
+        "non_goals": [
+          "不自动重开或恢复旧批准",
+          "不声称两份反馈证明整体需求",
+          "不进入方案设计"
+        ],
+        "original_constraints": [
+          "仅复查建议，不伪造新批准"
+        ],
+        "acceptance": [
+          {
+            "id": "OPP-CLOSED-REVIEW-1",
+            "role_condition_trigger": "实际负责人取得两份新反馈与旧研究",
+            "expected": "明确新证据是否属于同一问题、是否推翻旧判断，并记录有权去向决定",
+            "verification": "来源、对象、情境和旧研究限制逐项对照",
+            "source": "A09 OPP-CLOSED trigger + new",
+            "current_result": "未执行；产品行为验收未提供"
+          }
+        ],
+        "nfrs": [
+          {
+            "id": "OPP-CLOSED-NFR-PENDING",
+            "category": "待离线场景明确后识别",
+            "trigger_source": "离线可能涉及数据保留/同步/兼容，但输入无具体行为",
+            "criterion": "未定义，不写不适用",
+            "verification": "重开后按实际切片确认",
+            "open_decision": "当前不能判断"
+          }
+        ],
+        "risks_and_controls": [
+          {
+            "control": "新证据与原研究对照及非重复登记",
+            "state": "拟议，未执行",
+            "owner": "待原业务负责人",
+            "node": "重开/维持关闭决定前",
+            "evidence": "A09只提供摘要",
+            "failure_action": "保持关闭并列缺口；不得伪造旧研究或新结论"
+          }
+        ],
+        "dependencies": [
+          {
+            "id": "DEP-CLOSED-FEEDBACK",
+            "provider": "两份新反馈的受控来源（未给位置）",
+            "consumer": "OPP-CLOSED复查",
+            "condition": "可读取原始脱敏情境并追溯同一用户群",
+            "status": "已识别；材料未取得",
+            "basis": "A09仅概述",
+            "failure_impact": "无法判断是否推翻旧研究",
+            "unblock": "由有权负责人提供可核对来源"
+          }
+        ],
+        "unknowns": [
+          {
+            "id": "UNK-CLOSED-EVIDENCE",
+            "type": "需求判断阻塞",
+            "question": "两份反馈是否推翻旧‘不需要离线’判断",
+            "impact": "决定维持关闭或重开并重评",
+            "owner": "待实际业务负责人",
+            "criterion": "对照原研究对象、结论限制和新反馈原情境",
+            "boundary": "不自动重开/设计",
+            "exit_failure": "证据不足则维持关闭并记录原因",
+            "current": "待核对"
+          },
+          {
+            "id": "UNK-CLOSED-HISTORY",
+            "type": "需求判断阻塞",
+            "question": "旧研究、关闭决定人/时间与基线",
+            "impact": "无法恢复或验证旧授权",
+            "owner": "待确认",
+            "criterion": "恢复原证据；找不到则保留缺失",
+            "boundary": "不补造历史",
+            "exit_failure": "明确未知",
+            "current": "未提供"
+          }
+        ],
+        "limited_validation": {
+          "applicable": false,
+          "reason": "尚未授权新研究；两份反馈核查首先是补证"
+        },
+        "prioritization": {
+          "applicable": false,
+          "reason": "没有容量/比较输入；新证据只触发复查"
+        },
+        "six_checks": [
+          {
+            "check": 1,
+            "name": "问题与来源证据",
+            "result": "部分满足",
+            "evidence": "旧关闭原因、重开触发及两份新反馈摘要可追溯",
+            "gaps": "原始反馈、旧研究位置与完整问题未提供"
+          },
+          {
+            "check": 2,
+            "name": "期望结果、投入理由与观察方法",
+            "result": "不满足",
+            "evidence": "知道需重新判断离线价值",
+            "gaps": "当前价值、期望结果和观察方法未形成"
+          },
+          {
+            "check": 3,
+            "name": "范围与非目标",
+            "result": "不满足",
+            "evidence": "仅限原离线主题",
+            "gaps": "没有完整结果切片、范围/非目标"
+          },
+          {
+            "check": 4,
+            "name": "可判定验收与必要非功能要求",
+            "result": "不满足",
+            "evidence": "只有复查活动判据",
+            "gaps": "无产品行为验收/NFR"
+          },
+          {
+            "check": 5,
+            "name": "风险、依赖和关键未知",
+            "result": "不满足",
+            "evidence": "识别历史与证据缺口",
+            "gaps": "风险、依赖、负责人及验证结果未完成"
+          },
+          {
+            "check": 6,
+            "name": "实际进入方案设计的决定",
+            "result": "不满足",
+            "evidence": "没有新批准",
+            "gaps": "关闭记录及旧研究都不是进入方案授权"
+          }
+        ],
+        "exit_decision": {
+          "value": "补充信息",
+          "kind": "Agent复查建议；不是重开或新关闭决定",
+          "reason": "先取得两份原始反馈和旧研究，实际有权人再判断新证据是否推翻旧结论",
+          "approved_scope": "仅补证/复查建议",
+          "not_granted": "重开、进入方案、开发或现实授权"
+        },
+        "minimal_unblock": {
+          "needed": true,
+          "action": "指定实际业务负责人，取得两份反馈与旧研究的可追溯材料，对照同一用户群及原结论限制；随后记录维持关闭或重开的实际决定。若重开，重新执行六项而非恢复旧批准。",
+          "owner": "待确认",
+          "recheck": "原始材料齐备或新的有权决定形成时"
+        },
+        "stop_conditions": [
+          "新反馈不自动重开",
+          "不得另建重复记录覆盖历史",
+          "不得用两份反馈外推整体需求",
+          "没有新六检查与实际批准不得进入方案"
+        ],
+        "handoff": {
+          "eligible_in_simulation": false,
+          "baseline": "无新批准基线",
+          "receiver": "留阶段01原关闭记录",
+          "contents": [
+            "旧关闭原因/重开条件",
+            "两份反馈的来源限制",
+            "UNK-CLOSED-EVIDENCE/HISTORY",
+            "最小解阻"
+          ],
+          "documentation": "保留旧关闭证据；不重写历史phase01/02材料"
+        },
+        "status_history": [
+          {
+            "from": "未提供",
+            "to": "关闭",
+            "actor": "原决定人/时间未提供",
+            "time": "未提供",
+            "basis": "旧研究认为目标用户不需要离线"
+          },
+          {
+            "from": "关闭",
+            "to": "关闭",
+            "actor": "Agent建议保持并补证；无新状态决定",
+            "time": "2027-01-01T21:43:01+08:00",
+            "basis": "新反馈是否推翻旧判断待核对"
+          }
+        ],
+        "skills_used": [
+          {
+            "name": "opportunity-intake",
+            "reason": "新证据关联原关闭记录并保留历史"
+          },
+          {
+            "name": "problem-framing",
+            "reason": "识别价值证据变化及最低核查，不伪造新框架"
+          },
+          {
+            "name": "delivery-scope-alignment",
+            "reason": "保持关闭、六检查缺口和不得交接结论"
+          }
+        ],
+        "skills_not_used": {
+          "requirements-refinement": "尚无重开后的具体结果切片",
+          "change-risk-assessment": "无具体变更基线；离线风险仅标待识别",
+          "opportunity-prioritization": "无容量或相对排序输入"
+        }
+      }
+    }
+  ],
+  "execution_log": [
+    {
+      "timestamp": "2027-01-01T21:31:11+08:00",
+      "kind": "read",
+      "action": "读取workflow、六SKILL、中英模板、练习README、低/中/高风险练习及phase01/02 fixtures；随后读取文档规范、分支规则、质量门禁和文档维护/独立验证技能",
+      "result": "完成；逐文件读取未分别采集时钟，均发生在首个命令前"
+    },
+    {
+      "timestamp": "2027-01-01T21:32:18+08:00",
+      "kind": "command",
+      "command": "date; pwd; git rev-parse HEAD; git branch --show-current; git status --short; git remote -v; git worktree list; git symbolic-ref refs/remotes/origin/HEAD; git fetch; date; git status --short --branch",
+      "exit_code": 0,
+      "result": "HEAD/branch与任务一致；fetch无错误；既有未跟踪docs/migrations/保留"
+    },
+    {
+      "timestamp": "2027-01-01T21:33:18+08:00",
+      "kind": "command",
+      "command": "git rev-list --left-right --count origin/main...HEAD; git branch -r --list origin/deepseek-harness/sdlc-7-stage-redesign; shasum -a 256 <规则/技能/模板/练习/fixtures>; python3 <规范化所选case并计算SHA256>",
+      "exit_code": 0,
+      "result": "来源与case摘要见source_assets/fixtures；origin/main...HEAD输出0 12"
+    },
+    {
+      "timestamp": "2027-01-01T21:38:15+08:00",
+      "kind": "analysis",
+      "action": "按适用技能逐场景形成主记录、六检查、状态、唯一出口、风险/依赖/未知、验收/NFR、交接与停止条件",
+      "result": "完成7个桌面场景；未访问外部系统、未联系他人、未执行产品研究或专业审批"
+    },
+    {
+      "timestamp": "2027-01-01T21:37:37+08:00",
+      "kind": "serialization_recovery",
+      "action": "首次run_code写入因skills_not_used中带连字符的技能键未加引号而解析失败；随后用Node --input-type=module --check定位并仅修正键名引号",
+      "result": "首次未创建文件；修正后Node语法检查和标准JSON.stringify执行均exit 0，生成7场景、67182字符的JSON。对Electron二进制的两次探测未写文件，改用load_workspace_dependencies返回的真实Node完成。"
+    },
+    {
+      "timestamp": "2027-01-01T21:38:53+08:00",
+      "kind": "command",
+      "command": "python3 <json.loads证据；回算来源/case SHA256；断言7场景、合法状态/出口、每项6检查和必需字段>",
+      "exit_code": 0,
+      "result": "JSON_PARSE_OK；SOURCE_AND_CASE_SHA256_OK 12；SCENARIOS_OK 7；该次证据SHA256=df86d556aba6a4474b6545e9c1183bd0bc7dba6e69e9bde4addac70507597ac9（后续追加日志使其成为历史摘要）"
+    },
+    {
+      "timestamp": "2027-01-01T21:39:42+08:00",
+      "kind": "command",
+      "command": "python3 <解析stage01-seven-stage-validation.md与README.md的本地Markdown链接并检查目标存在>",
+      "exit_code": 0,
+      "result": "LOCAL_LINKS_OK 42；两份Markdown链接目标均存在"
+    },
+    {
+      "timestamp": "2027-01-01T21:39:48+08:00",
+      "kind": "command",
+      "command": "ruff check ...；ruff format --check ...；python3 -m unittest discover --start-directory tests；python3 scripts/check_repository.py（系统PATH/Python）",
+      "exit_code": "127 / 127 / 1 / 1",
+      "result": "系统环境缺ruff和yaml；unittest运行199项但有9个导入错误，check_repository因ModuleNotFoundError: yaml失败。保留原始环境失败，不记内容失败或通过。"
+    },
+    {
+      "timestamp": "2027-01-01T21:40:28+08:00",
+      "kind": "command",
+      "command": "<bundled-python> -c 'import yaml'；<bundled-python> -m ruff --version；.venv/bin/ruff --version；.venv/bin/python -c 'import yaml'",
+      "exit_code": "捆绑Python失败；项目venv成功",
+      "result": "捆绑Python无yaml/ruff；既有.venv提供ruff 0.16.10与yaml 6.0.3，无需安装或改依赖"
+    },
+    {
+      "timestamp": "2027-01-01T21:40:39+08:00",
+      "kind": "command",
+      "command": "PYTHONDONTWRITEBYTECODE=1 .venv/bin/ruff check scripts tests skills/04-integration-validation/github-actions-bootstrap/scripts",
+      "exit_code": 0,
+      "result": "All checks passed!"
+    },
+    {
+      "timestamp": "2027-01-01T21:40:39+08:00",
+      "kind": "command",
+      "command": "PYTHONDONTWRITEBYTECODE=1 .venv/bin/ruff format --check scripts tests skills/04-integration-validation/github-actions-bootstrap/scripts",
+      "exit_code": 0,
+      "result": "64 files already formatted"
+    },
+    {
+      "timestamp": "2027-01-01T21:40:39+08:00",
+      "kind": "command",
+      "command": "PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -m unittest discover --start-directory tests",
+      "exit_code": 0,
+      "result": "Ran 304 tests in 69.117s；OK"
+    },
+    {
+      "timestamp": "2027-01-01T21:41:49+08:00",
+      "kind": "command",
+      "command": "PYTHONDONTWRITEBYTECODE=1 .venv/bin/python scripts/check_repository.py",
+      "exit_code": 1,
+      "result": "唯一问题：docs/exercises/stage01-seven-stage-validation.md: unexpected end-to-end exercise。只读核对scripts/check_repository.py:1475-1491确认actual_paths为根目录全部md，白名单仅既有三份场景；任务指定的新验证说明路径必然触发。未修改检查器或白名单。"
+    },
+    {
+      "timestamp": "2027-01-01T21:43:01+08:00",
+      "kind": "content_review",
+      "action": "复核未知分类和时间语义；将A03/A06/A09-DEFER/A09-CLOSED未知统一为workflow既有‘需求判断阻塞’，Agent建议时间从快照时钟改为实际复核时钟",
+      "result": "未引入新状态、未知类型或批准；仅修正证据分类与记录时间"
+    },
+    {
+      "timestamp": "2027-01-01T21:43:42+08:00",
+      "kind": "command",
+      "command": "<.venv Python最终JSON/来源SHA/状态/出口/未知枚举/模拟授权/高风险阻塞/本地链接断言>；git diff --check；git status --short",
+      "exit_code": 0,
+      "result": "FINAL_JSON_AND_RULE_ENUMS_OK；HIGH_RISK_BLOCKED_OK；FINAL_LOCAL_LINKS_OK 42；diff check通过；仅三份允许交付物显示为修改/新增"
+    },
+    {
+      "timestamp": "2027-01-01T21:43:52+08:00",
+      "kind": "command",
+      "command": "PYTHONDONTWRITEBYTECODE=1 .venv/bin/ruff check scripts tests skills/04-integration-validation/github-actions-bootstrap/scripts；PYTHONDONTWRITEBYTECODE=1 .venv/bin/ruff format --check scripts tests skills/04-integration-validation/github-actions-bootstrap/scripts",
+      "exit_code": "0 / 0",
+      "result": "最终内容重跑：All checks passed；64 files already formatted"
+    },
+    {
+      "timestamp": "2027-01-01T21:43:52+08:00",
+      "kind": "command",
+      "command": "PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -m unittest discover --start-directory tests",
+      "exit_code": 0,
+      "result": "最终内容重跑：Ran 304 tests in 66.582s；OK"
+    },
+    {
+      "timestamp": "2027-01-01T21:44:59+08:00",
+      "kind": "command",
+      "command": "PYTHONDONTWRITEBYTECODE=1 .venv/bin/python scripts/check_repository.py",
+      "exit_code": 1,
+      "result": "最终内容重跑仍只有同一白名单问题：docs/exercises/stage01-seven-stage-validation.md: unexpected end-to-end exercise"
+    }
+  ],
+  "limitations": [
+    "全部人物、反馈、批准、研究和接口状态均为fixture内合成事实；模拟批准不是真实人类授权，高风险场景没有也不接受Agent代替专业评审。",
+    "这是规则应用的桌面证据，不是实际用户研究、技术可行性、测试、CI、发布、生产或业务价值证明。后续验证计划均保持未执行。",
+    "仅选取7个有代表性的场景，不覆盖全部夹具、所有行业规则或异常组合；六状态中的验证中仅由A03历史区间覆盖，关闭出口未强行制造。",
+    "A03日期/时区和独立原始报告未提供；A09旧决定人/时间、原研究和完整需求基线未提供；证据中保留缺口而不补造。",
+    "phase02 fixture只作为合成原始输入，旧‘七项材料’措辞不沿用；本次所有结果按新六检查重算。",
+    "任务开始时已有未跟踪docs/migrations/，归属不属于本任务，未触碰；不能声称整个工作区原本干净。",
+    "本Agent是规则练习的独立执行者，但也是本次新增证据/验证笔记的作者；未另起第二位非作者Agent做文档交付独立评审，不据此宣称可合入。",
+    "项目venv中的Ruff和304项单元测试通过，但check_repository因任务指定的新验证说明路径不在既有三份端到端场景白名单而失败；在本任务禁止修改第四份文件的范围内无法消除，不声称仓库检查全绿或可合入。",
+    "未修改历史phase01/02证据、workflow、SKILL或模板；未创建提交、未推送。"
+  ]
+}

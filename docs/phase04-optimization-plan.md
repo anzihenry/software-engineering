@@ -38,7 +38,7 @@ updated: "2026-10-15"
 | S04-03 | change-handoff 中英模板、导航、登记配对 checker 和行为负例；核对验证矩阵消费者 | S04-01/02；中：模板与 Python | 已完成 |
 | S04-04 | 三演练仅阶段04、原始场景、独立前向试用、原始证据与验证报告，按观察修正 | S04-01–03；中：行为验收与收口 | 已完成 |
 
-执行者 `/root`；非作者独立 Agent 按[文档交付验证](../skills/05-integration-validation/documentation-delivery-validation/SKILL.md)审查当前快照，另起上下文前向试用。角色不冒充真实专业人员，不虚派任务。规模不是日期承诺，发现范围或消费者变化重估。状态只维护本表。
+执行者 `/root`；非作者独立 Agent 按[文档交付验证](../skills/04-integration-validation/documentation-delivery-validation/SKILL.md)审查当前快照，另起上下文前向试用。角色不冒充真实专业人员，不虚派任务。规模不是日期承诺，发现范围或消费者变化重估。状态只维护本表。
 
 ## 行为验收
 
@@ -63,7 +63,7 @@ updated: "2026-10-15"
 
 ## 检查与文档影响
 
-每包使用现有 `.venv` 运行仓库四项：`ruff check scripts tests skills/05-integration-validation/github-actions-bootstrap/scripts`、同范围 `ruff format --check`、`python -m unittest discover --start-directory tests`、`python scripts/check_repository.py`。修改源码先读 language-coding-standards/common/Python 及实际配置。改动技能运行 quick_validate。机械报告绑定全文件摘要/执行位、实际命令/时间/退出码；独立内容/双语/场景复核绑定同对象，不自己批准。不新增工具链/依赖，不声称远端 CI 已执行。
+每包使用现有 `.venv` 运行仓库四项：`ruff check scripts tests skills/04-integration-validation/github-actions-bootstrap/scripts`、同范围 `ruff format --check`、`python -m unittest discover --start-directory tests`、`python scripts/check_repository.py`。修改源码先读 language-coding-standards/common/Python 及实际配置。改动技能运行 quick_validate。机械报告绑定全文件摘要/执行位、实际命令/时间/退出码；独立内容/双语/场景复核绑定同对象，不自己批准。不新增工具链/依赖，不声称远端 CI 已执行。
 
 九域初步盘点：research 不适用（无真实产品研究）；product/design 无需目标文档变更（无产品/架构，交接输出模板按影响更新）；engineering 更新门槛、checker/tests；guides 更新 workflow/技能/演练；planning 本计划及验证；initiatives 不适用（harness 维护）；releases/CHANGELOG 不适用（无发布）；入口/导航/catalog 随源更新。每包记录实际文件/处理依据。harness 中文规则无强制翻译，目标输出模板必须中英同步并独立核对；保留现有组织、版本1/12字段、历史要求 ID 与替代关系，不批量迁移旧资产或改写旧验证结果。
 

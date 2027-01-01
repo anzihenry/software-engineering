@@ -1,7 +1,7 @@
 ---
 template_name: gate-exception
 template_version: 1
-lifecycle_stages: [4, 5, 6]
+lifecycle_stages: [3, 4, 5]
 traceability_fields:
   - record_id
   - record_type

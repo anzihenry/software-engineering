@@ -242,9 +242,9 @@ def _validate(root: Path, data: dict) -> list[str]:
                 names = []
             allowed_executors = {
                 "coding": (
-                    "skills/04-implementation-and-self-test/language-coding-standards/SKILL.md"
+                    "skills/03-implementation-and-self-test/language-coding-standards/SKILL.md"
                 ),
-                "branch": "skills/04-implementation-and-self-test/git-branch-management/SKILL.md",
+                "branch": "skills/03-implementation-and-self-test/git-branch-management/SKILL.md",
                 "documentation": "scripts/documentation_check.py",
                 "governance": "scripts/github_lifecycle/repository_inspection.py",
                 "content": "scripts/check_repository.py",

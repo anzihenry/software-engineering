@@ -16,8 +16,8 @@ updated: "2026-10-15"
 检查入口沿已提交配置，使用现有 `.venv` 的 Python/Ruff/PyYAML：
 
 ```sh
-.venv/bin/python -m ruff check scripts tests skills/05-integration-validation/github-actions-bootstrap/scripts
-.venv/bin/python -m ruff format --check scripts tests skills/05-integration-validation/github-actions-bootstrap/scripts
+.venv/bin/python -m ruff check scripts tests skills/04-integration-validation/github-actions-bootstrap/scripts
+.venv/bin/python -m ruff format --check scripts tests skills/04-integration-validation/github-actions-bootstrap/scripts
 .venv/bin/python -m unittest discover --start-directory tests
 .venv/bin/python scripts/check_repository.py
 ```

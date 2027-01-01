@@ -13,7 +13,7 @@ updated: "2026-10-15"
 
 本轮从已 fetch 的 `origin/main` 基线 `500ef8678bf8c93ef78d401686ddf77c87d4a4f5` 建立 `codex/phase03-solution-planning`；该基线已包含阶段 01/02 和 Swift 最低 6.4 编码规范。初始主工作区干净，无其他活跃 worktree。本轮是 harness 维护，正常修改在任务分支；预研编码的 worktree 要求属于被维护的执行契约及隔离试用，不能把资产维护说成已开展产品预研。本轮交付为本地提交，后续推送、合入或发布按实际另有授权执行。
 
-依据：[阶段 02](workflows/02-refinement-and-initiation.md)、[阶段 03](workflows/03-solution-and-planning.md)、[阶段 04](workflows/04-implementation-and-self-test.md)、[质量门禁](quality-gates.md)、[文档规范](documentation-standard.md)、[分支规范](git-branch-workflow.md)。不改变目标项目目录组织或现有安装器/可信来源权限。
+依据：[阶段 02](workflows/01-requirements-and-opportunity.md)、[阶段 03](workflows/02-solution-and-planning.md)、[阶段 04](workflows/03-implementation-and-self-test.md)、[质量门禁](quality-gates.md)、[文档规范](documentation-standard.md)、[分支规范](git-branch-workflow.md)。不改变目标项目目录组织或现有安装器/可信来源权限。
 
 ## 设计契约
 
@@ -69,7 +69,7 @@ updated: "2026-10-15"
 
 ## 检查、影响与交付范围
 
-每包运行仓库四项：`ruff check scripts tests skills/05-integration-validation/github-actions-bootstrap/scripts`、相同范围 `ruff format --check`、`python -m unittest discover --start-directory tests`、`python scripts/check_repository.py`。工具沿现有 `.venv`的 Python3.14.8/Ruff0.16.7/PyYAML6.0.3，无需升级或新增生产依赖；改变源码先读编码SKILL/common/Python并使用已提交配置。六技能quick_validate；负例验证可观察错误而非复述正文。报告绑定当前提交或完整路径/摘要/执行位快照，记录实际命令、时间和退出码；相关变化后重验，独立文档验证不可作者自批。
+每包运行仓库四项：`ruff check scripts tests skills/04-integration-validation/github-actions-bootstrap/scripts`、相同范围 `ruff format --check`、`python -m unittest discover --start-directory tests`、`python scripts/check_repository.py`。工具沿现有 `.venv`的 Python3.14.8/Ruff0.16.7/PyYAML6.0.3，无需升级或新增生产依赖；改变源码先读编码SKILL/common/Python并使用已提交配置。六技能quick_validate；负例验证可观察错误而非复述正文。报告绑定当前提交或完整路径/摘要/执行位快照，记录实际命令、时间和退出码；相关变化后重验，独立文档验证不可作者自批。
 
 初步九领域影响：research不适用（无真实产品研究，技术预研为合成规则/行为验收）；product/design目标文档无需更新（无目标产品/架构，适用输出模板更新）；engineering更新执行契约/检查测试；guides更新workflow/技能/演练及Git预研路由；planning本计划及逐步验证；initiatives不适用（harness资产）；releases/CHANGELOG不适用（无发布）；入口/导航/要求清单随源资产更新。逐包补实际文件/理由，保留已有组织/治理/追溯契约。中文harness规则/操作参考无需英文；触及目标输出模板必须中英同步、互链及独立语义核对，不扩大整库翻译迁移。
 

@@ -9,7 +9,7 @@ workflow 直接声明治理字段；SKILL 为保持标准 frontmatter 兼容性�
 ```yaml
 # workflow
 owner: quality-lead
-scope: "Lifecycle phase 5: integration validation"
+scope: "Lifecycle phase 4: integration validation"
 status: active
 review_by: "2027-02-26"
 
@@ -18,7 +18,7 @@ name: system-level-validation
 description: ...
 metadata:
   owner: quality-lead
-  scope: "Lifecycle phase 5: integration validation"
+  scope: "Lifecycle phase 4: integration validation"
   status: active
   review_by: "2027-02-26"
 ```

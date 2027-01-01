@@ -11,7 +11,7 @@ updated: "2026-10-16"
 
 本参考落实[领域验证](domain-validation.md)、[运行观察与复验](harness-observation.md)及[质量门禁](quality-gates.md)，用于用户明确授权的合成后端/Web本地真实进程演练。它是项目侧渠道参考与内部验证工具，不增加第二层 deployment 写权限，不进入安装包。角色由实际维护者 anzihenry/执行者 Agent 映射；授权包括隔离目标的启动、受控失败、停止自身子进程和恢复，不涉及生产、云账户、远端设置或外发通知。
 
-`local-rehearsal` 使用固定已验证的任务提交；不冒充正式发布，不关闭正式候选要求的已合入来源、GitHub Actions 构建、签名/来源证明、平台环境与生产 Go/No-Go。既有[CI/CD 模式](../skills/05-integration-validation/github-actions-bootstrap/references/cd-modes.md)和六项发布技能保持原门槛；目标平台未具备其条件时不得宣称已接通生产 deployment。将此参考扩到云/生产须先补齐真实平台身份、短期凭据、保护、观察/恢复和具体人类授权。
+`local-rehearsal` 使用固定已验证的任务提交；不冒充正式发布，不关闭正式候选要求的已合入来源、GitHub Actions 构建、签名/来源证明、平台环境与生产 Go/No-Go。既有[CI/CD 模式](../skills/04-integration-validation/github-actions-bootstrap/references/cd-modes.md)和六项发布技能保持原门槛；目标平台未具备其条件时不得宣称已接通生产 deployment。将此参考扩到云/生产须先补齐真实平台身份、短期凭据、保护、观察/恢复和具体人类授权。
 
 ## 制品与兼容契约
 

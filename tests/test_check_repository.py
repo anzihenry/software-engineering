@@ -447,17 +447,16 @@ class RepositoryCheckTests(unittest.TestCase):
             root = Path(directory)
             skills = root / "skills"
             for phase in (
-                "01-demand-and-opportunity",
-                "02-refinement-and-initiation",
-                "03-solution-and-planning",
-                "04-implementation-and-self-test",
-                "05-integration-validation",
-                "06-release-and-change-management",
-                "07-operations-and-support",
-                "08-measurement-and-retrospective",
+                "01-requirements-and-opportunity",
+                "02-solution-and-planning",
+                "03-implementation-and-self-test",
+                "04-integration-validation",
+                "05-release-and-change-management",
+                "06-operations-and-support",
+                "07-measurement-and-retrospective",
             ):
                 (skills / phase).mkdir(parents=True)
-            skill = skills / "01-demand-and-opportunity" / "example-skill"
+            skill = skills / "01-requirements-and-opportunity" / "example-skill"
             skill.mkdir()
             (skill / "SKILL.md").write_text(
                 "---\nname: wrong-name\ndescription: Example\n---\n# Example\n",
@@ -523,8 +522,7 @@ class RepositoryCheckTests(unittest.TestCase):
 
     def test_missing_registered_translation_is_reported(self) -> None:
         for stem in (
-            "opportunity-record",
-            "requirements-risk-package",
+            "opportunity-requirements-brief",
             "solution-decision",
             "verification-matrix",
             "change-handoff",
@@ -548,8 +546,7 @@ class RepositoryCheckTests(unittest.TestCase):
 
     def test_registered_translation_contract_mismatch_is_reported(self) -> None:
         for stem in (
-            "opportunity-record",
-            "requirements-risk-package",
+            "opportunity-requirements-brief",
             "solution-decision",
             "verification-matrix",
             "change-handoff",
@@ -590,8 +587,7 @@ class RepositoryCheckTests(unittest.TestCase):
 
     def test_registered_translation_cross_links_are_required(self) -> None:
         for stem in (
-            "opportunity-record",
-            "requirements-risk-package",
+            "opportunity-requirements-brief",
             "solution-decision",
             "verification-matrix",
             "change-handoff",
@@ -621,8 +617,7 @@ class RepositoryCheckTests(unittest.TestCase):
 
     def test_translated_traceability_gaps_are_reported(self) -> None:
         for stem in (
-            "opportunity-record",
-            "requirements-risk-package",
+            "opportunity-requirements-brief",
             "solution-decision",
             "verification-matrix",
             "change-handoff",
@@ -685,7 +680,7 @@ class RepositoryCheckTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             write_valid_delivery_templates(root)
-            template = root / "templates" / "delivery" / "opportunity-record.md"
+            template = root / "templates" / "delivery" / "opportunity-requirements-brief.md"
             content = template.read_text(encoding="utf-8")
             parts = content.split("---", 2)
             metadata = yaml.safe_load(parts[1])
@@ -718,9 +713,12 @@ class RepositoryCheckTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             write_valid_delivery_templates(root)
-            template = root / "templates" / "delivery" / "opportunity-record.md"
+            template = root / "templates" / "delivery" / "opportunity-requirements-brief.md"
             content = template.read_text(encoding="utf-8")
-            template.write_text(content.replace("- 决策权限：\n", ""), encoding="utf-8")
+            removed = "\n".join(
+                line for line in content.splitlines() if not line.startswith("- 决策权限：")
+            )
+            template.write_text(removed + "\n", encoding="utf-8")
 
             messages = {issue.message for issue in check_delivery_templates(root)}
 
@@ -741,11 +739,11 @@ class RepositoryCheckTests(unittest.TestCase):
             write_valid_end_to_end_exercises(root)
             exercise = root / "docs" / "exercises" / "low-risk-copy-change.md"
             content = exercise.read_text(encoding="utf-8")
-            exercise.write_text(content.replace("## 阶段 8：Example\n", ""), encoding="utf-8")
+            exercise.write_text(content.replace("## 阶段 7：Example\n", ""), encoding="utf-8")
 
             messages = {issue.message for issue in check_end_to_end_exercises(root)}
 
-            self.assertIn("missing lifecycle stage section: 8", messages)
+            self.assertIn("missing lifecycle stage section: 7", messages)
 
     def test_wrong_exercise_risk_level_is_reported(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
